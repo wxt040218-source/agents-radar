@@ -9,7 +9,6 @@ on:
     # GitHub queues scheduled runs and often delays them by 45-125 min; 07:00 CST
     # aims to finish the run before 09:00 CST, inside DeepSeek's off-peak window.
     - cron: "0 23 * * *"
-  workflow_dispatch:
 
 permissions:
   contents: write
