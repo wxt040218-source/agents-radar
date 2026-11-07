@@ -1,6 +1,9 @@
 name: Daily Agents Radar
 
 on:
+  repository_dispatch:
+    types: [run-digest]
+  workflow_dispatch:
   schedule:
     # 23:00 UTC daily = 07:00 CST (UTC+8) the next day.
     # GitHub queues scheduled runs and often delays them by 45-125 min; 07:00 CST
