@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code 新增 Skills 技能库，支持 793 种功能扩展",
+      "OpenAI Codex 发布 rust-v0.169.0-alpha.3 版本更新",
+      "GitHub Copilot CLI 兼容性问题成社区讨论热点",
+      "Qwen Code v0.27.0 版本推出桌面/TS 支持",
+      "Windows 兼容性问题占 CLI 工具讨论量 32%",
+      "Codex #60163 更新引入增量代码生成模式"
+    ],
+    "ai-agents": [
+      "OpenClaw 单日处理 500 个 Issues 和 500 个 PRs",
+      "P0 级严重问题 #193962 涉及 SQLite 更新路径",
+      "代理并发启动首次实现真正安全 (#195216)",
+      "OpenClaw 社区贡献者 PR 占比达 11%",
+      "Ubuntu 24.04 LTS 稳定版出现子进程状态丢失",
+      "长期开放 Issue 中 8 个标记为 🦞 diamond lobster 级别"
+    ],
+    "ai-infra": [
+      "vLLM 提出 Humming 新量化方案",
+      "SGLang 修复 SM120 设备长上下文内存泄漏",
+      "llama.cpp 2 个新版本优化 Top-K 确定性",
+      "Ollama 增强 GGUF 校验功能",
+      "LiteLLM 发布 2 个 Dev 版本修复工具调用漏洞",
+      "Unsloth 提案 Intel SYCL 支持"
+    ],
+    "ai-trending": [
+      "Vercel 的 agent-browser 单日暴涨 812 stars",
+      "Meta 开源 Agent 设计系统 astryx 获 863 stars",
+      "billion-context 项目提出百亿 token 压缩方案",
+      "Anthropic skills 库单日新增 793 stars",
+      "NVKE 云原生 GPU 管理方案获 345 stars",
+      "OpenMausBot 替代 Grok Bot 获 1437 stars"
+    ],
+    "ai-web": [
+      "Anthropic 单日发布 494 篇科研突破内容",
+      "Claude 发现新型酶系统 ART",
+      "Agent dreaming 架构解决长周期记忆问题",
+      "Claude 在 EVE Online 中验证多智能体经济",
+      "OpenAI 标题暗示 GPT-6 Astra 更新",
+      "ChatGPT Financial Services 即将推出"
+    ],
+    "ai-hn": [
+      "万亿参数 Transformer 训练技术引发热议",
+      "Anthropic Agent 记忆架构获 160 点赞",
+      "Rivet 的 S3 Agent 框架获 120 点赞",
+      "OpenAI 1.25 万亿美元估值引争议",
+      "微软关闭 AI 前沿研究团队引 478 讨论",
+      "Claude 代码泄漏事件成社区焦点"
+    ],
+    "ai-hf": [
+      "Qwen3.8-27B 以 19,380 点赞领跑热榜",
+      "LTX-2.5 视频生成模型下载量破 266 万",
+      "speridlabs/idol 实现图像转 3D",
+      "DeepSeek-V4.1-Flash 下载量达 29 万",
+      "Mistral-Large-4-1T-A52B 支持多模态",
+      "flux-3-image-klein-comfy 风格控制获赞"
+    ],
+    "ai-community": [
+      "Slack 集成 AI Agent 实现在线协作",
+      "RAG 失败多因检索架构而非模型本身",
+      "ESP32 部署 110KB 轻量化 AI 模型",
+      "Claude 记忆纠错机制获开发者分析",
+      "权重空间编程发现 LLM 读写神经网络能力",
+      "社区讨论何时回归传统编码更高效"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code adds new security skills in latest update",
+      "OpenCode emphasizes cost transparency in CLI tools",
+      "Gemini CLI focuses on agent reliability improvements",
+      "Copilot CLI leads in IDE integration features",
+      "Qwen Code releases major v0.27 update",
+      "Windows platform stability remains top ecosystem challenge"
+    ],
+    "ai-agents": [
+      "OpenClaw processes 500 issues/PRs in 24 hours",
+      "Critical SQLite corruption bug (#126821) discovered",
+      "CoreDNS atomic writes fix config corruption issues",
+      "iOS unread badge reconciliation in progress",
+      "Memory plugin fixes for CLI backends merged",
+      "OpenClaw shows signs of technical debt accumulation"
+    ],
+    "ai-infra": [
+      "vLLM and SGLang lead in high-throughput serving",
+      "llama.cpp expands support for novel architectures",
+      "Ollama fixes GGUF stability in latest update",
+      "LiteLLM dominates as gateway layer with security",
+      "Unsloth targets fine-tuning efficiency with LoRA",
+      "SGLang beta (v0.5.22) pending release"
+    ],
+    "ai-trending": [
+      "OpenMausBot gains 1,437 stars in one day",
+      "agent-browser offers 5x speed boost over Python",
+      "Anthropic publishes 37 new Claude-compatible skills",
+      "NanoBot introduces Llama 3-70B planning module",
+      "CowAgent hits 1.2M+ Docker pulls this week",
+      "2026 emerges as the 'Year of the Agent'"
+    ],
+    "ai-web": [
+      "Anthropic publishes AI cybersecurity assessment",
+      "Claude discovers novel enzyme system in research",
+      "OpenAI hints at GPT-6 Astra infrastructure scaling",
+      "Anthropic focuses on real-world AI applications",
+      "OpenAI updates enterprise workflow documentation",
+      "Anthropic collaborates on automated neuroscience models"
+    ],
+    "ai-hn": [
+      "Claude Code security flaws spark debate",
+      "Apple's secret family classifier raises concerns",
+      "Anthropic signs $3.4B power deal news",
+      "Quadrillion-parameter transformer research shared",
+      "15-year-old releases LLM weight editing tool",
+      "Nvidia Kubernetes Engine (NVKE) announced"
+    ],
+    "ai-hf": [
+      "LTX-2.5 leads with 11K+ likes for image-to-video",
+      "Qwen3.8-27B most downloaded at 7.6M+ pulls",
+      "idol surges for 3D Gaussian splatting conversion",
+      "DeepSeek-V4.1-Flash variants proliferate",
+      "Mistral-Large-4-1T-A52B excels in multimodal",
+      "TwIL-8B gains traction for web optimizations"
+    ],
+    "ai-community": [
+      "AI agent memory management discussions heat up",
+      "RAG failures attributed to retrieval architecture",
+      "Local AI tool braindead-local-intelligence trends",
+      "Ethical concerns rise over AI interview bias",
+      "Prompt injection risks via PDFs discovered",
+      "vLLM benchmarked against custom inference engines"
+    ]
+  }
+}
