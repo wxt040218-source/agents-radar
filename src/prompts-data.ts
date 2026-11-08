@@ -158,8 +158,19 @@ ${searchSection}
 `;
 }
 
+/**
+ * Upper bound on characters of article excerpts in one web report prompt.
+ * Every newly discovered URL contributes an item, so an incremental run that
+ * finds several hundred new pages would otherwise overflow the model context
+ * (a 693-item run reached 184k input tokens against a 163k limit and failed).
+ * Headlines and links are always kept; only excerpts past the budget are dropped.
+ */
+const MAX_WEB_PROMPT_EXCERPT_CHARS = 60_000;
+
 export function buildWebReportPrompt(results: WebFetchResult[], dateStr: string, lang: Lang = "zh"): string {
   const isAnyFirstRun = results.some((r) => r.isFirstRun);
+  let excerptBudget = MAX_WEB_PROMPT_EXCERPT_CHARS;
+  let omittedExcerpts = 0;
 
   const siteSections = results
     .map(({ siteName, isFirstRun, newItems, totalDiscovered }) => {
@@ -192,10 +203,15 @@ export function buildWebReportPrompt(results: WebFetchResult[], dateStr: string,
             `### [${item.title || item.url}](${item.url})`,
             `- ${categoryLabel}: ${item.category} | ${dateLabel}: ${item.lastmod.slice(0, 10) || unknownDate}`,
           ];
-          if (item.content) {
-            lines.push(`- ${excerptLabel}: ${item.content}`);
-          } else {
+          if (!item.content) {
             lines.push(`- ${metadataOnlyNote}`);
+          } else if (excerptBudget > 0) {
+            const excerpt =
+              item.content.length <= excerptBudget ? item.content : item.content.slice(0, excerptBudget);
+            excerptBudget -= excerpt.length;
+            lines.push(`- ${excerptLabel}: ${excerpt}`);
+          } else {
+            omittedExcerpts++;
           }
           return lines.join("\n");
         })
@@ -206,6 +222,13 @@ export function buildWebReportPrompt(results: WebFetchResult[], dateStr: string,
       return `## ${siteName}${lp}${mode}${rp}\n\n${itemsText}`;
     })
     .join("\n\n---\n\n");
+
+  const budgetNote =
+    omittedExcerpts > 0
+      ? lang === "en"
+        ? `\n\n> Note: ${omittedExcerpts} further articles are listed by headline only, because the excerpt budget for a single report was reached.`
+        : `\n\n> 说明：另有 ${omittedExcerpts} 篇内容仅列出标题，因单次报告的内容节选预算已用尽。`
+      : "";
 
   const firstRunNote =
     lang === "en"
@@ -221,7 +244,7 @@ export function buildWebReportPrompt(results: WebFetchResult[], dateStr: string,
 
 The following content was crawled on ${dateStr} from Anthropic (claude.com / anthropic.com) and OpenAI (openai.com). ${firstRunNote}
 
-${siteSections}
+${siteSections}${budgetNote}
 
 ---
 
@@ -255,7 +278,7 @@ ${isAnyFirstRun ? "6. **Content Landscape Overview** — First full crawl only: 
 
 以下是 ${dateStr} 从 Anthropic（claude.com / anthropic.com）和 OpenAI（openai.com）官网抓取的内容，${firstRunNote}
 
-${siteSections}
+${siteSections}${budgetNote}
 
 ---
 
