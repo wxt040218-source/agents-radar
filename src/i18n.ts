@@ -22,6 +22,7 @@ export const MSG = {
     "⚠️ Trending data unavailable, unable to generate report.",
   ),
   trendingFailed: t("⚠️ 趋势报告生成失败。", "⚠️ Trending report generation failed."),
+  comparisonFailed: t("⚠️ 横向对比生成失败。", "⚠️ Comparative analysis generation failed."),
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -40,9 +41,9 @@ export const CLI_REPORT = {
   detail: t("各工具详细报告", "Per-Tool Reports"),
 } as const;
 
-export const OPENCLAW_REPORT = {
-  title: t("OpenClaw 生态日报", "OpenClaw Ecosystem Digest"),
-  deepDive: t("OpenClaw 项目深度报告", "OpenClaw Deep Dive"),
+export const ADE_REPORT = {
+  title: t("ADE 生态日报", "ADE Ecosystem Digest"),
+  deepDive: (name: string) => t(`${name} 项目深度报告`, `${name} Deep Dive`),
   comparison: t("横向生态对比", "Cross-Ecosystem Comparison"),
   peers: t("同赛道项目详细报告", "Peer Project Reports"),
 } as const;
@@ -97,10 +98,12 @@ export const ARXIV_REPORT = {
     lang === "en" ? `📚 ArXiv AI Research Digest ${dateStr}` : `📚 ArXiv AI 研究日报 ${dateStr}`,
 } as const;
 
+// The HF report runs weekly (see HF_REPORT_WEEKDAY in index.ts) — the Hub's
+// download-ranked list barely moves day to day, so the titles say "weekly".
 export const HF_REPORT = {
-  title: t("Hugging Face 热门模型日报", "Hugging Face Trending Models Digest"),
+  title: t("Hugging Face 热门模型周报", "Hugging Face Trending Models Weekly"),
   issueTitle: (dateStr: string, lang: Lang) =>
-    lang === "en" ? `🤗 Hugging Face Trending Models ${dateStr}` : `🤗 Hugging Face 热门模型日报 ${dateStr}`,
+    lang === "en" ? `🤗 Hugging Face Trending Models ${dateStr}` : `🤗 Hugging Face 热门模型周报 ${dateStr}`,
 } as const;
 
 export const COMMUNITY_REPORT = {
@@ -111,7 +114,7 @@ export const COMMUNITY_REPORT = {
 
 export const ISSUE_LABELS = {
   cli: t("digest", "digest-en"),
-  openclaw: t("openclaw", "openclaw-en"),
+  ade: t("ade", "ade-en"),
   infra: t("infra", "infra-en"),
   web: t("web", "web-en"),
   trending: t("trending", "trending-en"),
@@ -125,8 +128,8 @@ export const ISSUE_LABELS = {
 export const CLI_ISSUE_TITLE = (dateStr: string, lang: Lang) =>
   lang === "en" ? `📊 AI CLI Tools Digest ${dateStr}` : `📊 AI CLI 工具社区动态日报 ${dateStr}`;
 
-export const OPENCLAW_ISSUE_TITLE = (dateStr: string, lang: Lang) =>
-  lang === "en" ? `🦞 OpenClaw Ecosystem Digest ${dateStr}` : `🦞 OpenClaw 生态日报 ${dateStr}`;
+export const ADE_ISSUE_TITLE = (dateStr: string, lang: Lang) =>
+  lang === "en" ? `🧭 ADE Ecosystem Digest ${dateStr}` : `🧭 ADE 生态日报 ${dateStr}`;
 
 export const INFRA_ISSUE_TITLE = (dateStr: string, lang: Lang) =>
   lang === "en" ? `⚙️ AI Infrastructure Digest ${dateStr}` : `⚙️ AI 基础设施日报 ${dateStr}`;
@@ -150,8 +153,8 @@ export const FOOTER = {
 export const REPORT_LABELS: Record<string, string> = {
   "ai-cli": "AI CLI 工具社区动态日报",
   "ai-cli-en": "AI CLI Tools Digest",
-  "ai-agents": "AI Agents 生态日报",
-  "ai-agents-en": "AI Agents Ecosystem Digest",
+  "ai-agents": "ADE 生态日报",
+  "ai-agents-en": "ADE Ecosystem Digest",
   "ai-infra": "AI 基础设施日报",
   "ai-infra-en": "AI Infrastructure Digest",
   "ai-web": "AI 官方内容追踪报告",
@@ -164,8 +167,8 @@ export const REPORT_LABELS: Record<string, string> = {
   "ai-ph-en": "Product Hunt AI Products Digest",
   "ai-arxiv": "ArXiv AI 研究日报",
   "ai-arxiv-en": "ArXiv AI Research Digest",
-  "ai-hf": "Hugging Face 热门模型日报",
-  "ai-hf-en": "Hugging Face Trending Models Digest",
+  "ai-hf": "Hugging Face 热门模型周报",
+  "ai-hf-en": "Hugging Face Trending Models Weekly",
   "ai-community": "技术社区 AI 动态日报",
   "ai-community-en": "Tech Community AI Digest",
   // Weekly/monthly rollups are no longer generated; kept so archived reports
@@ -178,7 +181,7 @@ export const REPORT_LABELS: Record<string, string> = {
 
 export const NOTIFY_LABELS: Record<string, Record<Lang, string>> = {
   "ai-cli": t("AI CLI 工具", "AI CLI Tools"),
-  "ai-agents": t("AI Agents 生态", "AI Agents Ecosystem"),
+  "ai-agents": t("ADE 生态", "ADE Ecosystem"),
   "ai-infra": t("AI 基础设施", "AI Infrastructure"),
   "ai-web": t("官网动态", "Official Updates"),
   "ai-trending": t("GitHub 趋势", "GitHub Trends"),

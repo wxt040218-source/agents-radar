@@ -18,7 +18,22 @@ vi.mock("../providers/index.ts", async (importOriginal) => {
   };
 });
 
-import { is429, callLlm, saveFile, autoGenFooter, parseLlmJson } from "../report.ts";
+import {
+  is429,
+  isConnectionError,
+  isRetryable,
+  callLlm,
+  translateToZh,
+  saveFile,
+  autoGenFooter,
+  parseLlmJson,
+  llmStats,
+  llmFailureRatio,
+  resetLlmStats,
+  llmHealthLine,
+  assertLlmHealthy,
+  reportLlmHealth,
+} from "../report.ts";
 
 // ---------------------------------------------------------------------------
 // is429
@@ -186,6 +201,57 @@ describe("parseLlmJson", () => {
 });
 
 // ---------------------------------------------------------------------------
+// isConnectionError / isRetryable
+// ---------------------------------------------------------------------------
+
+describe("isConnectionError", () => {
+  it("detects the OpenAI SDK APIConnectionError shape", () => {
+    const err = Object.assign(new Error("Connection error."), {
+      name: "APIConnectionError",
+      status: undefined,
+    });
+    expect(isConnectionError(err)).toBe(true);
+  });
+
+  it("detects a connection code buried in the cause chain", () => {
+    // The real shape seen on 2026-08-28: APIConnectionError -> TypeError:
+    // fetch failed -> AggregateError carrying code ETIMEDOUT.
+    const aggregate = Object.assign(new Error("connect timeout"), { code: "ETIMEDOUT" });
+    const fetchFailed = Object.assign(new TypeError("boom"), { cause: aggregate });
+    const outer = Object.assign(new Error("wrapped"), { cause: fetchFailed });
+    expect(isConnectionError(outer)).toBe(true);
+  });
+
+  it("detects a bare undici 'fetch failed'", () => {
+    expect(isConnectionError(new TypeError("fetch failed"))).toBe(true);
+  });
+
+  it("returns false for HTTP errors and unrelated failures", () => {
+    expect(isConnectionError({ status: 500, message: "server error" })).toBe(false);
+    expect(isConnectionError(new Error("Unexpected empty response from qwen"))).toBe(false);
+    expect(isConnectionError(null)).toBe(false);
+  });
+
+  it("terminates on a self-referencing cause chain", () => {
+    const err: { message: string; cause?: unknown } = { message: "loop" };
+    err.cause = err;
+    expect(isConnectionError(err)).toBe(false);
+  });
+});
+
+describe("isRetryable", () => {
+  it("covers both rate limits and connection failures", () => {
+    expect(isRetryable({ status: 429 })).toBe(true);
+    expect(isRetryable(new TypeError("fetch failed"))).toBe(true);
+  });
+
+  it("excludes errors that would fail identically on a retry", () => {
+    expect(isRetryable({ status: 400, message: "bad request" })).toBe(false);
+    expect(isRetryable({ status: 500, message: "server error" })).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // callLlm
 // ---------------------------------------------------------------------------
 
@@ -193,6 +259,7 @@ describe("callLlm", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     mockCall.mockReset();
+    resetLlmStats();
   });
 
   afterEach(() => {
@@ -255,7 +322,19 @@ describe("callLlm", () => {
     expect(mockCall).toHaveBeenCalledTimes(4);
   });
 
-  it("throws immediately on non-429 errors", async () => {
+  it("retries on a connection error", async () => {
+    const connErr = Object.assign(new Error("Connection error."), { name: "APIConnectionError" });
+    mockCall.mockRejectedValueOnce(connErr);
+    mockCall.mockResolvedValueOnce("success after retry");
+
+    const promise = callLlm("prompt", 1024);
+    await vi.advanceTimersByTimeAsync(5_000);
+
+    expect(await promise).toBe("success after retry");
+    expect(mockCall).toHaveBeenCalledTimes(2);
+  });
+
+  it("throws immediately on errors that are neither 429 nor connection failures", async () => {
     mockCall.mockRejectedValueOnce(new Error("server error"));
 
     await expect(callLlm("prompt")).rejects.toThrow("server error");
@@ -277,5 +356,269 @@ describe("callLlm", () => {
     const batch = Array.from({ length: 5 }, (_, i) => callLlm(`p${i}`));
     const results = await Promise.all(batch);
     expect(results).toEqual(["ok", "ok", "ok", "ok", "ok"]);
+  });
+
+  it("gives a connection error a longer ladder than a 429", async () => {
+    // The 2026-09-03 outage lasted ~4 min; the old shared 3-retry ladder gave
+    // up after 35 s. Connection failures now get 6 retries capped at 60 s.
+    const connErr = Object.assign(new Error("Connection error."), { name: "APIConnectionError" });
+    mockCall.mockRejectedValue(connErr);
+
+    const promise = callLlm("prompt");
+    promise.catch(() => {});
+
+    for (const ms of [5_000, 10_000, 20_000, 40_000, 60_000, 60_000]) {
+      await vi.advanceTimersByTimeAsync(ms);
+    }
+
+    await expect(promise).rejects.toThrow("Connection error.");
+    // 1 initial + 6 retries
+    expect(mockCall).toHaveBeenCalledTimes(7);
+  });
+
+  it("caps the connection backoff at 60 s instead of doubling to 160 s", async () => {
+    const connErr = Object.assign(new Error("Connection error."), { name: "APIConnectionError" });
+    mockCall.mockRejectedValue(connErr);
+    mockCall.mockRejectedValueOnce(connErr).mockRejectedValueOnce(connErr);
+
+    const promise = callLlm("prompt");
+    promise.catch(() => {});
+
+    // Walk to the 6th backoff. Uncapped it would be 5 * 2**5 = 160 s; capped it
+    // fires at 60 s, so the 7th attempt must already have happened by then.
+    for (const ms of [5_000, 10_000, 20_000, 40_000, 60_000]) {
+      await vi.advanceTimersByTimeAsync(ms);
+    }
+    expect(mockCall).toHaveBeenCalledTimes(6);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(mockCall).toHaveBeenCalledTimes(7);
+
+    await expect(promise).rejects.toThrow();
+  });
+
+  it("keeps the 429 ladder at 3 retries", async () => {
+    const err429 = Object.assign(new Error("rate limited"), { status: 429 });
+    mockCall.mockRejectedValue(err429);
+
+    const promise = callLlm("prompt");
+    promise.catch(() => {});
+
+    for (const ms of [5_000, 10_000, 20_000, 60_000]) {
+      await vi.advanceTimersByTimeAsync(ms);
+    }
+
+    await expect(promise).rejects.toThrow("rate limited");
+    expect(mockCall).toHaveBeenCalledTimes(4);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// llmStats / llmFailureRatio
+// ---------------------------------------------------------------------------
+
+describe("llm health accounting", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    mockCall.mockReset();
+    resetLlmStats();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("starts at zero and reports a 0 ratio with no samples", () => {
+    expect(llmStats).toEqual({ attempted: 0, failed: 0 });
+    expect(llmFailureRatio()).toBe(0);
+  });
+
+  it("counts one attempt per callLlm, not per retry", async () => {
+    const err429 = Object.assign(new Error("rate limited"), { status: 429 });
+    mockCall.mockRejectedValueOnce(err429).mockResolvedValueOnce("ok");
+
+    const promise = callLlm("prompt");
+    await vi.advanceTimersByTimeAsync(5_000);
+    await promise;
+
+    expect(llmStats).toEqual({ attempted: 1, failed: 0 });
+    expect(llmFailureRatio()).toBe(0);
+  });
+
+  it("counts a failure only once the retries are exhausted", async () => {
+    mockCall.mockRejectedValueOnce(new Error("bad request"));
+    mockCall.mockResolvedValueOnce("ok");
+
+    await expect(callLlm("a")).rejects.toThrow("bad request");
+    await callLlm("b");
+
+    expect(llmStats).toEqual({ attempted: 2, failed: 1 });
+    expect(llmFailureRatio()).toBe(0.5);
+  });
+
+  it("counts failures swallowed by translateToZh", async () => {
+    // translateToZh falls back to English rather than rethrowing, so without
+    // accounting inside callLlm a translation outage would leave no trace.
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    mockCall.mockRejectedValueOnce(new Error("nope"));
+
+    expect(await translateToZh("English body")).toBe("English body");
+    expect(llmStats).toEqual({ attempted: 1, failed: 1 });
+    expect(llmFailureRatio()).toBe(1);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// translateToZh
+// ---------------------------------------------------------------------------
+
+describe("translateToZh", () => {
+  beforeEach(() => {
+    mockCall.mockReset();
+  });
+
+  it("sends the English body through the translation prompt", async () => {
+    mockCall.mockResolvedValue("中文报告");
+    const out = await translateToZh("# English report");
+    expect(out).toBe("中文报告");
+    expect(mockCall).toHaveBeenCalledTimes(1);
+    const prompt = mockCall.mock.calls[0]![0];
+    expect(prompt).toContain("Simplified Chinese");
+    expect(prompt).toContain("# English report");
+  });
+
+  it("passes the caller's token budget through", async () => {
+    mockCall.mockResolvedValue("中文");
+    await translateToZh("body", 6144);
+    expect(mockCall.mock.calls[0]![1]).toBe(6144);
+  });
+
+  it("skips the LLM entirely for empty input", async () => {
+    const out = await translateToZh("   ");
+    expect(out).toBe("   ");
+    expect(mockCall).not.toHaveBeenCalled();
+  });
+
+  it("falls back to the English text when the call fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    mockCall.mockRejectedValue(new Error("boom"));
+    const out = await translateToZh("English body");
+    expect(out).toBe("English body");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// assertLlmHealthy / reportLlmHealth
+// ---------------------------------------------------------------------------
+
+describe("assertLlmHealthy", () => {
+  beforeEach(() => {
+    resetLlmStats();
+  });
+
+  const record = (attempted: number, failed: number) => {
+    llmStats.attempted = attempted;
+    llmStats.failed = failed;
+  };
+
+  it("passes when nothing has been attempted", () => {
+    expect(() => assertLlmHealthy("summary")).not.toThrow();
+  });
+
+  it("passes below the minimum sample size even at 100% failure", () => {
+    // A very quiet day may make only a handful of calls; 2/4 must not kill it.
+    record(4, 4);
+    expect(() => assertLlmHealthy("summary")).not.toThrow();
+  });
+
+  it("passes at the ordinary noise floor", () => {
+    record(40, 2);
+    expect(() => assertLlmHealthy("summary")).not.toThrow();
+  });
+
+  it("passes just under the abort ratio", () => {
+    record(10, 4);
+    expect(() => assertLlmHealthy("summary")).not.toThrow();
+  });
+
+  it("throws at the abort ratio", () => {
+    record(10, 5);
+    expect(() => assertLlmHealthy("summary")).toThrow(/appears to be down/);
+  });
+
+  it("throws on the 2026-09-03 shape — every call lost", () => {
+    record(30, 30);
+    expect(() => assertLlmHealthy("summary")).toThrow(/30\/30 LLM calls failed \(100%\)/);
+  });
+
+  it("names the stage that tripped it", () => {
+    record(10, 10);
+    expect(() => assertLlmHealthy("report")).toThrow(/end of the report phase/);
+  });
+});
+
+describe("reportLlmHealth", () => {
+  const originalSummary = process.env["GITHUB_STEP_SUMMARY"];
+
+  beforeEach(() => {
+    resetLlmStats();
+    delete process.env["GITHUB_STEP_SUMMARY"];
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    if (originalSummary !== undefined) process.env["GITHUB_STEP_SUMMARY"] = originalSummary;
+    else delete process.env["GITHUB_STEP_SUMMARY"];
+  });
+
+  it("does not write a step summary on a clean run", () => {
+    llmStats.attempted = 40;
+    const append = vi.spyOn(fs, "appendFileSync").mockReturnValue(undefined);
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    process.env["GITHUB_STEP_SUMMARY"] = "/tmp/step-summary";
+
+    reportLlmHealth();
+
+    expect(append).not.toHaveBeenCalled();
+  });
+
+  it("appends a warning to the Actions step summary when calls were lost", () => {
+    llmStats.attempted = 40;
+    llmStats.failed = 3;
+    const append = vi.spyOn(fs, "appendFileSync").mockReturnValue(undefined);
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    process.env["GITHUB_STEP_SUMMARY"] = "/tmp/step-summary";
+
+    reportLlmHealth();
+
+    expect(append).toHaveBeenCalledWith(
+      "/tmp/step-summary",
+      expect.stringContaining("3/40 LLM calls failed (8%)"),
+      "utf-8",
+    );
+  });
+
+  it("stays silent outside Actions", () => {
+    llmStats.attempted = 40;
+    llmStats.failed = 3;
+    const append = vi.spyOn(fs, "appendFileSync").mockReturnValue(undefined);
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    reportLlmHealth();
+
+    expect(append).not.toHaveBeenCalled();
+  });
+});
+
+describe("llmHealthLine", () => {
+  it("reports zero cleanly", () => {
+    resetLlmStats();
+    expect(llmHealthLine()).toBe("0/0 LLM calls failed (0%)");
+  });
+
+  it("rounds the percentage", () => {
+    resetLlmStats();
+    llmStats.attempted = 3;
+    llmStats.failed = 1;
+    expect(llmHealthLine()).toBe("1/3 LLM calls failed (33%)");
   });
 });

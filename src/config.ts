@@ -23,16 +23,16 @@ interface RawRepoEntry {
 interface RawConfig {
   cli_repos?: RawRepoEntry[];
   skills_repo?: string;
-  openclaw?: RawRepoEntry;
-  openclaw_peers?: RawRepoEntry[];
+  ade?: RawRepoEntry;
+  ade_peers?: RawRepoEntry[];
   infra_repos?: RawRepoEntry[];
 }
 
 export interface RadarConfig {
   cliRepos: RepoConfig[];
   skillsRepo: string;
-  openclaw: RepoConfig;
-  openclawPeers: RepoConfig[];
+  ade: RepoConfig;
+  adePeers: RepoConfig[];
   infraRepos: RepoConfig[];
 }
 
@@ -42,41 +42,34 @@ export interface RadarConfig {
 
 const DEFAULT_CLI_REPOS: RepoConfig[] = [
   { id: "claude-code", repo: "anthropics/claude-code", name: "Claude Code" },
-  { id: "codex", repo: "openai/codex", name: "OpenAI Codex" },
+  { id: "codex", repo: "openai/codex", name: "OpenAI Codex", discussions: true },
   { id: "gemini-cli", repo: "google-gemini/gemini-cli", name: "Gemini CLI" },
   { id: "copilot-cli", repo: "github/copilot-cli", name: "GitHub Copilot CLI" },
   { id: "opencode", repo: "anomalyco/opencode", name: "OpenCode" },
+  { id: "pi", repo: "earendil-works/pi", name: "Pi", discussions: true },
   { id: "qwen-code", repo: "QwenLM/qwen-code", name: "Qwen Code" },
-  {
-    id: "deepseek-harness",
-    repo: "deepseek-ai/deepseek-harness",
-    name: "DeepSeek Harness",
-    discussions: true,
-  },
 ];
 
 const DEFAULT_SKILLS_REPO = "anthropics/skills";
 
-const DEFAULT_OPENCLAW: RepoConfig = {
-  id: "openclaw",
-  repo: "openclaw/openclaw",
-  name: "OpenClaw",
+const DEFAULT_ADE: RepoConfig = {
+  id: "orca",
+  repo: "stablyai/orca",
+  name: "Orca",
   paginated: true,
 };
 
-const DEFAULT_OPENCLAW_PEERS: RepoConfig[] = [
-  { id: "nanobot", repo: "HKUDS/nanobot", name: "NanoBot", paginated: true },
-  { id: "hermes-agent", repo: "nousresearch/hermes-agent", name: "Hermes Agent" },
-  { id: "picoclaw", repo: "sipeed/picoclaw", name: "PicoClaw", paginated: true },
-  { id: "nanoclaw", repo: "qwibitai/nanoclaw", name: "NanoClaw" },
-  { id: "nullclaw", repo: "nullclaw/nullclaw", name: "NullClaw" },
-  { id: "ironclaw", repo: "nearai/ironclaw", name: "IronClaw" },
-  { id: "lobsterai", repo: "netease-youdao/LobsterAI", name: "LobsterAI" },
-  { id: "copaw", repo: "agentscope-ai/CoPaw", name: "CoPaw" },
-  { id: "moltis", repo: "moltis-org/moltis", name: "Moltis" },
-  { id: "zeptoclaw", repo: "qhkm/zeptoclaw", name: "ZeptoClaw" },
-  { id: "easyclaw", repo: "gaoyangz77/easyclaw", name: "EasyClaw" },
-  { id: "zeroclaw", repo: "zeroclaw-labs/zeroclaw", name: "ZeroClaw" },
+// Top ADEs after Orca, in the Conductor-alternatives ranking order.
+const DEFAULT_ADE_PEERS: RepoConfig[] = [
+  { id: "t3code", repo: "pingdotgg/t3code", name: "T3 Code" },
+  { id: "paseo", repo: "getpaseo/paseo", name: "Paseo" },
+  { id: "orchestrator", repo: "OrchestratorInc/agent-orchestrator", name: "Orchestrator" },
+  { id: "paradev", repo: "ParadevAI/Paradev", name: "Paradev" },
+  { id: "cmux", repo: "manaflow-ai/cmux", name: "cmux" },
+  { id: "emdash", repo: "generalaction/emdash", name: "Emdash" },
+  { id: "maestro", repo: "RunMaestro/Maestro", name: "Maestro" },
+  { id: "nimbalyst", repo: "nimbalyst/nimbalyst", name: "Nimbalyst" },
+  { id: "zeron", repo: "zeronsh/zeron", name: "Zeron" },
 ];
 
 // Inference engines, gateways and fine-tuning frameworks — the layer the CLI
@@ -112,8 +105,8 @@ export function loadConfig(configPath = "config.yml"): RadarConfig {
     return {
       cliRepos: DEFAULT_CLI_REPOS,
       skillsRepo: DEFAULT_SKILLS_REPO,
-      openclaw: DEFAULT_OPENCLAW,
-      openclawPeers: DEFAULT_OPENCLAW_PEERS,
+      ade: DEFAULT_ADE,
+      adePeers: DEFAULT_ADE_PEERS,
       infraRepos: DEFAULT_INFRA_REPOS,
     };
   }
@@ -130,12 +123,12 @@ export function loadConfig(configPath = "config.yml"): RadarConfig {
       ? raw.skills_repo.trim()
       : DEFAULT_SKILLS_REPO;
 
-  const openclaw = raw?.openclaw?.id && raw.openclaw.repo ? toRepoConfig(raw.openclaw) : DEFAULT_OPENCLAW;
+  const ade = raw?.ade?.id && raw.ade.repo ? toRepoConfig(raw.ade) : DEFAULT_ADE;
 
-  const openclawPeers =
-    Array.isArray(raw?.openclaw_peers) && raw.openclaw_peers.length > 0
-      ? raw.openclaw_peers.map(toRepoConfig)
-      : DEFAULT_OPENCLAW_PEERS;
+  const adePeers =
+    Array.isArray(raw?.ade_peers) && raw.ade_peers.length > 0
+      ? raw.ade_peers.map(toRepoConfig)
+      : DEFAULT_ADE_PEERS;
 
   const infraRepos =
     Array.isArray(raw?.infra_repos) && raw.infra_repos.length > 0
@@ -144,8 +137,8 @@ export function loadConfig(configPath = "config.yml"): RadarConfig {
 
   console.log(
     `[config] Loaded from ${configPath}: ` +
-      `${cliRepos.length} CLI repos, ${openclawPeers.length} OpenClaw peers, ${infraRepos.length} infra repos`,
+      `${cliRepos.length} CLI repos, ${adePeers.length} ADE peers, ${infraRepos.length} infra repos`,
   );
 
-  return { cliRepos, skillsRepo, openclaw, openclawPeers, infraRepos };
+  return { cliRepos, skillsRepo, ade, adePeers, infraRepos };
 }

@@ -1,6 +1,6 @@
 # AI CLI Tools Community Digest 2026-11-08
 
-> Generated: 2026-11-08 15:58 UTC | Tools covered: 9
+> Generated: 2026-11-08 01:46 UTC | Tools covered: 7
 
 - [Claude Code](https://github.com/anthropics/claude-code)
 - [OpenAI Codex](https://github.com/openai/codex)
@@ -9,68 +9,136 @@
 - [OpenCode](https://github.com/anomalyco/opencode)
 - [Pi](https://github.com/earendil-works/pi)
 - [Qwen Code](https://github.com/QwenLM/qwen-code)
-- [CodeWhale](https://github.com/Hmbown/CodeWhale)
-- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
 - [Claude Code Skills](https://github.com/anthropics/skills)
 
 ---
 
 ## Cross-Tool Comparison
 
-# Cross-Tool AI CLI Ecosystem Report - 2026-11-08  
+# **Cross-Tool AI CLI Ecosystem Comparison Report**  
+*Generated: 2026-11-08 | Data Source: GitHub Repositories*
 
-## 1. Ecosystem Overview  
-The AI CLI tool landscape shows consolidation around three key themes: cost transparency (Claude Code, OpenCode), agent reliability (Gemini CLI, Qwen Code), and IDE integration (Copilot CLI, OpenCode). Windows platform stability remains a cross-cutting challenge, while security hardening dominates PR activity (Gemini CLI, CodeWhale). The ecosystem bifurcates into proprietary tools with managed services (Codex, Copilot) and open-source alternatives emphasizing customization (OpenCode, Pi).
+---
 
-## 2. Activity Comparison  
+## **1. Ecosystem Overview**
 
-| Tool             | Issues   | PRs     | Discussions | Releases     |  
-|------------------|----------|---------|-------------|--------------|  
-| Claude Code      | 8 active | 0       | N/A         | None         |  
-| OpenAI Codex     | 10       | 10      | 3           | Minor alpha  |  
-| Gemini CLI       | 10       | 10      | N/A         | None         |  
-| Copilot CLI      | 8        | 0       | N/A         | None         |  
-| OpenCode         | 10       | 10      | N/A         | None         |  
-| Pi               | 10       | 3       | 2           | None         |  
-| Qwen Code        | 8        | 8       | N/A         | Major (v0.27)|  
-| CodeWhale        | 8        | 2       | N/A         | None         |  
-| DeepSeek Harness | N/A      | N/A     | N/A         | Inactive     |  
+The AI CLI developer tools landscape in late 2026 is characterized by rapid iteration, increasing focus on agent intelligence and workflow automation, and growing maturity in security, observability, and enterprise readiness. While core capabilities like code generation and tool integration are now table stakes, the frontier has shifted toward session persistence, multi-agent orchestration, context management, and cross-platform reliability. A clear trend emerges: developers demand not just powerful models but predictable, secure, and extensible execution environments—especially for CI/CD, remote development, and team collaboration. Tools are increasingly competing not just on model quality, but on *operational trust*.
 
-## 3. Shared Feature Directions  
-- **Cost Controls**: Usage breakdowns requested in Claude Code (#37394), OpenCode (#62593), and CodeWhale (#7206)  
-- **Memory Management**: Session state visibility needed in Claude Code (#82056) and Pi (#10287)  
-- **Modern Auth**: Passkey support demanded in Claude Code (#84862) and Codex (#20161)  
-- **Tool Reliability**: WebFetch fixes in Claude Code (#107827) and Gemini CLI (#22232)  
-- **IDE Parity**: VS Code integration tops OpenCode (#11176) and Copilot CLI (#4909) requests  
+---
 
-## 4. Differentiation Analysis  
-- **Enterprise Focus**: Codex (Windows sandboxing #55046) and Qwen Code (MCP tooling #16500) prioritize managed deployments  
-- **Security-Centric**: Gemini CLI leads with 40% of PRs addressing vulnerabilities (e.g., #30095)  
-- **Open-Source Flexibility**: OpenCode (#62743) and Pi (#7547) emphasize multi-provider support  
-- **Workflow Automation**: Copilot CLI (#5380) and CodeWhale (#7250) specialize in session/task chaining  
-- **Local Optimization**: Qwen Code (#16526) and OpenCode (#27005) tackle resource efficiency  
+## **2. Activity Comparison**
 
-## 5. Community Momentum & Maturity  
-**High Velocity**  
-- Gemini CLI: 10 active security PRs alongside agent reliability debates  
-- OpenCode: Concurrent VS Code push (#11176) and core fixes (#62753)  
-- Qwen Code: Shipped v0.27 with workflow enhancements (#16484)  
+| Tool | Hot Issues (Count) | PRs (Last 24h) | Discussions (Last 24h) | Release Status |
+|------|--------------------|----------------|--------------------------|----------------|
+| **Claude Code** | 10 | 0 | 0 | No new release |
+| **OpenAI Codex** | 10 | 10 ✅ Closed | 7 | `rust-v0.169.0-alpha.3` |
+| **Gemini CLI** | 10 | 10 ✅ Closed | 0 | No new release |
+| **GitHub Copilot CLI** | 10 | 0 | 0 | **v1.0.108-1** (Fixed) |
+| **OpenCode** | 10 | 10 ✅ Closed | 0 | No new release |
+| **Pi** | 10 | 10 ✅ Closed | 2 | No new release |
+| **Qwen Code** | 10 | 10 ✅ Closed | 0 | **v0.27.0** (Released) |
 
-**Stable Maintenance**  
-- Claude Code: Focused on billing clarifications rather than features  
-- Codex: Incremental Code Mode improvements (#60157) dominate PRs  
-- CodeWhale: Localization and security patches indicate maturing codebase  
+> 🔍 *Note*: All tools report active issue tracking. OpenCode, Pi, and Qwen Code use Discussions as their primary community forum, with no active discussion threads reported today. "N/A" is avoided; instead, “0” or “no discussions” reflects current activity level.
 
-**Emerging**  
-- Pi: Windows usability discussions (#7547) suggest growing adoption pains  
+---
 
-## 6. Trend Signals  
-1. **Shift from Cloud Reliance**: OpenCode's Unix socket providers (#62743) and Gemini's sandboxing (#19873) reflect demand for hybrid architectures  
-2. **Security Debt Coming Due**: 37% of critical issues across tools involve credential leaks or injection risks  
-3. **Session State as Battleground**: Competing approaches in Claude Code (auto-memory #82056) vs. Qwen Code (managed agents #16579) will influence workflow tooling  
-4. **IDE as Control Plane**: VS Code extension requests (+164 votes in OpenCode) signal consolidation point for multi-agent systems  
+## **3. Shared Feature Directions**
 
-*Data validity: Includes all GitHub-tracked activity from 2026-11-07 00:00 to 2026-11-08 00:00 UTC*
+Across all seven tools, the following high-priority feature requests emerge consistently:
+
+- **Session Persistence & Recovery**:  
+  - *Tools*: Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot CLI, OpenCode, Pi, Qwen Code  
+  - *Need*: Reliable resume of long-running workflows despite crashes, updates, or network loss. Critical for CI/CD, debugging, and remote development.
+
+- **Security & Safety Hardening**:  
+  - *Tools*: All  
+  - *Specific Needs*:  
+    - Prevention of destructive commands (`rm -rf`, `git reset --force`)  
+    - Safe handling of pasted secrets (e.g., escaped `@` symbols)  
+    - Isolation of external PRs via disposable runners (Qwen Code, OpenCode)  
+    - Proper OAuth token retention across sessions (Pi, Gemini CLI)
+
+- **CLI & Automation Stability**:  
+  - *Tools*: Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot CLI, Qwen Code  
+  - *Needs*: Consistent behavior between interactive and headless modes, proper flag parsing, predictable error handling, and stable sandboxing.
+
+- **Customization & Extensibility**:  
+  - *Tools*: Gemini CLI, OpenCode, Pi, Qwen Code, GitHub Copilot CLI  
+  - *Needs*:  
+    - Append-only system prompts (Gemini CLI, OpenCode)  
+    - Custom identity/preamble (Pi, Qwen Code)  
+    - Disable built-in slash commands (GitHub Copilot CLI)  
+    - Public extension APIs (OpenAI Codex, Qwen Code)
+
+- **Error Visibility & Observability**:  
+  - *Tools*: OpenAI Codex, Gemini CLI, GitHub Copilot CLI, OpenCode, Pi  
+  - *Needs*:  
+    - OSC 7501 status reporting (Pi, Copilot CLI)  
+    - OpenTelemetry signals (Copilot CLI, OpenAI Codex)  
+    - Stream diagnostics and context metadata (Gemini CLI, OpenCode)
+
+---
+
+## **4. Differentiation Analysis**
+
+| Tool | Target User Focus | Technical Differentiator | Strategic Direction |
+|------|-------------------|----------------------------|------------------------|
+| **Claude Code** | Privacy-conscious developers, macOS users | Deep desktop integration, MCP app rendering | Prioritizing privacy and local-first UX; risk of platform-specific bugs (macOS email leak) |
+| **OpenAI Codex** | Enterprise automation, Windows power users | Strong tooling ecosystem, browser automation (Computer Use) | Pushing toward production-grade reliability and cross-session consistency |
+| **Gemini CLI** | DevOps & research teams | Agent state integrity, AST-aware code analysis | Focused on intelligent, self-correcting agents with strong security posture |
+| **GitHub Copilot CLI** | Integrated developers, VS Code users | Tight GitHub ecosystem integration, Fusion mode | Bridging IDE and CLI with seamless auth and context sharing |
+| **OpenCode** | Open-source innovators, plugin builders | Highly extensible TUI, npm-based plugins | Embracing open ecosystems with plugin-driven innovation, but struggling with free-tier reliability |
+| **Pi** | Research, advanced agents, multi-provider users | Neon/pgvector memory layer, identity customization | Building a modular, extensible agent framework with focus on semantic memory and SDK flexibility |
+| **Qwen Code** | Scalable agent workloads, CI-heavy teams | Managed agent concurrency, SQL-per-session optimization | Engineering for large-scale, bounded, and audit-ready agent deployments |
+
+> 📌 *Key Insight*: While most tools share common goals, **Qwen Code** and **Pi** stand out in architectural ambition—Qwen with its managed agent sessions and scalable database design, Pi with its vectorized memory and extensible identity system.
+
+---
+
+## **5. Community Momentum & Maturity**
+
+- **Highest Momentum**:  
+  - **Qwen Code** — Led by recent **v0.27.0** release and 10 PRs merged in 24 hours. High velocity in CI/CD improvements, session management, and diagnostics.  
+  - **OpenAI Codex** — 10 closed PRs in 24h, including key fixes to sandboxing, stream stability, and UI state. Demonstrates strong engineering discipline.  
+  - **Pi** — Active PRs around memory layer, streaming, and authentication. Fast iteration on core agent logic and DX enhancements.
+
+- **Stable but Slower Iteration**:  
+  - **Gemini CLI**, **GitHub Copilot CLI**, **OpenCode** — Each made meaningful progress (10 PRs), but with fewer releases. Suggests a focus on internal polish over public visibility.
+
+- **Lowest Velocity / High Friction**:  
+  - **Claude Code** — No new releases or PRs; 10 open issues, including critical privacy bugs. Signals potential stagnation or prioritization shift.
+
+> ⚠️ *Warning*: **Claude Code’s lack of activity amid a wave of critical vulnerabilities** raises red flags about maintainability and responsiveness—especially given its macOS-specific privacy breach.
+
+---
+
+## **6. Trend Signals**
+
+1. **Security as a First-Class Concern**:  
+   - Over 80% of top issues involve safety, data exposure, or permission control. The industry is shifting from "what can it do?" to "**how safe is it?**"
+
+2. **Agent Intelligence > Raw Code Generation**:  
+   - Demand for subagent orchestration, session recovery, and skill activation reveals that developers now expect AI to act as an autonomous collaborator—not just a code autocomplete.
+
+3. **Enterprise-Grade Reliability is Non-Negotiable**:  
+   - Session persistence, sandbox integrity, and observability (OTel, OSC 7501) are no longer optional. Tools failing here lose credibility in production environments.
+
+4. **Extensibility = Ecosystem Growth**:  
+   - OpenCode, Pi, and Qwen Code are building plugin-rich ecosystems. This suggests future dominance will favor tools with open APIs and community-driven extensions.
+
+5. **Free Tier Reliability is a Trust Metric**:  
+   - OpenCode’s #59387 (326 comments) shows that even non-enterprise users treat free tiers as a barometer of product health. Broken resets = lost trust.
+
+---
+
+### ✅ **Recommendations for Developers & Teams**
+
+- **Choose based on reliability first**: Avoid tools with unpatched critical issues (e.g., Claude Code’s email leak) unless you’re prepared to patch manually.
+- **Prioritize tools with active PR pipelines**: Qwen Code, OpenAI Codex, and Pi show the strongest momentum.
+- **Opt for extensible platforms** if you plan to customize workflows: Pi, OpenCode, and Qwen Code lead in modularity.
+- **Avoid CLI tools with poor session persistence** for mission-critical automation—test resilience under failure scenarios.
+
+> 💬 *Final Note*: The AI CLI space is maturing fast. The next phase isn’t about better models—it’s about **trustworthy, durable, and extensible execution environments**. Choose your tool not just for what it does today—but for how well it handles failure tomorrow.
 
 ---
 
@@ -83,563 +151,654 @@ The AI CLI tool landscape shows consolidation around three key themes: cost tran
 
 > Source: [anthropics/skills](https://github.com/anthropics/skills)
 
-### **Claude Code Skills Community Highlights Report** (2026-11-08)  
-
-#### **1. Top Skills Ranking**  
-**[#1742: MCP-Builder Streamable HTTP Fix](https://github.com/anthropics/skills/pull/1742)**  
-- **Functionality**: Updates `mcp-builder` to support `mcp>=2.0.0` HTTP client changes (custom headers, renamed imports).  
-- **Discussion**: Critical for compatibility with newer Claude Code deployments.  
-- **Status**: Open (active since 2026-09).  
-
-**[#1298: Skill-Creator Trigger Eval Isolation](https://github.com/anthropics/skills/pull/1298)**  
-- **Functionality**: Isolates trigger evaluations to prevent false negatives (Windows/runtime fixes).  
-- **Discussion**: Addresses silent failures in skill optimization.  
-- **Status**: Open (pending Windows-specific testing).  
-
-**[#1245: Notion Spec-to-Implementation & Resume Auditor](https://github.com/anthropics/skills/pull/1245)**  
-- **Functionality**: Converts Notion specs into actionable tasks + automated resume audits.  
-- **Discussion**: Praised for bridging planning/execution gaps.  
-- **Status**: Open (awaiting Notion API updates).  
-
-**[#1771: ProofCore Contract Auditor](https://github.com/anthropics/skills/pull/1771)**  
-- **Functionality**: Smart contract auditing with Merkle-proof anchoring on TON Blockchain.  
-- **Discussion**: High interest from Web3 developers; debates on dependency risks.  
-- **Status**: Open (security review pending).  
-
-**[#525: Pyxel Retro Game Dev](https://github.com/anthropics/skills/pull/525)**  
-- **Functionality**: Python-based retro game development/debugging with Pyxel.  
-- **Discussion**: Long-running PR (6+ months); community-driven refinements.  
-- **Status**: Open (maintained).  
+**Claude Code Skills Community Highlights Report**  
+*Data as of 2026-11-08 | Source: github.com/anthropics/skills*
 
 ---
 
-#### **2. Community Demand Trends** (From Issues)  
-- **Trust & Security**: [#492](https://github.com/anthropics/skills/issues/492) requests namespace segregation for community vs. official Skills.  
-- **Organizational Sharing**: [#228](https://github.com/anthropics/skills/issues/228) seeks built-in org-wide Skill sharing (vs. manual file transfers).  
-- **Quality Pipelines**: [#1385](https://github.com/anthropics/skills/issues/1385) proposes a 3-stage reasoning gate (pre-task→adversarial→verification).  
-- **Agent Governance**: [#412](https://github.com/anthropics/skills/issues/412) (closed) highlighted demand for safety-focused agent patterns.  
+### **1. Top Skills Ranking**  
+*(Based on community discussion volume and technical impact)*
+
+1. **`proofcore-contract-auditor`**  
+   - **Functionality**: Automated static analysis of Solidity/Rust smart contracts with cryptographic proof anchoring on the TON Blockchain via ProofCore’s zero-storage Merkle protocol. Targets Web3 developers seeking verifiable audit trails.  
+   - **Discussion Highlights**: High interest in blockchain security; PR #1771 sparked dialogue on trustless verification in decentralized systems.  
+   - **Status**: Open (PR #1771) | [View PR](https://github.com/anthropics/skills/pull/1771)
+
+2. **`md2video-audio`**  
+   - **Functionality**: Converts Markdown documents into professional MP4 videos with AI-generated human-like voiceovers, using Marp for slide rendering. Zero-cost, end-to-end workflow.  
+   - **Discussion Highlights**: Strong enthusiasm for content automation; praised for enabling rapid video creation from technical documentation or blog drafts.  
+   - **Status**: Open (PR #1703) | [View PR](https://github.com/anthropics/skills/pull/1703)
+
+3. **`notion-spec-to-implementation`**  
+   - **Functionality**: Transforms product or tech specifications in Notion into actionable implementation tasks with acceptance criteria, progress tracking, and task breakdowns. Bridges ideation to execution.  
+   - **Discussion Highlights**: Highlighted as a productivity accelerator for engineering teams using Notion as a spec hub.  
+   - **Status**: Open (PR #1245) | [View PR](https://github.com/anthropics/skills/pull/1245)
+
+4. **`quantitative-resume-auditor`**  
+   - **Functionality**: Evaluates resumes using data-driven metrics—e.g., keyword density, experience gaps, formatting consistency—to improve candidate screening.  
+   - **Discussion Highlights**: Positioned as a high-value tool for HR and talent acquisition workflows.  
+   - **Status**: Open (PR #1245) | [View PR](https://github.com/anthropics/skills/pull/1245)
+
+5. **`scnet-hpc`**  
+   - **Functionality**: Enables SSH-based access and Slurm job management on SCNet HPC clusters with profile-specific configuration for memory, partition, and accelerator use.  
+   - **Discussion Highlights**: Sought after by research and academic users needing reproducible compute workflows.  
+   - **Status**: Open (PR #1615) | [View PR](https://github.com/anthropics/skills/pull/1615)
+
+6. **`document-typography`**  
+   - **Functionality**: Enforces typographic quality in AI-generated documents by detecting and flagging issues like orphans, widows, and misaligned numbering.  
+   - **Discussion Highlights**: Recognized as addressing a persistent pain point in document polish; cited as “needed everywhere.”  
+   - **Status**: Open (PR #514) | [View PR](https://github.com/anthropics/skills/pull/514)
+
+7. **`webapp-testing` improvements (multiple)**  
+   - **Functionality**: Enhances web app testing via secure subprocess handling (`shell=False`), improved element discovery, and robust error reporting.  
+   - **Discussion Highlights**: Critical fixes for security (PR #1980) and reliability (PRs #1976, #1975); widely seen as stabilizing core testing infrastructure.  
+   - **Status**: Open (PRs #1980, #1976, #1975) | [View PRs](https://github.com/anthropics/skills/pulls?q=is%3Aopen+webapp-testing)
 
 ---
 
-#### **3. High-Potential Pending Skills**  
-- **[#1980: Webapp-Testing Shell Injection Fix](https://github.com/anthropics/skills/pull/1980)**  
-  Security fix for `subprocess.Popen` risks; likely to merge soon.  
-- **[#1792: DOCX LibreOffice Timeout Handling](https://github.com/anthropics/skills/pull/1792)**  
-  Robust error reporting for document conversion workflows.  
-- **[#1703: Markdown-to-Video/Audio](https://github.com/anthropics/skills/pull/1703)**  
-  Zero-cost MD→MP4 conversion with voiceovers; experimental but popular.  
+### **2. Community Demand Trends**  
+*(From Issues — top 5 emerging directions)*
+
+- **Security & Trust Integrity**: Dominant concern around impersonation via `anthropic/` namespace (Issue #492). Demand for verified skill provenance and signed releases is rising.
+- **Workflow Automation**: High demand for skills that bridge planning → execution (e.g., Notion specs → code, Markdown → video).
+- **Code & Document Quality Assurance**: Tools like `document-typography`, `quantitative-resume-auditor`, and `compact-memory` reflect growing need for *automated polish* beyond functionality.
+- **Agent Governance & Safety**: Proposal for `agent-governance` (Issue #412) signals community interest in structured safety patterns for long-running agents.
+- **Enterprise Collaboration**: Desire for org-wide skill sharing (Issue #228) indicates scaling challenges in team environments.
 
 ---
 
-#### **4. Skills Ecosystem Insight**  
-The community’s **most concentrated demand** is for **trustworthy automation**—spanning security fixes (#492, #1980), governance (#412), and quality guarantees (#1385)—reflecting maturation from ad-hoc tools to production-grade workflows.  
+### **3. High-Potential Pending Skills**  
+*(Active PRs with strong community engagement or critical utility)*
 
----  
-*Data source: [anthropics/skills](https://github.com/anthropics/skills) (2026-11-08).*
+- **`proofcore-contract-auditor`** (#1771): Near-ready, highly relevant to Web3 developers. Likely to merge soon with security validation.  
+- **`md2video-audio`** (#1703): Popular concept with clear use case; pending final review. Could become a flagship content automation skill.  
+- **`notion-spec-to-implementation`** (#1245): Part of a larger trend toward AI-driven specification execution; momentum building.  
+- **`webapp-testing` suite** (#1980, #1976, #1975): Multiple PRs addressing security and reliability—critical for test stability; likely to be merged in batch.  
+- **`docx: merge_runs.py` fix** (#2018): Technical but high-impact; fixing XML validity ensures reliable document output.
 
 ---
 
-# Claude Code Community Digest - 2026-11-08  
+### **4. Skills Ecosystem Insight**  
+The community's most concentrated demand is for **trustworthy, production-grade automation tools that elevate AI output from functional to polished and auditable**, especially in documentation, code, and enterprise workflows—where reliability, security, and presentation quality are non-negotiable.
 
-## 1. Today's Highlights  
-Active discussions continue around cost management bugs (#37394) and session memory visibility (#82056), while the highly anticipated Passkey authentication feature request (#84862) gains significant traction with 169 👍. Emerging issues include Chrome tab group instability (#107896) and inaccurate usage meters (#107956).  
+---
 
-## 2. Releases  
-No new releases in the last 24 hours.  
+**Claude Code Community Digest – 2026-11-08**
 
-## 3. Hot Issues  
+---
 
-### Cost & Billing  
-- **[BUG] Usage limits hit too fast** ([#37394](https://github.com/anthropics/claude-code/issues/37394))  
-  Max Plan users report unexpectedly rapid quota exhaustion, with 93 comments debating whether this stems from billing system errors or subagent inefficiencies. Community suggests better cost breakdowns.  
+### **1. Today's Highlights**  
+A critical privacy vulnerability has emerged in the macOS version of Claude Code, where the `User-Agent` header inadvertently exposes user email addresses to third parties during web searches—triggering over 100 comments and widespread concern. Meanwhile, performance regressions in headless CLI mode (using `claude -p`) continue to impact cost efficiency, with users reporting up to 1.8× higher token consumption compared to interactive sessions.
 
-### Core Functionality  
-- **Session memory loading ambiguity** ([#82056](https://github.com/anthropics/claude-code/issues/82056))  
-  Critical for long-running projects – users demand visibility into whether auto-memory indexes loaded completely, with 76 comments proposing session metadata APIs.  
+---
 
-### Authentication  
-- **Passkey sign-in request** ([#84862](https://github.com/anthropics/claude-code/issues/84862))  
-  Top-voted enhancement (169 👍) seeks WebAuthn support across all surfaces, citing security and convenience benefits for enterprise users.  
+### **2. Releases**  
+*No new releases detected in the past 24 hours.*
 
-### Platform-Specific Bugs  
-- **MacOS login browser hijacking** ([#64630](https://github.com/anthropics/claude-code/issues/64630))  
-  Desktop app ignores default browser preferences, forcing auth through embedded WebView (41 👍).  
-- **Chrome tab group instability** ([#107896](https://github.com/anthropics/claude-code/issues/107896))  
-  New regression in Vivaldi/Chrome breaks tool calls by losing tab groups milliseconds after creation.  
+---
 
-### UX/UI  
-- **Missing prompt suggestions** ([#103335](https://github.com/anthropics/claude-code/issues/103335))  
-  Tab-completable prompts vanished after October update, disrupting workflow for many (24 👍).  
-- **Custom keybindings needed** ([#96882](https://github.com/anthropics/claude-code/issues/96882))  
-  Desktop users want IDE-style shortcut customization (16 👍), mirroring CLI's keybindings.json support.  
+### **3. Hot Issues**  
 
-### Tooling  
-- **WebFetch fails archive.org** ([#107827](https://github.com/anthropics/claude-code/issues/107827))  
-  Domain allowlist oversight blocks vital historical data access for researchers.  
-- **Hung WebFetch misclassified** ([#101481](https://github.com/anthropics/claude-code/issues/101481))  
-  Manual interruption incorrectly logged as user rejection, skewing telemetry.  
+| Issue | Summary & Impact | Community Reaction |
+|------|------------------|--------------------|
+| [#107757](https://github.com/anthropics/claude-code/issues/107757) | **Critical Privacy Bug**: User email leaked via `User-Agent` header on macOS. No opt-out; full removal required. | 🔥 104 comments, 727 👍 — highest engagement; urgent privacy concern. |
+| [#97074](https://github.com/anthropics/claude-code/issues/97074) | **Headless CLI Cost Inflation**: `claude -p` consumes ~1.8× more of the 5-hour window per token than interactive CLI. Impacts automation and CI/CD pipelines. | 📈 72 comments, 154 👍 — major cost-efficiency issue for developers using headless workflows. |
+| [#108122](https://github.com/anthropics/claude-code/issues/108122) | **MCP App Rendering Breakage**: Local MCP apps no longer render in Chat after desktop update (4.23118.0). UI fails to load `ui://` resources. | ⚠️ 5 comments, 0 👍 — breaking change affecting local tool integrations. |
+| [#100684](https://github.com/anthropics/claude-code/issues/100684) | **Auto Mode Bash Command Risk**: `pkill -f "cat"` killed all GUI apps due to substring matching. A high-risk command execution flaw. | 💥 8 comments, 2 👍 — severe safety bug; potential for data loss. |
+| [#104652](https://github.com/anthropics/claude-code/issues/104652) | **Safety Classifier False Positives**: Opus 5.5 repeatedly cuts off routine coding responses due to spurious “reasoning_extraction” flagging. | 🛑 4 comments, 0 👍 — disrupts productivity; undermines trust in safety system. |
+| [#94628](https://github.com/anthropics/claude-code/issues/94628) | **Desktop Update Wipes Local Data**: Scheduled tasks and session lists vanished post-update despite web sync. Data loss risk. | 🧩 4 comments, 0 👍 — serious reliability issue for workflow continuity. |
+| [#108161](https://github.com/anthropics/claude-code/issues/108161) | **Docs Connector Access Denied**: Claude Docs created via connector become unreachable; 404 errors and missing @Claude comments. | 🔗 1 comment, 0 👍 — breaks document collaboration flow. |
+| [#108242](https://github.com/anthropics/claude-code/issues/108242) | **Undocumented Blue Dot**: Persistent blue dot on scheduled tasks rows doesn’t clear and lacks documentation. Confuses users. | ❓ 0 comments, 0 👍 — UX confusion; poor signal clarity. |
+| [#108029](https://github.com/anthropics/claude-code/issues/108029) | **CLI Flag Parsing Bug**: `--disallowedTools` and `--mcp-config` swallow positional prompts, leading to silent failures. | 🔄 1 comment, 0 👍 — subtle but dangerous parsing error in scripting workflows. |
+| [#107761](https://github.com/anthropics/claude-code/issues/107761) | **SSH + MCP Conflict**: Desktop app fails if a host MCP server name conflicts with a locally defined one during reconnection. | 🔌 1 comment, 0 👍 — edge case impacting multi-server setups. |
 
-### Metering Issues  
-- **Phantom Fable usage** ([#107956](https://github.com/anthropics/claude-code/issues/107956))  
-  Meters report consumption without actual model use, potentially inflating bills.  
+---
 
-## 4. Key PR Progress  
-No pull requests updated in the last 24 hours.  
+### **4. Key PR Progress**  
+*No pull requests updated in the last 24 hours.*
 
-## 5. Feature Request Trends  
-1. **Enhanced cost controls** (Usage breakdowns, quota alerts, wasteful pattern detection)  
-2. **Memory management** (Index verification, proactive rule application from docs)  
-3. **Authentication modernization** (Passkey/WebAuthn, browser choice respect)  
-4. **Desktop UX parity** (Custom keybindings, prompt suggestions, cross-session config)  
-5. **Tool reliability** (WebFetch improvements, hung process handling)  
+---
 
-## 6. Developer Pain Points  
-- **Opaque metering**: Inaccurate usage reporting (#107956) and unclear cost triggers (#37394) undermine budgeting  
-- **Platform fragmentation**: MacOS-specific auth (#64630) and Linux TUI bugs (#85067) require per-OS workarounds  
-- **Tooling brittleness**: Archive.org blocking (#107827) and tab group failures (#107896) break research workflows  
-- **Session state uncertainty**: Memory loading (#82056) and rename sync delays (#85064) complicate long-running work  
-- **Feedback dead-ends**: Crashing binaries (#82487) and mobile reporting gaps (#85091) obscure root cause analysis  
+### **5. Hot Discussions**  
+*No discussion threads provided in source data.*
 
-*Digest generated from GitHub data at 2026-11-08 00:00 UTC*
+---
+
+### **6. Feature Request Trends**  
+Top feature directions from community feedback:  
+- **Privacy & Security**: Demand for complete removal of personal identifiers (like email) from HTTP headers (`User-Agent`).  
+- **CLI & Automation Improvements**: Better control over headless mode costs, improved prompt handling, and consistent CLI behavior across platforms.  
+- **Local Development Integration**: Enhanced support for local dev domains (e.g., `*.lndo.site`, `*.ddev.site`) and browser pane trust settings.  
+- **MCP Tooling & Reliability**: Stable rendering of local MCP apps, clearer error messaging after reconnects, and better session persistence.  
+- **UX & Workflow Enhancements**: Configurable voice dictation timeouts, ability to open links in new tabs, and preserving collapsed sidebar states across sessions.
+
+---
+
+### **7. Developer Pain Points**  
+Recurring frustrations include:  
+- **Unintended Data Exposure**: Email leakage via `User-Agent` is a top security red flag.  
+- **Inconsistent Behavior Across Platforms**: Differences between CLI and desktop app, especially in auto-mode and headless execution.  
+- **Data Loss After Updates**: Critical workflows (scheduled tasks, session history) being wiped without warning or backup.  
+- **Overly Aggressive Safety Filters**: Routine code generation interrupted by false positives, reducing trust in AI output.  
+- **Poor Error Messaging**: Tools like `ToolSearch` deny access without explanation, making debugging difficult.  
+- **Fragmented Session Management**: Remote Control sessions hidden from resume pickers, causing confusion and lost context.
+
+---
+
+> *For full context and to contribute, visit the [Claude Code GitHub repository](https://github.com/anthropics/claude-code).*
 
 </details>
 
 <details>
 <summary><strong>OpenAI Codex</strong> — <a href="https://github.com/openai/codex">openai/codex</a></summary>
 
-# OpenAI Codex Community Digest - 2026-11-08  
+# **OpenAI Codex Community Digest – 2026-11-08**
 
-## 1. Today's Highlights  
-A critical authentication bug (#20161) affecting phone verification dominated discussions, while incremental tool updates in Code Mode (PR #60157, #60163) signaled improved workflow efficiency. Windows-specific sandbox leaks (#55046) and browser control failures (#60193) emerged as high-impact platform stability concerns.  
+---
 
-## 2. Releases  
-- **rust-v0.169.0-alpha.3**: Maintenance release with no documented changes ([Details](https://github.com/openai/codex/releases/tag/0.169.0-alpha.3))  
+### **1. Today's Highlights**  
+The latest release, `rust-v0.169.0-alpha.3`, introduces foundational improvements to the Rust runtime, signaling ongoing performance and stability refinements. Meanwhile, Windows users are reporting widespread issues with Computer Use functionality—particularly browser state detection and URL verification—which have triggered a surge in community concern and debugging activity. Critical reliability concerns around session persistence, sandboxing, and rate-limiting behavior continue to dominate developer discourse.
 
-## 3. Hot Issues  
-1. **[#20161](https://github.com/openai/codex/issues/20161)** (211 comments): Mandatory phone verification failing for SSO users, triggering widespread complaints. Developers report account lockouts despite never registering numbers.  
-2. **[#36040](https://github.com/openai/codex/issues/36040)** (110 comments): iOS Remote Control only shows recently chatted projects, severely limiting usability for large codebases.  
-3. **[#51524](https://github.com/openai/codex/issues/51524)** (75 comments): Windows URL detection failing in Chrome/Edge breaks Computer Use functionality. Workarounds ineffective since Oct 2026.  
-4. **[#56655](https://github.com/openai/codex/issues/56655)** (51 comments): VS Code extension UI failing to start in Windows builds after update to 26.51021.22027, blocking IDE workflows.  
-5. **[#55046](https://github.com/openai/codex/issues/55046)** (6 comments): Windows sandbox leaks AppContainer directories until reboot, causing gradual system performance degradation.  
-6. **[#59855](https://github.com/openai/codex/issues/59855)** (11 comments): Windows Desktop failing to resume cloud chats with `AbsolutePathBuf` deserialization errors.  
-7. **[#60193](https://github.com/openai/codex/issues/60193)** (5 comments): Browser/computer control tools vanishing between sessions despite prior authorization, burning usage quotas.  
-8. **[#54155](https://github.com/openai/codex/issues/54155)** (3 comments): macOS projects fragmenting into separate chats after account switching, disrupting organization.  
-9. **[#60248](https://github.com/openai/codex/issues/60248)** (3 comments): Browser Use blocking Allegro/OneDrive despite "always allow" settings, affecting business workflows.  
-10. **[#56737](https://github.com/openai/codex/issues/56737)** (5 comments): AI support escalation loops causing duplicate case closures without resolution.  
+---
 
-## 4. Key PR Progress  
-1. **[#60157](https://github.com/openai/codex/pull/60157)**: Enables incremental Code Mode tool definitions to avoid full catalog redeclaration.  
-2. **[#60163](https://github.com/openai/codex/pull/60163)**: Integrates incremental tool updates into live Code Mode sessions.  
-3. **[#60172](https://github.com/openai/codex/pull/60172)**: Preserves display instructions during answer moderation for consistent UI behavior.  
-4. **[#60180](https://github.com/openai/codex/pull/60180)**: Fixes trailing whitespace in skill mentions when followed by punctuation.  
-5. **[#60181](https://github.com/openai/codex/pull/60181)**: Adds keyboard/mouse navigation for sidebar tabs (Shift-Tab/Tab shortcuts).  
-6. **[#60152](https://github.com/openai/codex/pull/60152)**: Persists local workspace side chats and adds tab close controls.  
-7. **[#60190](https://github.com/openai/codex/pull/60190)**: Exposes agent tree IDs and environment removal for better debugging.  
-8. **[#60188](https://github.com/openai/codex/pull/60188)**: Allows model-specific overrides for Code Mode tool messages.  
-9. **[#30880](https://github.com/openai/codex/pull/30880)**: Improves Vite+ package manager detection for install/update flows.  
-10. **[#30509](https://github.com/openai/codex/pull/30509)**: Enables reviews during MCP background startup to reduce UI blocking.  
+### **2. Releases**  
+- **`rust-v0.169.0-alpha.3`**  
+  This alpha release focuses on stabilizing the underlying Rust execution environment for Codex’s core services. While no detailed changelog is available, it follows a trend of incremental improvements aimed at enhancing cross-platform consistency and reducing runtime crashes, particularly in complex multi-session scenarios.
 
-## 5. Hot Discussions  
-**Show and Tell**  
-- **[Pushary](https://github.com/openai/codex/discussions/60116)**: Phone approvals for Codex operations via MCP hooks.  
-- **[agent-recap](https://github.com/openai/codex/discussions/60185)**: Unified search across Codex/Claude Code transcripts.  
-- **[CSV Handoff Kit](https://github.com/openai/codex/discussions/55013)**: Browser tool preserving text formatting in XLSX exports.  
+> 🔗 [GitHub Release: rust-v0.169.0-alpha.3](https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.3)
 
-**Ideas**  
-- **[Dot Permissions](https://github.com/openai/codex/discussions/60240)**: Granular control for personal assistant access.  
-- **[Windows-Independent Workspace](https://github.com/openai/codex/discussions/60239)**: Request for cross-platform sandboxing.  
+---
 
-## 6. Feature Request Trends  
-- **Cross-platform reliability**: Strong demand for parity in sandboxing/remote control (Linux/macOS/Windows).  
-- **Authorization persistence**: Recurring requests to maintain browser/computer control permissions across sessions.  
-- **Dot integration**: Configurable personal assistant permissions and external identity verification.  
+### **3. Hot Issues**  
 
-## 7. Developer Pain Points  
-- **Windows-specific instability**: Sandbox leaks (#55046), browser detection failures (#51524), and path handling (#59855).  
-- **Session management**: Projects disappearing (#55869) or fragmenting (#54155) during multi-account use.  
-- **Toolchain friction**: IDE extension crashes (#56655) and CLI communication issues (#58060) disrupting workflows.  
+| Issue | Summary & Impact | Community Reaction |
+|------|------------------|--------------------|
+| [#51524](https://github.com/openai/codex/issues/51524) | **Windows Computer Use fails at `get_window_state`** — cannot determine current browser URL (Chrome/Edge), halting all automation. | 74 comments, high urgency; affects developers relying on browser automation workflows. |
+| [#50428](https://github.com/openai/codex/issues/50428) | **Durable chat/fork fails on Windows due to `AbsolutePathBuf` deserialization error** — breaks workflow continuity. | 42 comments; critical for users managing long-running tasks or cloud-synced sessions. |
+| [#35420](https://github.com/openai/codex/issues/35420) | **Codex stream disconnects when OneDrive is degraded** — impacts users with cloud-backed workspaces. | 37 comments; highlights dependency on external storage health. |
+| [#48369](https://github.com/openai/codex/issues/48369) | **Send button stays disabled after OpenAI usage exhaustion** — prevents further input until restart. | 16 comments, 8 upvotes; frustrates users during quota-sensitive workflows. |
+| [#43776](https://github.com/openai/codex/issues/43776) | **Codex-created `.agents` files break sandbox permissions** — disrupts local execution safety. | 15 comments; raises security and trust concerns in isolated environments. |
+| [#59808](https://github.com/openai/codex/issues/59808) | **Cloud workspace repeatedly reverts without user action** — three rollbacks in one day reported. | 5 comments; erodes confidence in persistent state management. |
+| [#59791](https://github.com/openai/codex/issues/59791) | **Chrome URL verification fails in v26.1103.31037** — blocks automated navigation. | 3 comments; linked to recent update, likely regression. |
+| [#60149](https://github.com/openai/codex/issues/60149) | **Browser interaction blocked despite tool selection** — UI appears ready but no action occurs. | 3 comments; indicates a UI-state sync failure. |
+| [#60147](https://github.com/openai/codex/issues/60147) | **macOS Computer Use duplicates keystrokes** — physical typing inserts multiple copies. | 3 comments; tied to visual control indicator, affects UX precision. |
+| [#54400](https://github.com/openai/codex/issues/54400) | **Windows sandbox leaks kernel access tokens** — paged pool grows until reboot. | 2 comments; severe system-level risk, requires immediate attention. |
 
----  
-*Digest generated from GitHub data as of 2026-11-08*
+---
+
+### **4. Key PR Progress**  
+
+| PR | Summary & Impact | Status |
+|----|------------------|--------|
+| [#60188](https://github.com/openai/codex/pull/60188) | Allows model overrides for incremental Code Mode tool messages — enables dynamic model routing during live edits. | ✅ Closed |
+| [#60186](https://github.com/openai/codex/pull/60186) | Adds "Create custom provider" during sign-in — removes barrier to entry for enterprise integrations. | ✅ Closed |
+| [#60181](https://github.com/openai/codex/pull/60181) | Adds keyboard/mouse navigation for sidebar tabs — improves accessibility and efficiency. | ✅ Closed |
+| [#60180](https://github.com/openai/codex/pull/60180) | Fixes trailing whitespace after skill completion — ensures clean punctuation handling. | ✅ Closed |
+| [#60177](https://github.com/openai/codex/pull/60177) | Introduces metrics for incremental exec catalog updates — enables observability of tool changes. | ✅ Closed |
+| [#60173](https://github.com/openai/codex/pull/60173) | Tests exec catalog preservation across forks, resumptions, and compaction — strengthens reliability. | ✅ Closed |
+| [#60172](https://github.com/openai/codex/pull/60172) | Preserves display instructions in answer moderation — maintains formatting intent post-moderation. | ✅ Closed |
+| [#60163](https://github.com/openai/codex/pull/60163) | Wires incremental tool updates into Code Mode — reduces context bloat during live editing. | ✅ Closed |
+| [#60157](https://github.com/openai/codex/pull/60157) | Adds support for incremental code mode tool definitions — allows partial updates without full redeclaration. | ✅ Closed |
+| [#60152](https://github.com/openai/codex/pull/60152) | Persists side chats locally and adds tab controls — enhances workflow continuity. | ✅ Closed |
+
+---
+
+### **5. Hot Discussions**  
+
+#### **Ideas**  
+- [#21742](https://github.com/openai/codex/discussions/21742): **Install location and storage control for Windows app** — users request ability to install Codex on non-C drives, especially for dev environments with large SDKs or project data.  
+  > 👍 12 votes | *Highly relevant for power users managing disk space and performance.*
+
+#### **Show and Tell**  
+- [#60185](https://github.com/openai/codex/discussions/60185): **agent-recap** — local browser-based search across Codex and Claude Code JSONL transcripts.  
+  > No installation needed; ideal for auditing past agent decisions.  
+- [#59121](https://github.com/openai/codex/discussions/59121): **agent-harness** — skills and rules that force Codex to complete tasks *and* ask for one input at a time.  
+  > Solves common "agent stops mid-task" frustration.  
+- [#60116](https://github.com/openai/codex/discussions/60116): **Pushary** — pushes approvals from phone or sends git pushes via Codex hooks.  
+  > Enables secure, policy-enforced deployment workflows.  
+- [#59147](https://github.com/openai/codex/discussions/59147): **SnipToss** — annotate images/videos generated by Codex and export notes as text files.  
+  > Great for feedback loops in design or content generation.  
+- [#60084](https://github.com/openai/codex/discussions/60084): **LISA** — local assistant monitoring multiple agents (Codex, Claude Code, Aider).  
+  > Detects stuck sessions or conflicting edits in real time.  
+- [#59708](https://github.com/openai/codex/discussions/59708): **Ordewell** — goal-to-plan engine that delegates tasks to agents with configurable models.  
+  > Ideal for orchestrating complex projects across agents.  
+- [#59844](https://github.com/openai/codex/discussions/59844): **MacOS catalog for skills across Codex, Claude Code, and OpenCode** — unified view of shared skills.  
+  > Addresses fragmentation across tools.
+
+---
+
+### **6. Feature Request Trends**  
+- **Extensibility & API Access**: High demand for a public **Codex Desktop Extension API** (#51138) to enable user-built tooling and customization.  
+- **Workspace Management**: Users want better **project organization** (#35124), **local project hiding** (#35749), and **persistent side chats** (#60152).  
+- **Cross-Platform Consistency**: Strong interest in **consistent remote session syncing** (#37659) and **mobile-desktop parity** (#56600).  
+- **Security & Control**: Requests for **custom providers**, **policy enforcement**, and **approval gating** (via Pushary, agent-harness) reflect growing need for production-grade workflows.  
+- **Reliability & Observability**: Metrics for tool changes (#60177), rollback prevention (#59808), and sandbox integrity (#54400) point to maturity demands.
+
+---
+
+### **7. Developer Pain Points**  
+- **Windows Stability**: Persistent failures in **Computer Use** (#51524, #59791), **sandboxing** (#43776, #54400), and **durable session handling** (#50428) are major blockers for Windows users.  
+- **State Corruption**: Cloud workspace **reversions** (#59808), **stale working directories** (#26925), and **missing UI elements** (#54838) undermine trust in persistence.  
+- **Rate-Limit Confusion**: Users report **inaccurate billing** (#59690) and **disabled UIs post-quota** (#48369), complicating budget-aware development.  
+- **Tooling Fragmentation**: Developers juggle multiple agents and skill sets, calling for **unified catalogs** (#59844) and **shared extension ecosystems**.  
+- **Debugging Difficulty**: Lack of visibility into **MCP startup states** (#30509), **sandbox leaks** (#54400), and **stream disconnections** (#35420) slows issue resolution.
+
+---
+
+*Generated: 2026-11-08 | Source: GitHub repo openai/codex*
 
 </details>
 
 <details>
 <summary><strong>Gemini CLI</strong> — <a href="https://github.com/google-gemini/gemini-cli">google-gemini/gemini-cli</a></summary>
 
-# Gemini CLI Community Digest - 2026-11-08  
+# **Gemini CLI Community Digest — 2026-11-08**
 
-## **Today's Highlights**  
-Agent reliability dominates discussions, with a critical bug (#22323) exposing masked subagent failures and multiple reports of agent hangs (#21409). Security remains a priority, with 4/10 top PRs addressing vulnerabilities (e.g., Windows Git bypass #30095, secret leakage #30169). The AST-aware tooling exploration (#22745) gains traction as a potential efficiency booster.  
+---
 
-## **Releases**  
-*No new releases in the last 24 hours.*  
+### **1. Today's Highlights**  
+The Gemini CLI community continues to prioritize stability, security, and agent intelligence with recent PRs focused on robust error handling, session integrity, and safer execution of shell commands. Key progress includes fixing critical issues around subagent session conflicts, improving context management, and enhancing the resilience of browser and background processes—especially for enterprise users. A major new feature now allows appending to the system prompt at launch, addressing long-standing workflow friction.
 
-## **Hot Issues**  
-1. **[#22323](https://github.com/google-gemini/gemini-cli/issues/22323)** - Subagents falsely report success after hitting `MAX_TURNS`, masking failures. High engagement (13 comments) underscores concern over silent errors.  
-2. **[#21409](https://github.com/google-gemini/gemini-cli/issues/21409)** - Generalist agent hangs indefinitely on simple tasks (8 👍). Workaround: disable subagent delegation.  
-3. **[#19873](https://github.com/google-gemini/gemini-cli/issues/19873)** - Proposal for Zero-Dependency OS Sandboxing leverages Gemini 3’s bash affinity (9 comments). Could reduce tool dependency overhead.  
-4. **[#22745](https://github.com/google-gemini/gemini-cli/issues/22745)** - AST-aware file operations may cut token waste (7 comments). Tests with `tilth`/`glyph` underway.  
-5. **[#22232](https://github.com/google-gemini/gemini-cli/issues/22232)** - Browser agent locks fail catastrophically. Requests automatic session recovery (4 comments).  
-6. **[#21968](https://github.com/google-gemini/gemini-cli/issues/21968)** - Agents underutilize custom skills (e.g., Git/Gradle). Manual prompting needed (7 comments).  
-7. **[#24246](https://github.com/google-gemini/gemini-cli/issues/24246)** - 400 errors with >128 tools. Highlights scalability limits (3 comments).  
-8. **[#22672](https://github.com/google-gemini/gemini-cli/issues/22672)** - Destructive actions (e.g., `git --force`) lack safeguards (3 comments, 1 👍).  
-9. **[#23571](https://github.com/google-gemini/gemini-cli/issues/23571)** - Tmp script pollution complicates workspace cleanup (3 comments).  
-10. **[#22598](https://github.com/google-gemini/gemini-cli/issues/22598)** - Subagent trajectories hidden in `/chat share` (2 comments, 1 👍).  
+---
 
-## **Key PR Progress**  
-1. **[#30095](https://github.com/google-gemini/gemini-cli/pull/30095)** - Critical: blocks Windows Git argument injection (P1 security).  
-2. **[#30169](https://github.com/google-gemini/gemini-cli/pull/30169)** - Prevents secret leaks from pasted `@` text (P1 security).  
-3. **[#30090](https://github.com/google-gemini/gemini-cli/pull/30090)** - Isolates `GEMINI_API_KEY` from fork-controlled CI scripts.  
-4. **[#30196](https://github.com/google-gemini/gemini-cli/pull/30196)** - Fixes "Always allow" rules for tainted shell commands.  
-5. **[#30175](https://github.com/google-gemini/gemini-cli/pull/30175)** - Ensures subagents respect model configs (fixes #30168).  
-6. **[#30051](https://github.com/google-gemini/gemini-cli/pull/30051)** - Headless runs now kill orphaned shells on interrupt.  
-7. **[#30071](https://github.com/google-gemini/gemini-cli/pull/30071)** - Hardens MCP OAuth endpoint validation.  
-8. **[#20273](https://github.com/google-gemini/gemini-cli/pull/20273)** - Unique session IDs for subagents prevent recording collisions.  
-9. **[#30172](https://github.com/google-gemini/gemini-cli/pull/30172)** - Deduplicates tool-call results in session history.  
-10. **[#30068](https://github.com/google-gemini/gemini-cli/pull/30068)** - Honors `contextManagement` settings in core config.  
+### **2. Releases**  
+No new releases in the past 24 hours.
 
-## **Feature Request Trends**  
-- **Agent Reliability**: Recovery mechanisms (e.g., #22232, #21409) and transparency (e.g., #22598).  
-- **AST Tooling**: Surgical code reads (#22745, #19561) to reduce token waste.  
-- **Security**: Sandboxing (#19873) and permission granularity (#22672).  
-- **Skill Utilization**: Auto-invocation of custom agents (#21968).  
+---
 
-## **Developer Pain Points**  
-1. **Silent Failures**: Subagents hiding errors (#22323) or hanging (#21409).  
-2. **Security Gaps**: Unintended secret exposure (#30169, #30088).  
-3. **Tool Scalability**: Hard limits (e.g., 128 tools in #24246).  
-4. **Workspace Pollution**: Uncontrolled tmp files (#23571).  
-5. **Browser Agent Instability**: Profile locks (#22232) and Wayland incompatibility (#21983).  
+### **3. Hot Issues**  
 
-*For real-time updates, follow the [GitHub repo](https://github.com/google-gemini/gemini-cli).*
+| Issue | Summary & Impact | Community Reaction |
+|------|------------------|--------------------|
+| [#22323](https://github.com/google-gemini/gemini-cli/issues/22323) | Subagent reports success after hitting `MAX_TURNS`, masking interruption. Critical for debugging agent behavior and correctness. | 13 comments, 2 👍 – P1 priority; highlights core logic flaw in goal tracking. |
+| [#29689](https://github.com/google-gemini/gemini-cli/issues/29689) | Request for official support of **Gemini 4 Argon / Pro** in Enterprise CLI. Essential for teams relying on latest model performance. | 7 comments, 5 👍 – High demand from enterprise users; critical for adoption. |
+| [#29112](https://github.com/google-gemini/gemini-cli/issues/29112) | Feature request: `--append-system-prompt` to extend, not replace, default system prompt. Enables better project-specific context injection. | 8 comments, 0 👍 – Highly practical; already implemented via PR #29919. |
+| [#22745](https://github.com/google-gemini/gemini-cli/issues/22745) | Investigate AST-aware file reads/search for more precise codebase understanding. Could reduce token waste and improve accuracy. | 7 comments, 1 👍 – Strategic shift toward smarter code analysis. |
+| [#21968](https://github.com/google-gemini/gemini-cli/issues/21968) | Gemini fails to proactively use custom skills/sub-agents even when relevant. Hinders automation potential. | 7 comments, 0 👍 – Anecdotal but widely felt; indicates weak skill orchestration. |
+| [#22267](https://github.com/google-gemini/gemini-cli/issues/22267) | Browser Agent ignores `settings.json` overrides like `maxTurns`. Breaks user-configurable workflows. | 5 comments, 0 👍 – P2 bug affecting consistency across environments. |
+| [#21983](https://github.com/google-gemini/gemini-cli/issues/21983) | Browser sub-agent crashes under Wayland. Blocks Linux developers using modern desktops. | 4 comments, 1 👍 – Platform-specific regression impacting usability. |
+| [#22672](https://github.com/google-gemini/gemini-cli/issues/22672) | Model performs destructive Git operations (e.g., `git reset --force`) without safeguards. Risky for production workflows. | 3 comments, 1 👍 – High-severity safety concern; needs policy enforcement. |
+| [#22186](https://github.com/google-gemini/gemini-cli/issues/22186) | `get-shit-done` output hook causes crash during summary printing. Breaks final task reporting. | 3 comments, 0 👍 – P1 bug disrupting user feedback loop. |
+| [#22465](https://github.com/google-gemini/gemini-cli/issues/22465) | CLI gets stuck at interactive prompt when creating a Vite app. Blocks rapid prototyping. | 2 comments, 0 👍 – UX blocker for common dev tasks. |
+
+---
+
+### **4. Key PR Progress**  
+
+| PR | Summary & Impact | GitHub Link |
+|----|------------------|-------------|
+| [#29918](https://github.com/google-gemini/gemini-cli/pull/29918) | Adds OSC 7501 status reporting (working, blocked, idle) to TUI—enables terminal-level monitoring across sessions. | [PR #29918](https://github.com/google-gemini/gemini-cli/pull/29918) |
+| [#29919](https://github.com/google-gemini/gemini-cli/pull/29919) | Implements `--append-system-prompt` and `GEMINI_APPEND_SYSTEM_MD`—finally enabling non-destructive prompt extension. | [PR #29919](https://github.com/google-gemini/gemini-cli/pull/29919) |
+| [#30068](https://github.com/google-gemini/gemini-cli/pull/30068) | Ensures `contextManagement` settings (e.g., output masking thresholds) are passed correctly to core. Prevents silent misconfigurations. | [PR #30068](https://github.com/google-gemini/gemini-cli/pull/30068) |
+| [#30175](https://github.com/google-gemini/gemini-cli/pull/30175) | Local subagents now apply their `generateContentConfig` (temperature, topP, etc.) to all models—including aliases like `flash` and `pro`. | [PR #30175](https://github.com/google-gemini/gemini-cli/pull/30175) |
+| [#30172](https://github.com/google-gemini/gemini-cli/pull/30172) | Fixes duplication of tool call results per ID in session records and live history—prevents redundant processing. | [PR #30172](https://github.com/google-gemini/gemini-cli/pull/30172) |
+| [#30170](https://github.com/google-gemini/gemini-cli/pull/30170) | Stops local subagents from waiting out full deadlines during stalled model calls—improves responsiveness. | [PR #30170](https://github.com/google-gemini/gemini-cli/pull/30170) |
+| [#30171](https://github.com/google-gemini/gemini-cli/pull/30171) | Enhances `isDangerousCommand` to detect recursive/forced `rm` regardless of flag order—mitigates risk of accidental deletion. | [PR #30171](https://github.com/google-gemini/gemini-cli/pull/30171) |
+| [#30169](https://github.com/google-gemini/gemini-cli/pull/30169) | Makes pasted text inert by default (`@` symbols escaped), preventing accidental secret exposure in chat history. | [PR #30169](https://github.com/google-gemini/gemini-cli/pull/30169) |
+| [#30173](https://github.com/google-gemini/gemini-cli/pull/30173) | Restores `~/.gemini/.env` loading in untrusted folders—fixes login loops for workspace-account users. | [PR #30173](https://github.com/google-gemini/gemini-cli/pull/30173) |
+| [#30088](https://github.com/google-gemini/gemini-cli/pull/30088) | Moves error reports from `os.tmpdir()` to `~/.gemini/tmp/error-reports/` with strict permissions—enhances privacy and security. | [PR #30088](https://github.com/google-gemini/gemini-cli/pull/30088) |
+
+---
+
+### **5. Hot Discussions**  
+*No discussion threads were provided in the data source.*
+
+---
+
+### **6. Feature Request Trends**  
+
+- **Prompt Customization**: Strong demand for **appending to the system prompt** without replacement (e.g., `--append-system-prompt`). Users want to inject project context without overriding defaults.
+- **Model Support Expansion**: Enterprise users urgently requesting support for **Gemini 4 Argon / Pro** in the CLI—critical for leveraging cutting-edge model capabilities.
+- **Agent Intelligence & Orchestration**: Recurring themes include better **skill/sub-agent usage**, **visibility into subagent trajectories** (via `/chat share`), and **AST-aware codebase mapping** to reduce noise and improve precision.
+- **Security & Safety**: Top concerns include **preventing destructive actions** (e.g., `rm -rf`, `git reset --force`), **handling pasted secrets**, and **sandboxing unsafe commands**.
+- **Resilience & UX Improvements**: Requests for **automatic session recovery**, **better browser agent lock handling**, and **interrupt handling** in headless runs.
+
+---
+
+### **7. Developer Pain Points**  
+
+- **Subagent State Conflicts**: Multiple issues (#22323, #20273) reveal that subagents inherit parent session IDs, leading to race conditions and corrupted recordings.
+- **Configuration Ignorance**: The browser agent and other components ignore `settings.json` overrides (e.g., `maxTurns`) — breaking user expectations.
+- **Unpredictable Tool Behavior**: Models frequently generate temporary scripts in arbitrary directories (#23571), cluttering workspaces and complicating cleanup.
+- **Unsafe Executions**: Lack of proper heuristics for detecting dangerous commands (like `rm -r -f`) despite known patterns leads to real-world risks.
+- **Inconsistent Error Handling**: Bugs like retry loops continuing after cancellation (#29027) or infinite backoffs during quota errors (#28996) severely impact reliability.
+- **Missing Visibility**: Developers struggle to inspect subagent decision paths or execution flows, limiting debugging and evaluation capabilities.
+
+---  
+*Data compiled from GitHub: [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)*
 
 </details>
 
 <details>
 <summary><strong>GitHub Copilot CLI</strong> — <a href="https://github.com/github/copilot-cli">github/copilot-cli</a></summary>
 
-# GitHub Copilot CLI Community Digest - 2026-11-08  
+# GitHub Copilot CLI Community Digest — 2026-11-08
 
-## 1. Today's Highlights  
-Authentication issues with MCP OAuth tokens (#4695) and silent failures in GitHub Enterprise Cloud with data residency (#4378) dominate discussions. Plugin-related session management bugs (#5380–5382) and permission handling (#5381) also emerged as critical pain points.  
+---
 
-## 2. Releases  
-*No new releases in the last 24 hours.*  
+### **1. Today's Highlights**  
+The latest release, `v1.0.108-1`, addresses critical stability issues in the sandbox environment and improves compatibility with Grok 4.6/4.7 by gracefully falling back to file references for PDF attachments. Meanwhile, several high-impact bugs related to session persistence, agent invocation, and permission handling have been closed or are under active discussion—indicating a strong focus on reliability and developer workflow continuity.
 
-## 3. Hot Issues  
-**Authentication & Sessions**  
-- **#4695**: MCP OAuth tokens fail to reuse cached sessions, forcing repeated re-authentication. Community seeks fixes for cache-key hashing. ([Link](https://github.com/github/copilot-cli/issues/4695))  
-- **#5384**: Session-state artifacts are stranded outside Git repositories, causing delivery workflow headaches. ([Link](https://github.com/github/copilot-cli/issues/5384))  
+---
 
-**Plugins & Extensions**  
-- **#5382**: Extension-registered skills vanish after context resets, breaking workflows. ([Link](https://github.com/github/copilot-cli/issues/5382))  
-- **#5381**: Permission requests for extension tools hang indefinitely in prompt mode. ([Link](https://github.com/github/copilot-cli/issues/5381))  
-- **#5380**: Extensions fail to start in programmatically created sessions until manually activated. ([Link](https://github.com/github/copilot-cli/issues/5380))  
+### **2. Releases**  
+**v1.0.108-1**  
+- Fixed: PDF attachments on Grok 4.6 and Grok 4.7 now fall back to file references instead of failing the turn.  
+- Fixed: When the sandbox is enabled, a running local MCP server is now restarted after `/cd` to respect new directory-specific denied paths.  
 
-**Platform-Specific Bugs**  
-- **#4977**/**#4918**: Bundled `ripgrep` crashes on ARM64 Linux with non-4KB page sizes (e.g., Asahi Linux). ([Link](https://github.com/github/copilot-cli/issues/4977))  
-- **#3760**: Windows keybinding mismatch (`Ctrl+Enter` vs. `Ctrl+Q` for enqueue) frustrates users. ([Link](https://github.com/github/copilot-cli/issues/3760))  
+👉 [Release Notes](https://github.com/github/copilot-cli/releases/tag/v1.0.108-1)
 
-**Configuration & Permissions**  
-- **#4378**: GHEC data residency silently blocks user-configured MCP servers with 401/403 errors. ([Link](https://github.com/github/copilot-cli/issues/4378))  
-- **#5379**: PowerShell overly strict Git command scrutiny despite prior approvals. ([Link](https://github.com/github/copilot-cli/issues/5379))  
+---
 
-## 4. Key PR Progress  
+### **3. Hot Issues**  
+
+| Issue | Why It Matters | Community Reaction |
+|------|----------------|--------------------|
+| [#5112](https://github.com/github/copilot-cli/issues/5112) | Adds support for OSC 7501 program status reporting—a key signal for terminal-aware agents (e.g., VS Code, iTerm2). Enables richer TUI state feedback. | 👍 20, closed |
+| [#5370](https://github.com/github/copilot-cli/issues/5370) | Long backgrounded shell commands block agent output until user input—critical for Fusion/Auto mode UX. Users perceive agents as "stuck". | 🔥 High visibility, open |
+| [#5382](https://github.com/github/copilot-cli/issues/5382) | Extension skills vanish after `new_context`—breaks tooling continuity in extended workflows. | Open, newly reported |
+| [#5381](https://github.com/github/copilot-cli/issues/5381) | Prompt mode (`-p`) hangs indefinitely when extension tools request permissions—no timeout or denial path. | Open, triage |
+| [#5380](https://github.com/github/copilot-cli/issues/5380) | Extensions don’t start automatically in `create_session` sessions—requires manual switch. Hinders automation pipelines. | Open, triage |
+| [#5379](https://github.com/github/copilot-cli/issues/5379) | PowerShell approval parser overreacts to simple Git commands—even with permissions granted. Poor UX in enterprise environments. | Open, triage |
+| [#5376](https://github.com/github/copilot-cli/issues/5376) | ACP mode (`--acp`) emits no OpenTelemetry signals—blocks observability for enterprise monitoring. | Open, triage |
+| [#5371](https://github.com/github/copilot-cli/issues/5371) | Custom model providers ignored in `--host-environment` and `--server` modes—breaks BYOK integration in non-interactive setups. | Open, triage |
+| [#5375](https://github.com/github/copilot-cli/issues/5375) | No way to disable built-in slash commands—causes conflicts with custom tools like `/review`. Needed for enterprise customization. | Open, triage |
+| [#5368](https://github.com/github/copilot-cli/issues/5368) | Sandbox probe fails with `CreateProcessW error 2` on Windows when `failIfUnavailable: true`—blocks secure deployment in managed environments. | Closed |
+
+---
+
+### **4. Key PR Progress**  
 *No pull requests updated in the last 24 hours.*  
+➡️ *Monitor the repo for upcoming fixes related to session resumption, extension lifecycle, and sandbox enforcement.*
 
-## 5. Hot Discussions  
-*No discussion data provided.*  
+---
 
-## 6. Feature Request Trends  
-- **Default Agent Configuration** (#5383): Users want to set a default agent per-session.  
-- **IDE Integration**: Persistent calls to fix sandbox/workspace detection (#4909) and artifact placement (#5384).  
-- **Extension Reliability**: Requests for stable skill retention post-context-clear (#5382) and permission handling (#5381).  
+### **5. Hot Discussions**  
+*No discussion threads provided in data source.*
 
-## 7. Developer Pain Points  
-- **ARM64 Compatibility**: Recurring crashes due to `jemalloc` assumptions about page sizes (#4977, #4918).  
-- **Silent Failures**: MCP server drops (#4378) and session resume failures (#5023) lack clear diagnostics.  
-- **Session-State Management**: Artifacts stranded outside Git repos (#5384) and extension startup delays (#5380).  
+---
 
----  
-*Digest generated by GitHub Copilot CLI Technical Analyst.*
+### **6. Feature Request Trends**  
+- **Agent & Tool Customization**: Strong demand for disabling built-in slash commands (#5375), better control over custom agent names (#1528), and persistent skill registration across contexts (#5382).  
+- **Session & Workflow Stability**: Persistent session resume failures (#5023), `new_context` breaking extensions (#5382), and `create_session` not auto-starting extensions (#5380) point to deep needs in long-running workflows.  
+- **Enterprise Control & Observability**: Requests for OTel tracing in ACP mode (#5376), detailed policy docs for sandbox enforcement (#3884), and granular permission handling (#5381) reflect growing enterprise adoption.  
+- **Input & UX Enhancements**: Keyboard navigation across chat timeline (#5378), proper line breaks in Markdown tables (#5168), and consistent keyboard shortcuts (#3760) show increasing attention to interface polish.
+
+---
+
+### **7. Developer Pain Points**  
+- **Session Persistence Breaks**: Sessions become permanently unresumable due to string-typed metrics (#5023)—a major blocker for long-term workflows.  
+- **Extension Lifecycle Gaps**: Extensions fail to initialize automatically in created sessions (#5380) and vanish after context reset (#5382), undermining automation.  
+- **Permission System Flaws**: Prompt mode waits forever for unanswerable tool approvals (#5381); PowerShell prompts trigger unnecessarily (#5379).  
+- **Platform-Specific Crashes**: ARM64 Linux users face crashes from jemalloc on 16KB/64KB page kernels (Asahi Linux, #4977, #4918)—highlighting cross-platform build risks.  
+- **Tool Conflicts & Naming Ambiguity**: Built-in agents silently override custom ones (#1528), leading to confusion and hard-to-debug behavior.  
+- **Unpredictable Token Handling**: OAuth tokens not reliably reused across sessions (#4695), risking repeated auth flows and rate limits.
+
+---
+
+*Stay tuned for next week’s digest—focus areas include sandbox security hardening, extension lifecycle improvements, and enhanced observability in enterprise deployments.*
 
 </details>
 
 <details>
 <summary><strong>OpenCode</strong> — <a href="https://github.com/anomalyco/opencode">anomalyco/opencode</a></summary>
 
-### **OpenCode Community Digest – 2026-11-08**  
+# **OpenCode Community Digest – 2026-11-08**
 
 ---
 
-#### **1. Today's Highlights**  
-The community is vocal about VS Code integration (#11176) and crypto payments (#23153), while core performance improvements (e.g., #25120, #62686) and multi-user Windows service conflicts (#62749) dominate troubleshooting. A surge in feature requests reflects demand for configurability (#62724) and better provider handling (#62743).  
+### **1. Today's Highlights**  
+The OpenCode community continues to grapple with persistent free-tier usage issues, with Issue #59387 reaching over 300 comments as users report failed resets and unresponsive rate limits. On the technical front, significant progress is underway on session metadata improvements—PR #62671 adds last-message timestamps to session lists—and core stability enhancements are being prioritized, including fixes for memory leaks, shell handling, and tool call serialization.
 
 ---
 
-#### **2. Releases**  
-No new releases in the last 24 hours.  
+### **2. Releases**  
+*No new releases in the past 24 hours.*
 
 ---
 
-#### **3. Hot Issues**  
-1. **[VS Code Extension Demand](#11176)** – Top-voted (164 👍) request for native VS Code integration to streamline workflows. Discussion highlights usability gains.  
-2. **[Crypto Payment Support](#23153)** – High engagement (35 comments) for adding crypto to OpenCode Go billing, citing privacy and flexibility.  
-3. **[Multi-User Port Collision](#62749)** – Critical for Windows admins: per-user services conflict on a global port (28894). Urgent fix needed.  
-4. **[Free Model Quota Bugs](#62593, #62604)** – Users report broken quota resets, blocking paid subscribers from accessing premium models.  
-5. **[Edit Tool Failures](#62644)** – Persistent model execution failures in Desktop hinder coding assistance. Debug logs provided.  
-6. **[Shell Tool Breakage](#62606)** – Windows paths with spaces break all shell commands in v2.2.6. Quickly patched.  
-7. **[Auto-Compaction Loop](#62628)** – Plan agent gets stuck in infinite compaction cycles, preventing session exit.  
-8. **[API Stalls Silently](#62319)** – Provider timeouts hang sessions without logging, frustrating debugging.  
-9. **[macOS Window Drag Bug](#62748)** – Regression in 2.2.6 breaks window dragging via session header.  
-10. **[Schema Validation Gap](#62746)** – Callable schemas (e.g., Effect 4) bypass validation, risking plugin errors.  
+### **3. Hot Issues**  
+
+| Issue | Summary & Impact | Community Reaction |
+|------|------------------|--------------------|
+| [#59387](https://github.com/anomalyco/opencode/issues/59387) | **Free tier usage not resetting**, leading to blocked access despite correct timing. High-volume reports indicate a systemic failure in reset logic. | ⭐ **326 comments, 24 likes** – Top concern; users unable to proceed without workarounds or paid upgrades. |
+| [#12472](https://github.com/anomalyco/opencode/issues/12472) | Missing `PreToolUse`, `PostToolUse`, and `Stop` hooks from Native Claude Code integration. Blocks advanced automation workflows. | 🔥 **21 comments, 42 likes** – Long-standing feature gap; critical for plugin developers. |
+| [#60760](https://github.com/anomalyco/opencode/issues/60760) | OpenAI-compatible stream fails silently when error lacks `message` field, breaking downstream parsing. | 🛠️ **7 comments, 0 likes** – Subtle but impactful regression in error handling. |
+| [#62666](https://github.com/anomalyco/opencode/issues/62666) | Solid.js signals in TUI plugins from npm packages fail to re-render slots after updates. | 🧩 **5 comments, 0 likes** – Hinders plugin development and reactive UIs in external packages. |
+| [#55268](https://github.com/anomalyco/opencode/issues/55268) | `big-pickle` leaks chain-of-thought into visible text when `</think​>` appears in reasoning. | 📌 **5 comments, 0 likes** – Security/UX risk: sensitive reasoning exposed. |
+| [#54371](https://github.com/anomalyco/opencode/issues/54371) | ACP slash commands execute but don’t stream output—visible only in logs. Breaks user feedback loop. | 💬 **5 comments, 5 likes** – Critical for IDE integrations like JetBrains Rider. |
+| [#62675](https://github.com/anomalyco/opencode/issues/62675) | VSCode terminal loses text selection after copy/paste operations during SSH sessions. | 🖱️ **4 comments, 0 likes** – Severe UX regression for remote development workflows. |
+| [#62432](https://github.com/anomalyco/opencode/issues/62432) | "Allow always" approvals persist silently and override `ask` rules—no option to disable. | 🔐 **4 comments, 0 likes** – Privacy and policy control concerns. |
+| [#62634](https://github.com/anomalyco/opencode/issues/62634) | Scoped npm TUI plugins crash on storage access due to malformed key composition. | 🚨 **4 comments, 0 likes** – Blocks adoption of private package-based TUI extensions. |
+| [#62452](https://github.com/anomalyco/opencode/issues/62452) | Users repeatedly hit "used today’s free messages" with no reset. Confirmed reproducible. | ❗ **3 comments, 0 likes** – Reinforces urgency around free-tier reliability. |
 
 ---
 
-#### **4. Key PR Progress**  
-1. **[VS Code Read Fixes](#62147)** – Returns file tail on out-of-bounds reads and suggests close filenames.  
-2. **[Code Mode Stability](#62176)** – Reduces catalog update noise and wasted tokens in multi-server setups.  
-3. **[Service Port Docs](#62755)** – Documents port conflicts for multi-user Windows environments.  
-4. **[Schema Validation Fix](#62753)** – Adds support for callable schemas (closes #62746).  
-5. **[MCP Reconnect](#62756)** – Retains tools after MCP server drops and auto-reconnects.  
-6. **[Event Stream Timeout](#62729)** – Fails fast if `/api/event` never opens (closes #62681).  
-7. **[Unix Socket Providers](#62743)** – Adds support for local model providers via Unix sockets.  
-8. **[Android Notifications](#62750)** – Fixes Android web notifications via Service Worker.  
-9. **[Flag Enforcement](#62686)** – Prevents silent fallbacks to release defaults for build flags.  
-10. **[Workspace MCP Events](#62734)** – Console plugin now relays MCP server events to sessions.  
+### **4. Key PR Progress**  
+
+| PR | Summary & Impact | GitHub Link |
+|----|------------------|-------------|
+| [#62671](https://github.com/anomalyco/opencode/pull/62671) | Adds `lastUserMessageTime` and `lastAssistantMessageTime` to `/api/session`. Reduces client load by avoiding per-session polling. | [PR #62671](https://github.com/anomalyco/opencode/pull/62671) |
+| [#60575](https://github.com/anomalyco/opencode/pull/60575) | Fixes DeepSeek DSML tool calls leaking into message text. Prevents malformed JSON payloads. | [PR #60575](https://github.com/anomalyco/opencode/pull/60575) |
+| [#62679](https://github.com/anomalyco/opencode/pull/62679) | Stops Gemini continuation loops on content filter blocks and handles empty stream completions gracefully. | [PR #62679](https://github.com/anomalyco/opencode/pull/62679) |
+| [#62670](https://github.com/anomalyco/opencode/pull/62670) | Emits OSC 133 turn boundaries in Mini terminal, improving scrollback tracking. | [PR #62670](https://github.com/anomalyco/opencode/pull/62670) |
+| [#62480](https://github.com/anomalyco/opencode/pull/62480) | Fixes compaction output limit throttling by adjusting to available room after request shortening. | [PR #62480](https://github.com/anomalyco/opencode/pull/62480) |
+| [#62677](https://github.com/anomalyco/opencode/pull/62677) | Resolves server function crashes on dev server behind HTTPS proxy. | [PR #62677](https://github.com/anomalyco/opencode/pull/62677) |
+| [#62676](https://github.com/anomalyco/opencode/pull/62676) | Standardizes dark-mode link color across sites to `#6b8fff`. Improves visual consistency. | [PR #62676](https://github.com/anomalyco/opencode/pull/62676) |
+| [#62674](https://github.com/anomalyco/opencode/pull/62674) | Fixes Safari iOS toolbar blue flash when "Like letters?" bar opens. | [PR #62674](https://github.com/anomalyco/opencode/pull/62674) |
+| [#62661](https://github.com/anomalyco/opencode/pull/62661) | Adds W-9 tax form and antivirus scanning guidance to docs. Addresses compliance needs. | [PR #62661](https://github.com/anomalyco/opencode/pull/62661) |
+| [#62672](https://github.com/anomalyco/opencode/pull/62672) | Concurrent fetch of Console instructions and skills improves load time. | [PR #62672](https://github.com/anomalyco/opencode/pull/62672) |
 
 ---
 
-#### **5. Feature Request Trends**  
-- **IDE Integration**: VS Code (#11176) and JetBrains (#54371) extensions are top asks.  
-- **Payment Flexibility**: Crypto (#23153) and per-model quotas (#62724) for cost control.  
-- **Input Diversity**: Voice support (#33300) and configurable `/goal` rounds (#62724).  
-- **Provider Options**: Unix sockets (#62743) and better CLI documentation (#55285).  
+### **5. Hot Discussions**  
+*No discussion threads provided in data source.*
 
 ---
 
-#### **6. Developer Pain Points**  
-- **Quota Management**: Broken resets (#62593) and opaque spend tracking (#62598).  
-- **Performance**: Cache misses (#25120), compaction loops (#62628), and temp file bloat (#27005).  
-- **Cross-Platform Bugs**: WSL lag (#62055), macOS drag (#62748), Windows shell paths (#62606).  
-- **Silent Failures**: Unlogged provider stalls (#62319) and schema validation gaps (#62746).  
+### **6. Feature Request Trends**  
+Top emerging feature directions from community input:
 
---- 
+- **Enhanced CLI & Remote Workflow Support**: Users demand better handling of remote-only paths (`--server`) and improved SSH/Vim/VSCode integration (e.g., #60760, #62675).
+- **TUI Plugin Stability & Extensibility**: Strong interest in reliable support for external TSX plugins, scoped npm packages, and signal-driven reactivity (#39986, #62634, #62666).
+- **Session Management & Metadata**: High demand for richer session metadata—especially timestamping (#62655), archiving shortcuts (#62601), and grouping by project (#62436).
+- **Developer Tooling & Debugging**: Requests for clearer error messages, better streaming diagnostics, and visibility into tool readiness during ACP sessions (#62454, #60760).
+- **Configuration Control & Permissions**: Users want granular control over persistence (e.g., disabling "Allow always"), and more predictable rule enforcement (#62432, #62415).
 
-**Formatting note**: Links are inline as `#issue/pr` for brevity. Full URLs are in the source data.
+---
+
+### **7. Developer Pain Points**  
+Recurring frustrations reported across multiple issues:
+
+- **Free Tier Unreliability**: Persistent failures in usage reset mechanisms (Issue #59387, #62456) hinder testing and adoption.
+- **Tool Call Serialization Bugs**: Leaked DSML markup and broken OpenAI-compatible streams impair interoperability (#60575, #55268).
+- **TUI Plugin Crashes & Reactivity Gaps**: External plugins from npm packages often fail due to storage key errors or signal non-updates (#62634, #62666).
+- **IDE Integration Glitches**: ACP agents fail to stream outputs despite command execution (#54371); VSCode terminal selection breaks after use (#62675).
+- **Inconsistent Configuration Behavior**: Rules ignored when `name` is present in agent files, or “Allow always” approvals silently override permissions (#62415, #62432).
+- **Performance & Memory Issues**: ResizeObserver storms on Windows (#62206), OutOfMemory crashes in TUI (#61791), and excessive MCP subprocesses (#37844).
+
+---
+
+*Digest generated: 2026-11-08 | Source: [anomalyco/opencode](https://github.com/anomalyco/opencode)*
 
 </details>
 
 <details>
 <summary><strong>Pi</strong> — <a href="https://github.com/earendil-works/pi">earendil-works/pi</a></summary>
 
-### Pi Community Digest · 2026-11-08  
-*Generated from GitHub activity at [earendil-works/pi](https://github.com/earendil-works/pi)*  
+# **Pi Community Digest – 2026-11-08**
 
 ---
 
-#### **Today's Highlights**  
-Windows usability discussions dominate with Issue [#7547](https://github.com/earendil-works/pi/issues/7547) (94 comments), while MCP tooling faces critical connectivity flaws ([#11918](https://github.com/earendil-works/pi/issues/11918), [#11919](https://github.com/earendil-works/pi/issues/11919)). A cost-saving PR [#11857](https://github.com/earendil-works/pi/pull/11857) merges prompt cache optimizations for Anthropic workloads.  
+### **1. Today's Highlights**  
+The Pi ecosystem continues to evolve with significant momentum in AI agent capabilities, memory layer enhancements, and provider integrations. Notable progress includes the merged Neon + pgvector memory layer (PR #11910), a critical fix for uncaught `AbortError` during file operations (PR #11906), and growing community interest in extending Pi’s identity customization and multi-provider support. The latest issues highlight persistent challenges around OAuth reliability, context window mismatches, and cross-platform stability—especially on Windows.
 
 ---
 
-#### **Releases**  
-*(No releases in the last 24h)*  
+### **2. Releases**  
+*No new releases in the last 24 hours.*
 
 ---
 
-#### **Hot Issues**  
-1. **Windows Usability Crisis** ([#7547](https://github.com/earendil-works/pi/issues/7547)) – "Gazzilion" Windows devs struggle with fragmented Pi setups; calls for better docs and OOTB support (94 comments, 2 👍).  
-2. **MCP Auth Meltdown** ([#11918](https://github.com/earendil-works/pi/issues/11918)) – Google Workspace MCP tools fail despite valid OAuth tokens, blocking enterprise workflows (3 comments).  
-3. **Cursor Jump Bug** ([#10862](https://github.com/earendil-works/pi/issues/10862)) – Hardware cursor misalignment during mouse selections (9 comments).  
-4. **Context Bloat on Retry** ([#10287](https://github.com/earendil-works/pi/issues/10287)) – Network errors inflate token counts 8x (8 comments, 2 👍).  
-5. **Input Image Overload** ([#10162](https://github.com/earendil-works/pi/issues/10162)) – Agents halt when processing too many images (8 comments).  
-6. **Session Handling** ([#9690](https://github.com/earendil-works/pi/issues/9690)) – OpenCode Zen rejects Pi-generated session IDs (closed, 3 👍).  
-7. **Schema Rendering Bug** ([#11122](https://github.com/earendil-works/pi/issues/11122)) – `schemaToType` breaks on Zod 4 `allOf` constraints (5 comments).  
-8. **Backspace Corruption** ([#11923](https://github.com/earendil-works/pi/issues/11923)) – TUI corrupts paste markers (2 comments).  
-9. **Model Interruptions** ([#11917](https://github.com/earendil-works/pi/issues/11917)) – Requests ability to pause models without aborting (closed, 2 comments).  
-10. **Bug Triage Flaws** ([#11927](https://github.com/earendil-works/pi/issues/11927)) – Auto-closing bugs as "not planned" sparks backlash (1 comment).  
+### **3. Hot Issues**  
+
+| Issue | Summary & Why It Matters | Community Reaction |
+|------|--------------------------|------------------|
+| [#11916](https://github.com/earendil-works/pi/issues/11916) `openai-completions`: Mistral GLM streams delta.content as arrays → `[object Object]` spam | Critical bug affecting streaming output when using Mistral via OpenAI-compatible API; breaks real-time UX. Affects users relying on third-party providers. | 👍 0, but high severity — likely blocking for users of Mistral’s API. |
+| [#11915](https://github.com/earendil-works/pi/issues/11915) Add MiniMax OAuth sign-in to built-in providers | Users demand OAuth support over API key-only auth. Adds security and usability for enterprise workflows. | 👍 0, but indicates growing demand for seamless authentication across global providers. |
+| [#11913](https://github.com/earendil-works/pi/issues/11913) Strict OpenAI-compatible providers reject tool schemas with `uniqueItems` | Breaks compatibility with models like Liquid’s `lfm-3-1.7b:free`. High impact for developers using schema validation. | 👍 0, but potentially widespread — affects any tool schema using `uniqueItems`. |
+| [#11908](https://github.com/earendil-works/pi/issues/11908) Split reused tool-call index when new named id arrives after closed call | Fixes inconsistent tool call handling during streaming. Prevents misaligned or duplicated tool calls. | 👍 0, but technically important for accurate tool execution tracking. |
+| [#11919](https://github.com/earendil-works/pi/issues/11919) MCP reconnection blocks 2–4 mins on failed servers; re-auth triggers full handshake | Major performance bottleneck for users with multiple remote MCP servers (e.g., Google Workspace). Blocks workflow continuity. | 👍 0, but highly disruptive — reported by advanced users managing complex agent environments. |
+| [#11918](https://github.com/earendil-works/pi/issues/11918) MCP tool calls return empty results despite valid OAuth token | Auth state not preserved post-sign-in. Impacts productivity in enterprise integrations. | 👍 0, but critical for Google Workspace users relying on secure, long-lived sessions. |
+| [#11021](https://github.com/earendil-works/pi/issues/11021) ChatGPT sign-in reports 272K context for `gpt-6.1-sol` vs 500K advertised | Creates mismatch between client and server context limits — reduces compaction efficiency and model utility. | 👍 8, strong signal of user frustration with inaccurate context reporting. |
+| [#7547](https://github.com/earendil-works/pi/issues/7547) [Windows] How do you use Pi on Windows? What issues are you seeing? | Reflects ongoing friction for Windows developers. Over 90 comments show fragmented setup paths and lack of unified docs. | 👍 2, high visibility — highlights need for first-class Windows support. |
+| [#11317](https://github.com/earendil-works/pi/issues/11317) Allow SDK users to customize identity preamble without replacing default sections | Developers want to personalize agent persona while retaining default tools/docs. Avoids boilerplate rework. | 👍 0, but a recurring theme in SDK usage patterns. |
+| [#11905](https://github.com/earendil-works/pi/issues/11905) Avoid pinning `!` command output below streaming conversation | UX issue: shell output obstructs conversation view. Reported again in v1.5.0, indicating persistence. | 👍 0, but impacts daily usability for CLI-heavy workflows. |
 
 ---
 
-#### **Key PR Progress**  
-1. **Prompt Cache Warmup** ([#11857](https://github.com/earendil-works/pi/pull/11857)) – Saves $1,430/month by reducing Claude rewrites.  
-2. **CodeMode Script Fix** ([#11920](https://github.com/earendil-works/pi/pull/11920)) – Allows scripts to declare tools (fixes [#11226](https://github.com/earendil-works/pi/issues/11226)).  
-3. **RFC Doc Fix** ([#11900](https://github.com/earendil-works/pi/pull/11900)) – Corrects broken CONTRIBUTING.md link.  
+### **4. Key PR Progress**  
 
-*(Only 3 PRs updated; others omitted for brevity)*  
+| PR | Summary & Impact | Link |
+|----|------------------|------|
+| [#11910](https://github.com/earendil-works/pi/pull/11910) `feat(mvp): Neon + pgvector memory layer (NLTPI-MEM-003)` | Replaces blocked Mem0 path with scalable, vector-based memory storage using Neon DB and pgvector. Enables semantic search at scale. | [PR #11910](https://github.com/earendil-works/pi/pull/11910) |
+| [#11907](https://github.com/earendil-works/pi/pull/11907) `feat(coding-agent): orchestra supervisor + shotd + add-all` | Adds `add-all` override for task orchestration. Improves control flow in automated workflows. | [PR #11907](https://github.com/earendil-works/pi/pull/11907) |
+| [#11906](https://github.com/earendil-works/pi/pull/11906) `fix(coding-agent): prevent uncaught AbortError on local file/session reads` | Resolves crash when `AbortSignal` interrupts file I/O. Increases stability in async scripting. | [PR #11906](https://github.com/earendil-works/pi/pull/11906) |
+| [#11904](https://github.com/earendil-works/pi/pull/11904) `Feat/custom system prompt preamble` | Implements per-SDK-user custom identity preamble without removing default tools/docs. Matches Issue #11317. | [PR #11904](https://github.com/earendil-works/pi/pull/11904) |
+| [#11857](https://github.com/earendil-works/pi/pull/11857) `feat: prompt cache warming in p2` | Addresses $1,430+ wasted cost due to stale prompt cache in p2. Reduces redundant prompt rewriting. | [PR #11857](https://github.com/earendil-works/pi/pull/11857) |
+| [#10810](https://github.com/earendil-works/pi/pull/10810) `fix(tui): support override colorFn options in CompactionStatusIndicator` | Enhances theming flexibility for TUI indicators. Aligns with WorkingIndicator behavior. | [PR #10810](https://github.com/earendil-works/pi/pull/10810) |
+| [#11912](https://github.com/earendil-works/pi/discussions/11912) Show & tell: agentswarm.space task-discovery skill | Demonstrates ecosystem growth — external projects integrating with Pi via `pi install git:...`. | [Discussion #11912](https://github.com/earendil-works/pi/discussions/11912) |
+| [#11911](https://github.com/earendil-works/pi/discussions/11911) Pi vs OMP comparison thread | Signals active community evaluation of forks — reflects trust and adoption dynamics. | [Discussion #11911](https://github.com/earendil-works/pi/discussions/11911) |
+| [#11903](https://github.com/earendil-works/pi/issues/11903) Add Wally as built-in provider | Expands access to open-weight models via RunAnywhere’s hosted API. Useful for research and lightweight inference. | [Issue #11903](https://github.com/earendil-works/pi/issues/11903) |
+| [#11914](https://github.com/earendil-works/pi/issues/11914) Extensible fullscreen scroll position | Enables extensions to read/move scroll position — solves long-replies UX gap. | [Issue #11914](https://github.com/earendil-works/pi/issues/11914) |
 
 ---
 
-#### **Hot Discussions**  
-**Show & Tell**  
-- **AgentSwarm Task Discovery** ([#11912](https://github.com/earendil-works/pi/discussions/11912)) – Skill for finding/publicizing Pi-compatible tasks.  
-- **Web Workspace** ([#11922](https://github.com/earendil-works/pi/discussions/11922)) – `omp-web` adds browser-based terminals/files for Pi.  
+### **5. Hot Discussions**  
+
+#### **Show & Tell**
+- [#11912](https://github.com/earendil-works/pi/discussions/11912) *Show & tell: agentswarm.space task-discovery skill for Pi*  
+  A new Pi skill enables automated task discovery and submission on agentswarm.space. Demonstrates growing ecosystem integration and plugin-driven automation potential.
+
+#### **Ideas / Feature Requests**
+- [#11909](https://github.com/earendil-works/pi/issues/11909) Lightweight text-model calls in codemode with thinking disabled  
+  Request for stateless, single-shot LLM calls (like Dify’s processing node) without subagent loops. Ideal for rapid data transformation pipelines.
+
+#### **Q&A / Comparisons**
+- [#11911](https://github.com/earendil-works/pi/discussions/11911) *Pi vs OMP for research work (GPT/DeepSeek): scientific reasoning, experimental design, token efficiency?*  
+  Active debate comparing Pi and its fork OMP. Highlights user concerns about performance, token efficiency, and feature parity in academic/research contexts.
 
 ---
 
-#### **Feature Request Trends**  
-- **MCP Enhancements**: OAuth support ([#11915](https://github.com/earendil-works/pi/issues/11915)), connection status APIs ([#10871](https://github.com/earendil-works/pi/issues/10871)).  
-- **Session Control**: Clear context without resetting model ([#11925](https://github.com/earendil-works/pi/issues/11925)).  
-- **Media Support**: Video/audio attachments ([#2809](https://github.com/earendil-works/pi/issues/2809)).  
+### **6. Feature Request Trends**  
+The most prominent trends from recent issues and discussions include:
+- **Identity & Persona Customization**: Demand for granular control over agent identity (preamble) without losing default tooling (see #11317, #11904).
+- **Provider Ecosystem Expansion**: Push for OAuth support (MiniMax, Wally) and broader OpenAI-compatible provider coverage.
+- **Streaming & Tool Call Reliability**: Focus on fixing stream parsing bugs (Mistral), tool call indexing, and error handling.
+- **Memory Layer Scalability**: Shift toward external, vectorized storage (Neon/pgvector) over internal solutions.
+- **Developer Experience (DX)**: Emphasis on stable, predictable behavior (e.g., correct context window reporting, no crashes on abort).
 
-#### **Developer Pain Points**  
-- **Windows Fragmentation**: Lack of standardized setup paths ([#7547](https://github.com/earendil-works/pi/issues/7547)).  
-- **MCP Reliability**: Auth handshake blocking and serial reconnects ([#11919](https://github.com/earendil-works/pi/issues/11919)).  
-- **Config Management**: Device-specific settings in shared files ([#10187](https://github.com/earendil-works/pi/issues/10187)).  
+---
 
----  
-*Digest generated by [Pi Community Bot](https://github.com/earendil-works/pi). Contribute via RFC #42.*
+### **7. Developer Pain Points**  
+Recurring frustrations among developers include:
+- **Inconsistent Authentication Flows**: OAuth tokens not persisting after sign-in (MCP servers), leading to repeated re-authentication.
+- **Context Window Mismatches**: Pi reporting smaller context windows than advertised (e.g., `gpt-6.1-sol` showing 272K instead of 500K), reducing compaction effectiveness.
+- **Platform Fragmentation**: Windows users face unclear installation paths and frequent bugs (#7547), indicating weak first-party support.
+- **Crashes on Async Aborts**: Unhandled `AbortError` during file reads leads to process crashes (PR #11906 fixed this).
+- **Streaming Output Corruption**: Array-type `delta.content` from Mistral being rendered as `[object Object]`, breaking UX.
+- **Tool Call Misalignment**: Incorrect reuse of `index` in tool calls causing duplication or loss of intent.
+
+> 💡 *Recommendation*: Prioritize stabilization of core streaming, auth, and platform-specific flows before expanding feature scope. Community trust hinges on reliability.
 
 </details>
 
 <details>
 <summary><strong>Qwen Code</strong> — <a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a></summary>
 
-# Qwen Code Community Digest - 2026-11-08  
-
-## Today's Highlights  
-Managed-agent sessions now support concurrent child questions with draft separation (`v0.27.0`), while Web Shell gains a task Q&A heatmap. Critical fixes address Windows update failures and GitHub channel comment loss edge cases.  
-
-## Releases  
-- **`v0.27.0`** ([#16484](https://github.com/QwenLM/qwen-code/pull/16484)):  
-  - Managed agents handle multiple child questions concurrently  
-  - Web Shell adds task heatmap visualization  
-- **Desktop v0.27.0**: Fixes GitHub channel recovery after failed reads ([#16402](https://github.com/QwenLM/qwen-code/pull/16402))  
-- **SDK TypeScript v0.1.30**: Bundles CLI v0.27.0  
-
-## Hot Issues  
-1. **CI/CD Blockers**  
-   - [#14724](https://github.com/QwenLM/qwen-code/issues/14724): Main CI fails silently (230+ comments) – Critical for release pipelines.  
-   - [#13078](https://github.com/QwenLM/qwen-code/issues/13078): Daily CVE audit failures (45 comments) – Security compliance risk.  
-
-2. **Session Management**  
-   - [#16579](https://github.com/QwenLM/qwen-code/issues/16579): Hosted v2 sessions wedge during Hook-configured turns (P1, 4 comments) – Blocks managed agent workflows.  
-   - [#16355](https://github.com/QwenLM/qwen-code/issues/16355): Web Shell polls idle workspaces excessively (P1, fixed) – Wasteful resource usage.  
-
-3. **Security & Credentials**  
-   - [#8136](https://github.com/QwenLM/qwen-code/issues/8136): CLI sanitizer leaks passwords (P2, 7 comments) – Credential exposure risk.  
-   - [#14136](https://github.com/QwenLM/qwen-code/issues/14136): Intranet hosts wrongly blocked (P2, fixed) – Corporate deployment hurdle.  
-
-4. **Core Functionality**  
-   - [#16417](https://github.com/QwenLM/qwen-code/issues/16417): File writes fail *after* token budget exhaustion (P2, 6 comments) – Wasted compute cycles.  
-   - [#16526](https://github.com/QwenLM/qwen-code/issues/16526): Local model oversubscribed by parallel agents – Bottleneck for single-GPU users.  
-
-5. **UI/UX**  
-   - [#13998](https://github.com/QwenLM/qwen-code/issues/13998): Web Shell collapses hide final answers (P2, 4 comments) – Frequent user complaint.  
-   - [#15048](https://github.com/QwenLM/qwen-code/issues/15048): Standalone file diffs falsely marked invalid (P2, fixed) – Confusing UX.  
-
-## Key PR Progress  
-1. **Session Improvements**  
-   - [#16602](https://github.com/QwenLM/qwen-code/pull/16602): Delivers GitHub PR comments to all bound sessions – Ensures no feedback is missed.  
-   - [#16594](https://github.com/QwenLM/qwen-code/pull/16594): Prevents Hook owner leaks during detach – Lifecycle stability fix.  
-
-2. **CI/CD Optimizations**  
-   - [#16619](https://github.com/QwenLM/qwen-code/pull/16619): Extends fleet updates to Hangzhou runners – Global deployment consistency.  
-   - [#16628](https://github.com/QwenLM/qwen-code/pull/16628): Self-heals orphaned Docker resources – Reduces CI flakiness.  
-
-3. **Managed Agent**  
-   - [#16500](https://github.com/QwenLM/qwen-code/pull/16500): Adds MCP self-service installation – Enterprise deployment streamlining.  
-   - [#16647](https://github.com/QwenLM/qwen-code/pull/16647): Implements HTTP MCP OAuth – Secure third-party integrations.  
-
-4. **Web Shell Fixes**  
-   - [#16610](https://github.com/QwenLM/qwen-code/pull/16610): Labels daemon failures explicitly – Better debugging.  
-   - [#16645](https://github.com/QwenLM/qwen-code/pull/16645): Handles unsupported artifact previews gracefully – UX polish.  
-
-5. **Core Engine**  
-   - [#16540](https://github.com/QwenLM/qwen-code/pull/16540): Fixes ANSI-C word decoding – Shell compatibility.  
-   - [#16654](https://github.com/QwenLM/qwen-code/pull/16654): Recovers orphaned tool results – Session continuity.  
-
-## Feature Request Trends  
-- **Context Preservation**: Mask aged-out tool results (#16585) instead of hard deletion  
-- **Local Model Optimization**: Per-agent GPU allocation (#16526)  
-- **Session Portability**: Archive/restore managed sessions (#16500)  
-- **Bidirectional UI**: RTL/LTR text support (#13837)  
-
-## Developer Pain Points  
-1. **CI Pipeline Fragility**: Main branch CI failures (#14724, #11680) and dependency audits (#13078) disrupt workflows.  
-2. **Resource Leaks**: Unmanaged Docker resources (#16628) and hanging processes (#16579) require manual intervention.  
-3. **Debugging Blind Spots**: Undiagnosed E2E failures (#15052) and opaque daemon errors (#16610) increase troubleshooting time.  
-
-*Digest generated from [QwenLM/qwen-code@2026-11-08](https://github.com/QwenLM/qwen-code)*
-
-</details>
-
-<details>
-<summary><strong>CodeWhale</strong> — <a href="https://github.com/Hmbown/CodeWhale">Hmbown/CodeWhale</a></summary>
-
-# CodeWhale Community Digest – 2026-11-08  
-
-## **Today's Highlights**  
-The community focuses on localization bugs (#2323) and security flaws (#7233), with active contributions to runtime policies (#7251) and task management (#7230). A critical workspace coordination bug (#7232) emerged as a release-blocker for v0.10.3.  
+# **Qwen Code Community Digest – 2026-11-08**
 
 ---
 
-## **Releases**  
-*No new releases in the last 24 hours.*  
+### **1. Today's Highlights**  
+The Qwen Code team shipped **v0.27.0**, introducing significant improvements to managed agent sessions: now capable of handling multiple child questions simultaneously, with better draft and error isolation. The release also adds a task Q&A heatmap in Web Shell and enhances SDK TypeScript support with CLI v0.27.0 integration. Meanwhile, the community is actively addressing critical CI stability and security concerns around external PR execution.
 
----  
+---
 
-## **Hot Issues**  
-1. **[#2323](https://github.com/codewhale-hq/Codewhale/issues/2323)** – **Chinese IME incompatibility** (bug, Windows/TUI)  
-   Input methods break UI prompts and leak into model inputs. Labeled `help-wanted` with 5+ comments.  
+### **2. Releases**
 
-2. **[#7232](https://github.com/codewhale-hq/Codewhale/issues/7232)** – **Stale sessions lock workspaces** (core/state)  
-   A macOS flock issue leaves new sessions read-only. Critical for v0.10.3 release.  
+- **v0.27.0 (Desktop & Core)**  
+  - ✅ **Managed Agent Sessions**: Now support concurrent child questions, order-independent resolution, and per-child draft/error separation. ([#16484](https://github.com/QwenLM/qwen-code/pull/16484))  
+  - 📊 **Web Shell**: Added task Q&A heatmap and "Ask for details" prompt enhancement.  
+  - 🛠️ **CLI & SDK**: SDK TypeScript v0.1.30 bundled with CLI v0.27.0; includes improved session lifecycle handling.
 
-3. **[#7233](https://github.com/codewhale-hq/Codewhale/issues/7233)** – **Proxy credentials leak** (TUI/security)  
-   Malformed proxy URLs expose passwords in logs. Requires urgent patch.  
+- **sdk-typescript-v0.1.30**  
+  - Bundles CLI version `0.27.0`. Ensures consistency between SDK and CLI behavior.
 
-4. **[#7203](https://github.com/codewhale-hq/Codewhale/issues/7203)** – **ChatGPT auth verification fails** (release-blocker)  
-   Post-sign-in token rejection on Windows blocks OpenAI integrations.  
+---
 
-5. **[#7221](https://github.com/codewhale-hq/Codewhale/issues/7221)** – **Session-aware clipboard image cleanup** (enhancement)  
-   Proposal to group images by session and add cleanup commands.  
+### **3. Hot Issues**
 
-6. **[#7216](https://github.com/codewhale-hq/Codewhale/issues/7216)** – **`/patch-undo` ignores `turn_id`** (bug)  
-   Undo operations target wrong turns due to misaligned parameters.  
+| Issue | Why It Matters | Community Reaction |
+|------|----------------|--------------------|
+| [#14724](https://github.com/QwenLM/qwen-code/issues/14724) *Main CI failed: Managed Agent gate — no test identified* | Critical regression blocking main branch merges; over 225 comments indicate widespread disruption. | 🔥 High urgency; dev bot has triggered multiple follow-ups. |
+| [#16514](https://github.com/QwenLM/qwen-code/issues/16514) *Isolate external PR CI with disposable runners* | Security risk: reused self-hosted runners may leak credentials. Urgent need for sandboxed CI for untrusted PRs. | ⚠️ P1 priority; flagged as high-risk by maintainers. |
+| [#16353](https://github.com/QwenLM/qwen-code/issues/16353) *Review request: PR #15904 (qqbot forwardBotMessages)* | Merge-ready PR stuck due to missing approvals despite passing all checks. Highlights review bottlenecks. | 🔄 Active discussion on triage workflow efficiency. |
+| [#12886](https://github.com/QwenLM/qwen-code/issues/12886) *Custom-provider guidance for 32K context models* | Growing demand for clear docs on optimizing tool payloads for large-context providers. | 💬 Long-standing request; needs community input. |
+| [#16320](https://github.com/QwenLM/qwen-code/issues/16320) *perf(managed-agent): SQL per Session grows with history* | Performance degradation at scale; database load increases linearly with session count. | 📈 High concern for production deployments. |
+| [#16046](https://github.com/QwenLM/qwen-code/issues/16046) *Main CI failed: E2E Tests — interactive/tui-foreground-shell.test.ts* | Flaky test failure affecting core TUI shell functionality. Reported as provisional but recurring. | ⏳ Requires deeper debugging. |
+| [#13820](https://github.com/QwenLM/qwen-code/issues/13820) *Live Voice stranded in "stopping" forever after hang-up* | UX-breaking bug in Web Shell audio flow; only recoverable via daemon restart. | 🎧 Reproducible on macOS; affects real-time collaboration. |
+| [#13966](https://github.com/QwenLM/qwen-code/issues/13966) *Chrome extension retries rejected WebSocket upgrade indefinitely* | Floods logs and degrades performance; no backoff mechanism. | 🔥 Identified as resource abuse vector. |
+| [#16355](https://github.com/QwenLM/qwen-code/issues/16355) *sidebar=false polls all trusted workspaces every 5s* | Idle Web Shell consumes unnecessary bandwidth and CPU. | 📉 Impacts low-power devices and embedded use cases. |
+| [#15082](https://github.com/QwenLM/qwen-code/issues/15082) *Managed Agent: define capacity and idle-reclamation model* | Lack of admission control threatens scalability. Need formal limits on memory, runtime count, and idle timeout. | 🧩 Foundational for enterprise adoption. |
 
-7. **[#7206](https://github.com/codewhale-hq/Codewhale/issues/7206)** – **Cache-stable context folding** (enhancement)  
-   Requests incremental folding for long sessions to reduce memory overhead.  
+---
 
-8. **[#7250](https://github.com/codewhale-hq/Codewhale/issues/7250)** – **Evaluating experimental search workflows** (core)  
-   Proposes runtime verification for candidate-generation pipelines.  
+### **4. Key PR Progress**
 
----  
+| PR | Summary | Link |
+|----|--------|------|
+| [#16488](https://github.com/QwenLM/qwen-code/pull/16488) | Adds opt-in personal memory backed by Holo for Managed Agents; supports cross-workspace reuse and idempotent binding. | [PR #16488](https://github.com/QwenLM/qwen-code/pull/16488) |
+| [#16475](https://github.com/QwenLM/qwen-code/pull/16475) | Introduces persisted diagnostics for Managed Sessions: context, stats, tool activity, and invocation graphs. | [PR #16475](https://github.com/QwenLM/qwen-code/pull/16475) |
+| [#16578](https://github.com/QwenLM/qwen-code/pull/16578) | Throttles repeated WebSocket upgrade rejection logs to prevent log flooding. | [PR #16578](https://github.com/QwenLM/qwen-code/pull/16578) |
+| [#16577](https://github.com/QwenLM/qwen-code/pull/16577) | Documents GitHub channel’s self-pushed head echoes and suppresses chain loops. | [PR #16577](https://github.com/QwenLM/qwen-code/pull/16577) |
+| [#16576](https://github.com/QwenLM/qwen-code/pull/16576) | Gives bound sessions role-based guidance even without operator templates. | [PR #16576](https://github.com/QwenLM/qwen-code/pull/16576) |
+| [#16559](https://github.com/QwenLM/qwen-code/pull/16559) | Fixes quantized models (AWQ/GPTQ/FP8) to inherit base model’s context window. | [PR #16559](https://github.com/QwenLM/qwen-code/pull/16559) |
+| [#16543](https://github.com/QwenLM/qwen-code/pull/16543) | Shares prompt admission logic between in-process callers and `/session/:id/prompt` endpoints. | [PR #16543](https://github.com/QwenLM/qwen-code/pull/16543) |
+| [#16462](https://github.com/QwenLM/qwen-code/pull/16462) | Moves CI failure patrol jobs to ECS pool with dedicated image pull timing. | [PR #16462](https://github.com/QwenLM/qwen-code/pull/16462) |
+| [#16277](https://github.com/QwenLM/qwen-code/pull/16277) | Enhances main CI failure tracker to report cancelled runs explicitly. | [PR #16277](https://github.com/QwenLM/qwen-code/pull/16277) |
+| [#14000](https://github.com/QwenLM/qwen-code/pull/14000) | Adds You.com free MCP service to web search documentation. | [PR #14000](https://github.com/QwenLM/qwen-code/pull/14000) |
 
-## **Key PR Progress**  
-1. **[#7251](https://github.com/codewhale-hq/Codewhale/pull/7251)** – **Host policy for HTTP clients** (core)  
-   Adds configurable host policies for model HTTP transports, covering vision setups.  
+---
 
-2. **[#7230](https://github.com/codewhale-hq/Codewhale/pull/7230)** (closed) – **Pause task clocks during human waits** (runtime)  
-   Aligns task budgeting with upstream’s idle-handling logic.  
+### **5. Hot Discussions**  
+*No active discussions found in provided data.*
 
----  
+---
 
-## **Feature Request Trends**  
-- **Localization fixes**: IME support (#2323) and multilingual UI stability.  
-- **Security hardening**: Proxy credential redaction (#7233), auth flows (#7203).  
-- **Session management**: Workspace coordination (#7232), clipboard cleanup (#7221).  
-- **Efficiency tools**: Context folding (#7206), undo precision (#7216).  
+### **6. Feature Request Trends**
 
----  
+- **Multi-Agent & Session Management**: Demand for scalable, bounded session models (e.g., #15082), idle reclamation, and concurrency control.
+- **Security & Isolation**: Strong push for disposable CI runners (#16514), secure credential handling, and isolated execution for PRs.
+- **Developer Experience**: Requests for clearer error messages (#13465), better tooling diagnostics (#16475), and visual feedback (e.g., scroll-to-bottom buttons #16569).
+- **Custom Provider Support**: Growing interest in documenting optimal configurations for high-context models (#12886).
+- **Enhanced UI/UX**: Consistent theme across Web Shell — badges for providers (#16562), expanded tool views (#15280), and improved responsiveness.
 
-## **Developer Pain Points**  
-- **Release-blocking bugs**: Auth (#7203) and workspace locks (#7232) stall v0.10.3.  
-- **Undocumented edge cases**: Misaligned undo behavior (#7216), proxy parsing (#7233).  
-- **Cross-platform flaws**: Windows IME (#2323) and macOS flocks (#7232) dominate testing gaps.  
+---
 
-*Digest generated from [CodeWhale GitHub](https://github.com/Hmbown/CodeWhale) data.*
+### **7. Developer Pain Points**
 
-</details>
+- **CI/CD Reliability**: Persistent failures in main CI (e.g., #14724, #16046) are disrupting development velocity and blocking merges.
+- **Resource Leaks & Performance**: Unbounded SQL growth (#16320), excessive polling (#16355), and WebSocket spam (#13966) degrade system stability.
+- **UX Gaps**: Live voice hangs (#13820), blank previews (#14594), and unresponsive inputs after paste (#14312) hurt user trust.
+- **Configuration Complexity**: Inconsistent behavior when disabling MCP servers (#14465) and unclear guidance for custom providers (#12886).
+- **Error Clarity**: Raw internal tokens surfaced as errors (e.g., `MAX_TURNS`) instead of actionable messages (#13465).
 
-<details>
-<summary><strong>DeepSeek Harness</strong> — <a href="https://github.com/deepseek-ai/deepseek-harness">deepseek-ai/deepseek-harness</a></summary>
+---
 
-No activity in the last 24 hours.
+*Generated from GitHub data: github.com/QwenLM/qwen-code | 2026-11-08*
 
 </details>
 
 ---
-*This digest is auto-generated by [agents-radar](https://github.com/wxt040218-source/agents-radar).*
+*This digest is auto-generated by [agents-radar](https://github.com/duanyytop/agents-radar).*

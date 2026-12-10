@@ -8,13 +8,13 @@
 
 | 来源 | 类型 | 数据内容 |
 |------|------|---------|
-| [GitHub Repos](https://github.com) | API | 17+ 个 AI 工具仓库的 Issues、PR、Releases |
+| [GitHub Repos](https://github.com) | API | 18 个 AI 工具仓库的 Issues、PR、Releases |
 | [Claude Code Skills](https://github.com/anthropics/skills) | API | 按社区活跃度排序的热门 Skills |
 | [GitHub Trending](https://github.com/trending) | HTML + API | 每日热门仓库 + AI 主题搜索（7 天窗口） |
 | [Hacker News](https://news.ycombinator.com) | [Algolia API](https://hn.algolia.com/api) | 过去 24 小时 Top 30 AI 热帖，6 组并行查询 |
 | [Product Hunt](https://www.producthunt.com) | GraphQL API | 昨日 AI 产品按投票排序 |
 | [ArXiv](https://arxiv.org) | [ArXiv API](https://export.arxiv.org/api/query) | cs.AI、cs.CL、cs.LG 最新论文（48 小时内） |
-| [Hugging Face](https://huggingface.co) | [Hub API](https://huggingface.co/api/models) | 按周点赞排序的 30 个热门模型 |
+| [Hugging Face](https://huggingface.co) | [Hub API](https://huggingface.co/api/models) | 按周点赞排序的 30 个热门模型 —— **周更**，仅周一 |
 | [Dev.to](https://dev.to) | [Forem API](https://dev.to/api) | 5 个标签下的 AI/LLM 热门文章 |
 | [Lobste.rs](https://lobste.rs) | JSON API | 7 天内 AI/ML 标签内容 |
 | [Anthropic](https://anthropic.com) + [OpenAI](https://openai.com) | Sitemap | 通过 `lastmod` 差异检测新文章 |
@@ -52,7 +52,7 @@
 
 **`https://agents-radar-mcp.duanyytop.workers.dev`**
 
-基于 [Model Context Protocol](https://modelcontextprotocol.io) 的托管服务，将 agents-radar 数据暴露为工具接口。任何支持 MCP 的客户端（Claude Desktop、OpenClaw 等）均可直接查询最新 AI 生态报告。
+基于 [Model Context Protocol](https://modelcontextprotocol.io) 的托管服务，将 agents-radar 数据暴露为工具接口。任何支持 MCP 的客户端（包括 Claude Desktop）均可直接查询最新 AI 生态报告。
 
 **可用工具：**
 
@@ -80,30 +80,6 @@
 - *"搜索本周提到 Claude Code 的报告"* → 调用 `search`
 - *"获取 2026-03-05 的 GitHub 趋势报告"* → 调用 `get_report`
 
-**OpenClaw 接入** — 执行以下命令：
-
-```bash
-openclaw mcp add --transport http agents-radar https://agents-radar-mcp.duanyytop.workers.dev
-```
-
-或手动编辑 `~/.openclaw/openclaw.json`：
-
-```json
-{
-  "mcpServers": {
-    "agents-radar": {
-      "type": "http",
-      "url": "https://agents-radar-mcp.duanyytop.workers.dev"
-    }
-  }
-}
-```
-
-配置完成后即可在 OpenClaw 中直接提问：
-- *"最近 AI CLI 工具有什么动态？"* → 调用 `get_latest`
-- *"搜索本周提到 Claude Code 的报告"* → 调用 `search`
-- *"获取 2026-03-05 的 GitHub 趋势报告"* → 调用 `get_report`
-
 **自托管** — 从 `mcp/` 目录部署自己的实例：
 
 ```bash
@@ -125,11 +101,8 @@ wrangler deploy
 | OpenCode | [anomalyco/opencode](https://github.com/anomalyco/opencode) |
 | Pi | [earendil-works/pi](https://github.com/earendil-works/pi) |
 | Qwen Code | [QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) |
-| CodeWhale | [Hmbown/CodeWhale](https://github.com/Hmbown/CodeWhale) |
-| DeepSeek Harness | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) |
 
-在 `config.yml` 中标记 `discussions: true` 的仓库（Codex、Pi、CodeWhale、DeepSeek Harness）会额外抓取
-GitHub Discussions。DeepSeek Harness 上游关闭了 Issues 和 PR，Discussions 是它唯一的社区渠道。
+在 `config.yml` 中标记 `discussions: true` 的仓库（Codex、Pi）会额外抓取 GitHub Discussions。
 
 ### Claude Code Skills（GitHub）
 
@@ -139,24 +112,22 @@ GitHub Discussions。DeepSeek Harness 上游关闭了 Issues 和 PR，Discussion
 
 PR 和 Issue 不设时间过滤，按社区热度（评论数）排序，报告始终反映当前最活跃的 Skills 讨论，而非仅看最新内容。
 
-### OpenClaw + AI Agent 生态（GitHub）
+### ADE 生态（GitHub）
 
-OpenClaw 作为重点追踪项目，同时横向对比多个同赛道项目，覆盖个人 AI 助手 / 自主 Agent 方向。
+智能体开发环境（Agent Development Environment，ADE）是用来并行运行和编排编程智能体的工具。Orca 是重点项目（深度报告）。另外 9 个来自 [Matt Gapp 的 Conductor 替代名单](https://x.com/mattgapp/status/2118172089131929959) 前 10 名，顺序与原名单一致。
 
 | 项目 | 仓库 | Stars |
 |------|------|-------|
-| OpenClaw | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 348.1k |
-| NanoBot | [HKUDS/nanobot](https://github.com/HKUDS/nanobot) | 37.9k |
-| Hermes Agent | [nousresearch/hermes-agent](https://github.com/nousresearch/hermes-agent) | 32.3k |
-| PicoClaw | [sipeed/picoclaw](https://github.com/sipeed/picoclaw) | 27.5k |
-| NanoClaw | [qwibitai/nanoclaw](https://github.com/qwibitai/nanoclaw) | 26.5k |
-| ZeroClaw | [zeroclaw-labs/zeroclaw](https://github.com/zeroclaw-labs/zeroclaw) | 30.1k |
-| CoPaw | [agentscope-ai/CoPaw](https://github.com/agentscope-ai/CoPaw) | 14.4k |
-| IronClaw | [nearai/ironclaw](https://github.com/nearai/ironclaw) | 11.4k |
-| NullClaw | [nullclaw/nullclaw](https://github.com/nullclaw/nullclaw) | 7.0k |
-| LobsterAI | [netease-youdao/LobsterAI](https://github.com/netease-youdao/LobsterAI) | 4.8k |
-| Moltis | [moltis-org/moltis](https://github.com/moltis-org/moltis) | 2.5k |
-| ZeptoClaw | [qhkm/zeptoclaw](https://github.com/qhkm/zeptoclaw) | 567 |
+| Orca | [stablyai/orca](https://github.com/stablyai/orca) | 165.5k |
+| T3 Code | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | 93.1k |
+| Paseo | [getpaseo/paseo](https://github.com/getpaseo/paseo) | 27.5k |
+| Orchestrator | [OrchestratorInc/agent-orchestrator](https://github.com/OrchestratorInc/agent-orchestrator) | 15.6k |
+| Paradev | [ParadevAI/Paradev](https://github.com/ParadevAI/Paradev) | 17.3k |
+| cmux | [manaflow-ai/cmux](https://github.com/manaflow-ai/cmux) | 29.1k |
+| Emdash | [generalaction/emdash](https://github.com/generalaction/emdash) | 6.4k |
+| Maestro | [RunMaestro/Maestro](https://github.com/RunMaestro/Maestro) | 3.7k |
+| Nimbalyst | [nimbalyst/nimbalyst](https://github.com/nimbalyst/nimbalyst) | 2.2k |
+| Zeron | [zeronsh/zeron](https://github.com/zeronsh/zeron) | 3.9k |
 
 ### AI 基础设施（GitHub）
 
@@ -202,12 +173,13 @@ LLM 负责过滤非 AI 项目，将结果按维度分类（AI 基础工具 / AI 
 - 抓取所有追踪仓库过去 24 小时内更新的 Issues、PR 和 Releases
 - 追踪热门 Claude Code Skills，按社区参与度而非时间排序
 - 为每个 CLI 仓库生成单独摘要，并输出跨工具横向对比分析
-- 生成 OpenClaw 深度项目报告，并与 11 个同赛道项目进行横向对比
+- 生成 Orca 深度项目报告，并与另外 9 个 ADE 进行横向对比
 - 追踪 6 个 AI 基础设施项目（推理引擎、网关、微调框架），独立成报并输出横向对比
 - 通过 Sitemap 抓取 Anthropic 和 OpenAI 官网内容，增量检测新文章
 - 每日监测 GitHub Trending + 搜索 6 个 AI 主题标签，按维度分类并提炼趋势信号
 - 抓取 Hacker News 过去 24 小时 AI 热门帖子（top 30，按分数排序），生成社区情绪报告
 - 以 GitHub Issues 形式发布报告，同时提交 Markdown 文件至 `digests/YYYY-MM-DD/`
+- 每份报告只用英文生成一次，再翻译成中文，不再对同一份数据跑两遍完整流水线
 - 每日通过 GitHub Actions 定时运行，支持手动触发
 - 所有追踪仓库均可通过 `config.yml` 配置，无需修改代码
 
@@ -227,7 +199,7 @@ cli_repos:
     name: My AI Tool
 
 # 添加新的同赛道对比项目
-openclaw_peers:
+ade_peers:
   - id: my-agent
     repo: owner/my-agent
     name: My Agent
@@ -246,13 +218,14 @@ infra_repos:
 
 | Secret | 必填 | 说明 |
 |--------|------|------|
-| `LLM_PROVIDER` | 可选 | `anthropic`（默认）、`openai`、`github-copilot`、`openrouter` 或 `deepseek` |
+| `LLM_PROVIDER` | 可选 | `anthropic`（默认）、`openai`、`github-copilot`、`openrouter`、`deepseek` 或 `qwen` |
 | `ANTHROPIC_API_KEY` | Anthropic 时 | API 密钥，兼容 Anthropic 和 Kimi Code |
 | `ANTHROPIC_BASE_URL` | 可选 | API 地址覆盖。使用 Kimi Code 时设置为 `https://api.kimi.com/coding/`，使用 Anthropic 时留空 |
 | `OPENAI_API_KEY` | OpenAI 时 | OpenAI API 密钥 |
 | `OPENAI_BASE_URL` | 可选 | OpenAI 端点覆盖 |
 | `OPENROUTER_API_KEY` | OpenRouter 时 | OpenRouter API 密钥 |
 | `DEEPSEEK_API_KEY` | DeepSeek 时 | DeepSeek API 密钥 |
+| `DASHSCOPE_API_KEY` | Qwen 时 | 阿里云百炼 API 密钥 |
 | `TELEGRAM_BOT_TOKEN` | 可选 | Telegram bot token，从 [@BotFather](https://t.me/BotFather) 获取。设置后每次 digest 完成自动推送通知 |
 | `TELEGRAM_CHAT_ID` | 可选 | 接收通知的 Telegram 频道 / 群组 / 用户 ID |
 | `FEISHU_WEBHOOK_URLS` | 可选 | 飞书自定义机器人 Webhook URL，多个用英文逗号分隔。设置后每次 digest 完成自动推送卡片通知到所有群 |
@@ -286,8 +259,11 @@ infra_repos:
 | GitHub Copilot | `github-copilot` | `GITHUB_TOKEN` | `gpt-4o` |
 | OpenRouter | `openrouter` | `OPENROUTER_API_KEY` | `anthropic/claude-sonnet-4` |
 | DeepSeek | `deepseek` | `DEEPSEEK_API_KEY` | `deepseek-v4-flash` |
+| Qwen | `qwen` | `DASHSCOPE_API_KEY` | `qwen-flash` |
 
-可通过 `ANTHROPIC_MODEL`、`OPENAI_MODEL`、`GITHUB_COPILOT_MODEL`、`OPENROUTER_MODEL` 或 `DEEPSEEK_MODEL` 分别覆盖默认模型名称。
+可通过 `ANTHROPIC_MODEL`、`OPENAI_MODEL`、`GITHUB_COPILOT_MODEL`、`OPENROUTER_MODEL`、`DEEPSEEK_MODEL` 或 `QWEN_MODEL` 分别覆盖默认模型名称；Qwen 的接入点可用 `DASHSCOPE_BASE_URL` 覆盖。
+
+每日定时任务使用 `qwen` / `qwen-flash`。
 
 Provider 抽象层位于 `src/providers/`，每个供应商对应独立文件并实现 `LlmProvider` 接口。新增供应商只需创建新文件并在工厂函数中注册。
 
@@ -316,6 +292,10 @@ export ANTHROPIC_API_KEY=sk-ant-xxxxxxxx
 # export LLM_PROVIDER=deepseek
 # export DEEPSEEK_API_KEY=sk-xxxxxxxx
 
+# Qwen（阿里云百炼）
+# export LLM_PROVIDER=qwen
+# export DASHSCOPE_API_KEY=sk-xxxxxxxx
+
 export DIGEST_REPO=your-username/agents-radar  # 可选，留空则仅写入本地文件
 
 pnpm start
@@ -328,7 +308,7 @@ pnpm start
 | 文件 | 内容 | GitHub Issue 标签 |
 |------|------|------------------|
 | `ai-cli.md` | CLI 简报 — 跨工具横向对比 + 各工具详细报告 | `digest` |
-| `ai-agents.md` | OpenClaw 深度报告 + 横向生态对比 + 11 个同赛道项目详情 | `openclaw` |
+| `ai-agents.md` | ADE 简报 — Orca 深度报告 + 横向生态对比 + 9 个同赛道项目详情 | `ade` |
 | `ai-infra.md` | AI 基础设施日报 — 横向对比 + 各项目详细报告 | `infra` |
 | `ai-web.md` | 官网内容报告（仅在有新内容时生成） | `web` |
 | `ai-trending.md` | GitHub AI 趋势热榜 — 按维度分类 + 趋势信号分析（仅在有数据时生成） | `trending` |
@@ -351,33 +331,32 @@ pnpm start
   <details> OpenAI Codex   — 今日速览 / 热点 Issues / PR 进展 / 趋势
   <details> Gemini CLI     — ...
   <details> OpenCode       — ...
+  <details> Pi             — ...
   <details> Qwen Code      — ...
-  <details> CodeWhale      — ...
 ```
 
 `ai-agents.md` 结构：
 ```
 Issues: N | PRs: N | 覆盖项目: 10 个
 
-## OpenClaw 项目深度报告
+## Orca 项目深度报告
   今日速览 / 版本发布 / 项目进展 / 社区热点 /
   Bug稳定性 / 功能请求 / 用户反馈 / 待处理积压
 
 ## 横向生态对比
-  生态全景 / 活跃度对比表 / OpenClaw定位分析 /
+  生态全景 / 活跃度对比表 / Orca 定位分析 /
   共同技术方向 / 差异化定位 / 社区热度与成熟度 / 趋势信号
 
 ## 同赛道项目详细报告
-  <details> Zeroclaw   — 今日速览 / 版本发布 / 项目进展 / ...（8节）
-  <details> EasyClaw   — ...
-  <details> LobsterAI  — ...
-  <details> ZeptoClaw  — ...
-  <details> NanoBot      — ...
-  <details> Hermes Agent — ...
-  <details> PicoClaw     — ...
-  <details> NanoClaw   — ...
-  <details> IronClaw   — ...
-  <details> CoPaw      — ...
+  <details> T3 Code      — 今日速览 / 版本发布 / 项目进展 / ...（8节）
+  <details> Paseo        — ...
+  <details> Orchestrator — ...
+  <details> Paradev      — ...
+  <details> cmux         — ...
+  <details> Emdash       — ...
+  <details> Maestro      — ...
+  <details> Nimbalyst    — ...
+  <details> Zeron        — ...
 ```
 
 `ai-infra.md` 结构：
@@ -439,21 +418,25 @@ OpenAI 内容精选            (research / release / company / safety / ...)
 值得深读
 ```
 
-历史简报存储在 [`digests/`](./digests/)。已发布的 Issues 按类型打标签：[`digest`](../../issues?label=digest) · [`openclaw`](../../issues?label=openclaw) · [`web`](../../issues?label=web) · [`trending`](../../issues?label=trending) · [`hn`](../../issues?label=hn)。
+只有最近一天的 Issue 保持 open —— 每次运行 `pnpm close-stale` 会关闭更早的全部日报 Issue，列表因此稳定在一天的量级，而不是几千条。不会删除任何内容：上面的标签链接包含已关闭的 Issue，完整存档同时保存在 `digests/` 和 Web UI 里。没有日报标签的 Issue 以及 Pull Request 不会被动到。
+
+历史简报存储在 [`digests/`](./digests/)。已发布的 Issues 按类型打标签：[`digest`](../../issues?q=is%3Aissue+label%3Adigest) · [`ade`](../../issues?q=is%3Aissue+label%3Aade) · [`web`](../../issues?q=is%3Aissue+label%3Aweb) · [`trending`](../../issues?q=is%3Aissue+label%3Atrending) · [`hn`](../../issues?q=is%3Aissue+label%3Ahn)。
 
 ## 定时计划
 
-默认 cron 表达式 `"0 23 * * *"` = **23:00 UTC = 次日 07:00 CST**。
+默认 cron 表达式 `"37 22 * * *"` = **22:37 UTC = 次日 06:37 CST**。
 
-GitHub 的定时任务是排队执行的，并不准时 —— 本工作流实测延迟在 45~125 分钟之间。选 07:00 CST 是为了让整个 run（约 20 分钟）尽量在 09:00 CST 前跑完，从而落在 DeepSeek 的 off-peak 折扣时段内。
+GitHub 的定时任务是排队执行的，并不准时 —— 本工作流实测延迟通常在 10~15 分钟，所以 06:37 CST 启动、约 07:00 CST 出报告。分钟数刻意避开整点：`:00` 是排队最挤的时段，工作流用 `0 23 * * *` 期间延迟从几分钟恶化到几小时（2026-08-26 那次晚了 5 小时 07 分才派发，2026-08-27 那次干脆没被创建）。
+
+定时任务迟到、你手动补跑一次之后，延迟的定时任务仍可能再跑一遍，生成同一天的报告并开出重复 issue。两道保险防止这种情况：workflow 级 `concurrency: daily-digest` 让重叠的 run 串行执行；`guard` job 会跳过 `digests/YYYY-MM-DD`（CST 日期）已提交的**定时** run。手动 `workflow_dispatch` 永远照常执行，需要重新生成时不受影响。
 
 修改时间请编辑 `.github/workflows/daily-digest.yml` 中的 cron 表达式：
 
 | CST      | UTC cron       |
 |----------|----------------|
-| 06:00 次日 | `0 22 * * *`  |
-| 07:00 次日 | `0 23 * * *`  |
-| 08:00    | `0 0 * * *`    |
+| 06:37 次日 | `37 22 * * *` |
+| 07:37 次日 | `37 23 * * *` |
+| 08:37    | `37 0 * * *`   |
 
 ## Star History
 

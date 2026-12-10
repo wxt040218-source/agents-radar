@@ -1,6 +1,6 @@
 # AI Infrastructure Digest 2026-11-08
 
-> Generated: 2026-11-08 15:58 UTC | Projects covered: 6
+> Generated: 2026-11-08 01:46 UTC | Projects covered: 6
 
 - [vLLM](https://github.com/vllm-project/vllm)
 - [SGLang](https://github.com/sgl-project/sglang)
@@ -13,86 +13,98 @@
 
 ## Cross-Project Comparison
 
-# **AI Infrastructure Ecosystem Report - 2026-11-08**  
-
-## **1. Ecosystem Overview**  
-The AI infrastructure landscape is increasingly specialized, with projects optimizing for divergent use cases:  
-- **vLLM** and **SGLang** lead in high-throughput serving, focusing on multimodal and MoE workloads with hardware-specific optimizations (Blackwell, ROCm).  
-- **llama.cpp** remains the go-to for edge/local deployment, expanding support for novel architectures (TML Inkling, IBM zDNN) and deterministic execution.  
-- **Ollama** bridges local and cloud, with fixes for GGUF stability and hybrid VRAM management, while **LiteLLM** dominates as the gateway layer with security and budget control enhancements.  
-- **Unsloth** targets fine-tuning efficiency, with fused kernels and LoRA optimizations, though Intel/AMD support lags behind NVIDIA.  
+# **Cross-Project AI Infrastructure Ecosystem Report – 2026-11-08**
 
 ---
 
-## **2. Activity Comparison**  
-
-| Project   | New Issues | PRs Merged | Release Status       | Critical Regressions             |  
-|-----------|------------|------------|----------------------|-----------------------------------|  
-| **vLLM**  | 6+         | 4          | Stable (No releases) | DeepSeek-V4.1-Flash SM120 crashes |  
-| **SGLang**| 360+       | 12+        | Beta (v0.5.22 pending)| DeepSeek-V4 prefill regression    |  
-| **llama.cpp**| 8       | 7          | LTS (v1.108.3)       | Vulkan Intel Arc corruption      |  
-| **Ollama**| 5          | 4          | Latest: v0.40.14     | Windows RTX 5090 disconnects      |  
-| **LiteLLM**| 3        | 6          | v1.110.0-dev.2       | Budget leaks, Bedrock stream hangs|  
-| **Unsloth**| 9        | 3          | Experimental         | MoE CPU divergence               |  
-
-*Key Insight*: **SGLang** shows high churn due to CUDA stability fixes, while **LiteLLM** and **Ollama** prioritize production-ready patches.  
+### **1. Ecosystem Overview**  
+The AI inference and serving ecosystem is entering a phase of high-performance specialization, driven by next-generation hardware like NVIDIA Blackwell (SM120) and AMD ROCm gfx950. Projects are diverging in focus: vLLM and SGLang prioritize raw throughput and speculative decoding on new architectures; llama.cpp emphasizes cross-platform robustness and CPU/Metal efficiency; Ollama expands local deployment reach with MLX runner enhancements; LiteLLM consolidates multi-provider routing with growing security rigor; and Unsloth pushes boundaries in training efficiency and memory optimization. Stability remains a critical concern—especially around CUDA graphs, MoE workflows, and kernel consistency—indicating maturing infrastructure under real-world load.
 
 ---
 
-## **3. Model Support Race**  
-Projects are competing to support emerging architectures:  
-- **vLLM**: Leading in **multimodal** (ViT CUDA graphs for Qwen3-VL) and **ASR** (Nemotron 3.5 streaming).  
-- **SGLang**: Pioneering **MoE** optimizations (NVFP4 FlashInfer for SM12x) and Apple Silicon unification.  
-- **llama.cpp**: Broadest edge support, adding **TML Inkling**, **IBM zDNN BF16**, and **SpacemiT MXFP4** (RISC-V).  
-- **Ollama**: Focused on niche architectures (OSADIA Axiom 5-Pillar).  
+### **2. Activity Comparison**  
 
-*Winner*: **llama.cpp** for diversity, **vLLM** for cutting-edge scale.  
+| Project       | Open Issues | Open PRs | Recent Release? | Notes |
+|---------------|-------------|----------|------------------|-------|
+| **vLLM**      | 34          | 27       | No               | High severity issues on SM120; major kernel shift to Humming |
+| **SGLang**    | 28          | 31       | No               | Active fixes for DCP/DFLASH, FlashInfer autotuning |
+| **llama.cpp** | 42          | 39       | No               | Highest issue count; stability challenges on Vulkan/SYCL |
+| **Ollama**    | 21          | 19       | No               | Critical Windows/AMD regressions; strong model runner momentum |
+| **LiteLLM**   | 17          | 15       | Yes (`v1.110.0-dev.1`) | Security-focused dev release; streaming/tooling bugs persist |
+| **Unsloth**   | 25          | 24       | No               | UI and training stability issues; strong R&D in Ulysses context |
 
----
-
-## **4. Performance Frontier**  
-Optimizations cluster around four themes:  
-- **KV Cache**: vLLM’s KV-pool admission backoff, SGLang’s FP8 fused quantization.  
-- **Batching**: llama.cpp’s MoE cache offload, vLLM’s batch-invariant matmul for Qwen2.5.  
-- **Quantization**: Humming (vLLM) poised to replace Marlin; Unsloth’s NF4 decode.  
-- **Distributed**: SGLang’s prefill/decode disaggregation roadmap for TP/PP/CP.  
-
-*Trend*: Hardware-specific kernels (Blackwell SM120, ROCm monokernels) dominate investment.  
+> ✅ *Insight*: **llama.cpp** leads in open issue volume, reflecting its broad backend coverage and platform diversity. **vLLM** shows the most aggressive architectural changes (Humming, ReplaySSM), while **LiteLLM** stands out in security and compliance maturity.
 
 ---
 
-## **5. Layer Positioning**  
+### **3. Model Support Race**  
 
-| Project    | Layer                | Key Differentiation                          |  
-|------------|----------------------|-----------------------------------------------|  
-| **vLLM**   | Serving Engine       | High-throughput, multimodal, CUDA graphs      |  
-| **SGLang** | Serving Engine       | MoE-first, Apple/AMD unification              |  
-| **llama.cpp** | Local Runtime     | Edge support (Intel Arc, RISC-V, IBM Z)       |  
-| **Ollama** | Local/Cloud Hybrid   | GGUF validation, VRAM prediction              |  
-| **LiteLLM** | Gateway           | Multi-provider budget/security controls       |  
-| **Unsloth** | Fine-Tuning       | LoRA folding, memory-optimized training       |  
+| New Model / Architecture | vLLM | SGLang | llama.cpp | Ollama | LiteLLM | Unsloth |
+|--------------------------|------|--------|-----------|--------|---------|---------|
+| **NVIDIA Blackwell (SM120)** | ✅ (DeepSeek-V4.1-Flash, NVFP4 MoE) | ✅ (DeepSeek-V4, GLM-5.3-Flash) | ❌ | ⚠️ (pending) | ❌ | ⚠️ (FlashInfer preinstall) |
+| **AMD ROCm (gfx950)** | ✅ (Whisper, MoE fallback) | ✅ (fp8 KV cache default) | ⚠️ (Intel Arc B-series) | ❌ | ❌ | ✅ (SYCL support) |
+| **Mamba2 ReplaySSM** | 🚧 (Triton support via PR #66318) | 🚧 (Triton backend) | ❌ | ❌ | ❌ | ✅ (Ulysses context parallelism) |
+| **Qwen3.5-35B** | 📌 Requested (#43561) | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **Nemotron 3.5 ASR Streaming** | 📌 Requested (#47455) | ❌ | ❌ | ✅ (MLX runner) | ❌ | ❌ |
+| **Kandinsky6 / MiniMax-H3 / FLUX.3 Image** | ❌ | ✅ (diffusion pipelines) | ❌ | ❌ | ❌ | ❌ |
+| **Ripple Models (DFlash + NoPE)** | ❌ | ❌ | ❌ | ✅ (PR #19592) | ❌ | ❌ |
+
+> 🏆 **Winner**: **SGLang** leads in active model support for emerging modalities and long-context models (Kimi-K3.1, GLM-5.3-Flash).  
+> 🥈 **Runner-up**: **Ollama** excels in consumer-facing model accessibility (MLX on Windows/CPU, Ripple, Nemotron) despite lacking backend depth.  
+> 🛠️ **Innovation Leader**: **Unsloth** pioneers advanced context handling (Ulysses) and training optimizations.
 
 ---
 
-## **6. Trend Signals**  
+### **4. Performance Frontier**  
 
-### **What’s Rising**  
-1. **Multimodal Serving**: ViT CUDA graphs (vLLM) signal demand for visual-LLM pipelines.  
-2. **Budget Governance**: LiteLLM’s scoped keys and Ollama’s VRAM fixes reflect cost-control needs.  
-3. **Edge Diversity**: llama.cpp’s IBM zDNN/SpacemiT support shows RISC-V and enterprise momentum.  
+| Optimization Focus         | vLLM                     | SGLang                    | llama.cpp                | Ollama                  | LiteLLM                 | Unsloth                   |
+|----------------------------|--------------------------|---------------------------|--------------------------|-------------------------|-------------------------|---------------------------|
+| **KV Cache & Memory**      | FP8, persistent_topk, sparse MLA | FP8 (ROCm), HiCache hit rate | MoE CPU offloading, VRAM limits | Accurate `ollama ps` estimation | Budget tracking | LTX-2 VAE tile memory reduction |
+| **Batching & Inference**   | Batch-invariant mode, CUDA graphs | Hybrid linear attention, fused RoPE | Split-mode, CPU offload | Parallel generation (`OLLAMA_NUM_PARALLEL`) | Stream timeout bounding | RAG ingestion batching bottleneck |
+| **Quantization**           | Marlin → Humming (unified) | MoE expert autotune | Q4_1/Q5_1 precision fixes | N/A | N/A | BF16 AdamW stability |
+| **Speculative Decoding**   | MTP + MoE + FP8 regression | DCP + DFLASH, Kimi-K3.1 | ❌ | ❌ | ❌ | Ulysses context alignment |
+| **Kernel & Backend**       | Triton + ReplaySSM, FlashInfer | FlashInfer autotuning, fused kernels | SYCL, Vulkan, WebGPU | MLX runner (Windows/CPU) | cosign-signed images | FlashInfer pre-installation |
 
-### **What to Watch**  
-- **Blackwell Readiness**: SM120 regressions (DeepSeek-V4-Flash) require workarounds.  
-- **Intel’s Push**: SYCL integration (Unsloth) could challenge NVIDIA in local inference.  
-- **MoE Scaling**: SGLang/vLLM optimizations may define next-gen serving architectures.  
+> 🔥 **Key Trend**: The frontier is shifting toward **kernel unification** (vLLM’s Humming), **context-aware parallelism** (Unsloth’s Ulysses), and **memory-efficient diffusion** (Unsloth, SGLang).
 
-### **Actionable Insights**  
-- **Avoid** SM120 eager mode (vLLM) and Intel Arc for RAG (llama.cpp).  
-- **Test** Humming quantization (vLLM) and LoRA folding (Unsloth) for efficiency gains.  
-- **Adopt** LiteLLM ≥v1.108.3 for signed Docker images and budget enforcement.  
+---
 
----  
-**Style**: Data-driven, concise, and operationally focused for infrastructure teams. Links omitted for brevity; refer to original digests for details.
+### **5. Layer Positioning**  
+
+| Project       | Primary Layer              | Secondary Role                             | Distinctive Strength |
+|---------------|------------------------------|--------------------------------------------|------------------------|
+| **vLLM**      | Serving Engine (GPU)         | Model Gateway (via API)                    | Industry standard for high-throughput GPU inference |
+| **SGLang**    | Serving Engine (GPU)         | Agent Orchestrator (speculative decoding)  | Advanced agentic pipeline support |
+| **llama.cpp** | Local Runtime (Multi-Backend)| Edge/Edge-Cloud Deployment                 | Best-in-class CPU/Metal/Vulkan portability |
+| **Ollama**    | Local Runtime + Gateway      | Developer Experience Platform              | Universal model runner with MLX on Windows/CPU |
+| **LiteLLM**   | Gateway / Proxy Layer        | Multi-Provider Abstraction                 | Secure, compliant, production-grade orchestration |
+| **Unsloth**   | Training/Fine-Tuning Engine  | Model Optimizer (RAG, diffusion)           | End-to-end efficiency from training to inference |
+
+> 🎯 **Strategic Insight**:  
+> - **vLLM/SGLang** dominate at scale on GPU clusters.  
+> - **llama.cpp/Ollama** lead in democratizing access beyond GPUs.  
+> - **LiteLLM** is becoming the de facto secure proxy layer for enterprise.  
+> - **Unsloth** is carving a niche as an end-to-end performance optimizer.
+
+---
+
+### **6. Trend Signals**  
+
+#### 🔍 **Emergent Trends Extracted from Today's Activity**:
+1. **Hardware-Centric Regression Surge**: Critical failures on **NVIDIA Blackwell (SM120)** and **AMD gfx950** indicate that early adopters face significant stability risks — especially with MoE + FP8 + speculative decoding.
+2. **Kernel Unification Push**: vLLM’s move from Marlin to **Humming** signals a shift toward cross-architecture consistency, reducing fragmentation across Hopper, Blackwell, and future generations.
+3. **Agent Pipeline Optimization**: ReplaySSM (vLLM), DCP/DFLASH (SGLang), and Ulysses (Unsloth) all target faster, more efficient agent reasoning — a clear signal that **agentic inference** is now a primary performance battleground.
+4. **Security & Compliance Maturation**: LiteLLM’s cosign-signed images and Ollama’s `lts` tag reflect growing need for **trusted, auditable deployments** in production.
+5. **Local Runtime Democratization**: Ollama’s MLX support on Windows/CPU and llama.cpp’s Intel Arc/Vulkan fixes show that **non-GPU inference** is no longer a niche — it’s a core use case.
+
+#### 📌 **What Application Developers Should Watch**:
+- **Avoid `--enforce-eager` on Blackwell** until v0.33.0 patches land (vLLM).
+- **Pin to stable releases** (e.g., Ollama `lts`, LiteLLM `v1.108.3`) in production.
+- **Monitor MoE + FP8 + speculative decoding** combinations — they’re currently unstable on SM120.
+- **Use `persistent_topk` on ROCm** and `--moe-cache-cpu-share` for better scalability.
+- **Leverage prebuilt kernels** (Unsloth) and **accurate VRAM estimation** (Ollama) to avoid silent OOM crashes.
+
+> ✅ **Bottom Line**: The ecosystem is moving from *basic inference* to *optimized, secure, agent-ready* deployment — but only if you stay ahead of hardware-specific regressions and leverage the right tools for your stack.
 
 ---
 
@@ -101,270 +113,390 @@ Optimizations cluster around four themes:
 <details>
 <summary><strong>vLLM</strong> — <a href="https://github.com/vllm-project/vllm">vllm-project/vllm</a></summary>
 
-### **vLLM Digest - 2026-11-08**  
+# **vLLM Digest – 2026-11-08**
 
-#### **1. Today's Highlights**  
-- **Vision Transformer (ViT) CUDA Graph Support** ([#38175](https://github.com/vllm-project/vllm/issues/38175)) emerges as a critical optimization for multimodal models (Qwen3-VL, Kimi K2.5), with 49+ comments urging prioritization.  
-- **DeepSeek-V4.1-Flash** performance on **Blackwell SM120** remains unstable ([#56892](https://github.com/vllm-project/vllm/issues/56892)), with CUDA graph capture issues halving decode throughput. A field-tested workaround guide is available ([#56700](https://github.com/vllm-project/vllm/issues/56700)).  
-- **Humming quantization** ([#65560](https://github.com/vllm-project/vllm/issues/65560)) is proposed to replace Marlin, offering broader format support (INT4/FP8/MXFP) and Hopper/Blackwell optimizations.  
+---
 
-#### **2. Releases & Breaking Changes**  
-- No new releases in the last 24h.  
+### **1. Today's Highlights**  
+Critical performance and stability issues are emerging on **NVIDIA Blackwell (SM120)** hardware, particularly with `DeepSeek-V4.1-Flash` models under `--enforce-eager` and CUDA graph capture. A regression in v0.33.0 causes illegal memory access during speculative decoding with MoE + FP8 KV caches. Meanwhile, the community is advancing support for **ReplaySSM speculative decoding on Triton** and pushing to replace Marlin with Humming across NVIDIA architectures.
 
-#### **3. New Model & Hardware Support**  
-- **Nemotron 3.5 ASR Streaming** ([#47455](https://github.com/vllm-project/vllm/issues/47455)): Experimental support added for NVIDIA’s 600M-parameter multilingual ASR model.  
-- **ROCm monokernels** for DeepSeek-V4.1, Kimi-K3, and MiniMax-M3 ([#60904](https://github.com/vllm-project/vllm/issues/60904)) aim to unify fused kernel optimizations for AMD hardware.  
-- **XPU block-size fix** ([#64834](https://github.com/vllm-project/vllm/pull/64834)) aligns UCX tests with FlashAttention’s 64-token requirements for Intel GPUs.  
+---
 
-#### **4. Performance & Optimization**  
-- **ViT CUDA Graphs** ([#38175](https://github.com/vllm-project/vllm/issues/38175)) could reduce prefill latency by 30–50% for multimodal workloads (Qwen3-VL, GLM-V).  
-- **Batch-invariant matmul** optimizations for Qwen2.5-7B ([#65931](https://github.com/vllm-project/vllm/pull/65931)) show 15% higher TPUT on H100 BF16.  
-- **KV-pool admission backoff** ([#64460](https://github.com/vllm-project/vllm/issues/64460)) seeks to cut TPOT overhead by 2.3x during saturation.  
+### **2. Releases & Breaking Changes**  
+None reported in the last 24 hours. No new releases or breaking API/config changes observed.
 
-#### **5. Stability & Regressions**  
-- **Critical**: DeepSeek-V4.1-Flash crashes on SM120 with `--enforce-eager` ([#56892](https://github.com/vllm-project/vllm/issues/56892)); no fix yet.  
-- **High**: GPTQ kernels silently corrupt outputs for `group_size % 32 != 0` ([#60608](https://github.com/vllm-project/vllm/issues/60608)); affects CUDA/ROCm.  
-- **Medium**: Prefix cache misses under MTP speculative decoding ([#52244](https://github.com/vllm-project/vllm/pull/52244)); fix in PR.  
+---
 
-#### **6. What This Means for Application Developers**  
-- **Multimodal apps**: Watch for ViT CUDA graph support to reduce visual-encoding overhead.  
-- **Blackwell users**: Avoid `--enforce-eager` with DeepSeek-V4.1; use workarounds in [#56700](https://github.com/vllm-project/vllm/issues/56700).  
-- **Quantization**: Expect Humming to replace Marlin in future releases, simplifying INT4/FP8 deployments.  
-- **ASR pipelines**: Test Nemotron 3.5 streaming ([#47455](https://github.com/vllm-project/vllm/issues/47455)) for low-latency transcription.  
+### **3. New Model & Hardware Support**  
+- ✅ **NVIDIA Blackwell (SM120)**: Active development and bug tracking for `DeepSeek-V4.1-Flash`, `NVFP4 MoE`, and `fp8 KV cache` workflows.
+- ✅ **ROCm (gfx950, gfx1100)**: Continued parity work for encoder-decoder models (Whisper), MoE fallbacks (`AITER FP8`), and persistent_topk support.
+- 🚧 **Mamba2 ReplaySSM**: Triton backend now supports speculative decoding via PR #66318 — previously FlashInfer-only.
+- 📌 **New Models Requested**:  
+  - *NVIDIA Nemotron 3.5 ASR Streaming* (nemotron-3.5-asr-streaming-0.6b) – [Issue #47455](https://github.com/vllm-project/vllm/issues/47455)  
+  - *Qwen3.5-35B* – [Issue #43561](https://github.com/vllm-project/vllm/issues/43561) (V100 compatibility)
 
-**Style note**: Links are embedded for brevity. Focus on actionable insights for production deployments.  
+---
 
----  
-*[Subscribe](https://github.com/vllm-project/vllm) to GitHub updates for real-time tracking.*
+### **4. Performance & Optimization**  
+- 🔥 **SM120 Performance Fix**: Issue #56892 reports extremely low decode throughput on RTX PRO 6000 Blackwell (8xTP) when using `--enforce-eager`. Workarounds involve disabling CUDA graphs until a fix lands.
+- ⚡ **Triton Batch-Invariant Mode**: PR #65569 highlights that `enable_batch_invariant_mode` routes Linear layers to Triton even though cuBLAS is already batch-invariant on SM90/SM100 — potential unnecessary overhead.
+- 🔄 **Quantization Efficiency**: PR #65560 proposes replacing Marlin with **Humming** as the default kernel across all NVIDIA architectures (Hopper/Blackwell), unifying INT4/INT8/GPTQ/AWQ/Fp8/MXFP formats.
+- 🎯 **Sparse MLA Optimizations**: PR #65403 reduces index-group workspace usage and enables opt-in masked-MHA prefill path for quantized KV caches on GLM-5.3 (743B model) at TP8.
+- 💾 **Memory Footprint**: PR #65143 adds `get_weight_byte_size()` to `QuantizationConfig` to improve MFU/MBU estimation accuracy for out-of-tree quantizations.
+
+---
+
+### **5. Stability & Regressions**  
+| Severity | Issue | Description | Status |
+|---------|-------|-------------|--------|
+| ❗ Critical | [#65139](https://github.com/vllm-project/vllm/issues/65139) | CUDA illegal memory access at first MTP verify step on v0.33.0 (SM120, NVFP4 MoE, fp8 KV, chunked prefill, prefix caching, MTP spec decode) — **regression from v0.32.0** | Open |
+| ❗ High | [#56892](https://github.com/vllm-project/vllm/issues/56892) | Extremely low decode throughput on SM120 with DeepSeek-V4.1-Flash + `--enforce-eager`; CUDA graphs unusable | Open |
+| ⚠️ Medium | [#51525](https://github.com/vllm-project/vllm/issues/51525) | Explicit `VLLM_CUTLASS NVFP4 MoE` selection produces empty completions on SM120 | Open |
+| ⚠️ Medium | [#65592](https://github.com/vllm-project/vllm/issues/65592) | `"max_tokens": null` bypasses platform output-token caps silently | Open |
+
+> ✅ **Fixes in Progress**:  
+> - PR #65446: Fixes Dynamo UVA incoherence in CC environments ([#59981](https://github.com/vllm-project/vllm/pull/59981))  
+> - PR #66333: Preserves text before `<think>` in reasoning parsers  
+> - PR #64945: Fixes Mooncake save offset stalls with evicted SWA blocks
+
+---
+
+### **6. What This Means for Application Developers**  
+- **Avoid `--enforce-eager` on Blackwell (SM120)** until #56892 is resolved — expect severe latency degradation.
+- **Monitor for regressions in v0.33.0**, especially if using MoE + FP8 KV caches with MTP speculative decoding (#65139).
+- **Expect better quantization performance** via the upcoming switch from Marlin to Humming — improves cross-architecture consistency.
+- **Use `persistent_topk` on ROCm** for faster top-k sampling (PR #63847); consider enabling it in high-throughput scenarios.
+- **Ensure correct handling of `max_tokens: null`** — it may silently bypass safety limits; prefer explicit defaults.
+- **Leverage ReplaySSM speculative decoding** on Triton (via PR #66318) for faster Mamba2 inference in agentic pipelines.
+
+> 👉 *Recommendation*: Pin to v0.32.0 temporarily for production Blackwell deployments until #65139 and #56892 are patched. Monitor PRs and issue threads closely for updates.
 
 </details>
 
 <details>
 <summary><strong>SGLang</strong> — <a href="https://github.com/sgl-project/sglang">sgl-project/sglang</a></summary>
 
-### **SGLang Digest — 2026-11-08**  
-*(Generated from [sgl-project/sglang](https://github.com/sgl-project/sglang))*  
+**SGLang Digest – 2026-11-08**
 
 ---
 
-#### **1. Today's Highlights**  
-- **CUDA Core Dump Tracking** (#26340) dominates activity with 360+ comments, revealing systemic CUDA stability issues in CI.  
-- **DeepSeek-V4 Optimizations** (#33422, #49173) uncover a critical 8x prefill regression on GB10 due to SM120/SM121 exclusion in DeepGEMM indexer gates, now being fixed (#49182).  
-- **Hybrid Attention Models** face CUDA graph capture failures (#48593) and logprob inconsistencies (#49133), highlighting edge cases in fused kernel paths.  
+### **1. Today's Highlights**  
+The SGLang project continues to prioritize stability and performance for large-scale, long-context inference on NVIDIA Blackwell (SM120) and AMD ROCm (gfx950) platforms. Key developments include critical fixes for speculative decoding consistency in Kimi-K3.1 DCP/DFLASH workflows, optimizations for FP8 KV cache handling on AMD, and a major perf improvement in FlashInfer’s MoE expert parallelism autotuning behavior. The community remains active in tracking flaky CI and CUDA coredumps—highlighting ongoing infrastructure maturity.
 
 ---
 
-#### **2. Releases & Breaking Changes**  
-*No new releases in the last 24h.*  
+### **2. Releases & Breaking Changes**  
+*No new releases or breaking changes detected in the last 24 hours.*  
+However, ongoing work on `--cuda-graph-config` and `max_running_requests`/`cuda_graph_max_bs` interaction (see #33483) may require attention in high-throughput deployments.
 
 ---
 
-#### **3. New Model & Hardware Support**  
-- **Apple Silicon Redesign**: Torch/MLX interoperability roadmap progresses (#32321), targeting unified SRT paths for M-series chips.  
-- **Ascend NPU Support**: Block-FP8 MoE weights now served as MXFP8 on Ascend A5 (#49177), with fixes for page-size edge cases (#49179).  
-- **AMD gfx1250**: MLA decode kernels enabled for `aiter` backend (#44458), improving BF16/FP8 KV cache throughput.  
+### **3. New Model & Hardware Support**  
+- **AMD ROCm (gfx950)**: Defaulting DSA KV cache to `fp8_e4m3` for better memory efficiency (#48996).  
+- **NVIDIA Blackwell (SM120)**: Active optimization for DeepSeek-V4 and GLM-5.3-Flash with TP=4 on 4× RTX PRO 6000; tuning guidance sought for prefill throughput gaps vs. vLLM/Marlin (#33422).  
+- **Apple Silicon**: RFC for Torch-owned SRT path with exported MLX region underway (#32321), signaling future native Apple Silicon support.  
+- **Multimodal Models**: Kandinsky6, MiniMax-H3, and FLUX.3 Image now under active test and optimization via diffusion pipelines (#48366, #48122).
 
 ---
 
-#### **4. Performance & Optimization**  
-- **Prefill/Decode Disaggregation**: Q4 roadmap (#43699) expands support for TP/PP/CP and speculative decoding, targeting large-scale deployments.  
-- **Rust Server Stack**: Non-blocking follow-ups (#49055) address latency in generation relay paths.  
-- **KV Cache Optimizations**: Fused FP8 quantization for AMD’s `vectorized_5d` layout (#48405) and Qwen3 RoPE fusion (#48406) reduce kernel launches.  
-- **MoE Throughput**: NVFP4 FlashInfer cuTile MoE proposed as default for SM12x (RTX 50xx/Blackwell) (#49123).  
+### **4. Performance & Optimization**  
+- **FlashInfer Autotune**: Fixed issue where MoE EP>1 causes full cache discard at boot due to per-rank shape divergence (#40320); now preserves cached tactics across restarts.  
+- **Kimi-K3.1 DCP**: Fused DCP8 indexer top-k improves decode efficiency (#48895).  
+- **Qwen3.8 Hybrid**: Added QSA cache sharding to reduce memory pressure (#43527).  
+- **Diffusion Pipeline**:  
+  - Reduced eager E2E latency by **8.11–11.3%** via fused RoPE kernels on SM103 (#48442).  
+  - Enabled image-prefix SP for ERNIE-Image, unlocking Ulysses2-style parallelism (#48218).  
+- **HiCache + Mooncake**: Reproducible hit-rate dip under L2/L3 capacity pressure observed (#47481); needs investigation.
 
 ---
 
-#### **5. Stability & Regressions** *(Critical → Low Severity)*  
-- **Critical**:  
-  - **DeepSeek-V4 Prefill Regression**: 8x slowdown on GB10 due to SM120 exclusion (#49173); fix in progress (#49182).  
-  - **1M-Token Request Corruption**: GLM-5.3-Flash engine state corruption after long contexts (#48964).  
-  - **Silent Worker OOMs**: Unified memory exhaustion kills GB10 workers at 54k tokens (#36941).  
-- **High**:  
-  - **HiCache Host-Tier Corruption**: GLM-5.3-Flash drops tool calls without speculative decoding (#38031).  
-  - **LoRA Scaling Bugs**: `use_rslora=True` serves incorrect scales (#40835).  
-- **Fixed**:  
-  - **Router GEMM Dtype**: ROCm AITER now enforces FP32 outputs (#34857).  
+### **5. Stability & Regressions**  
+| Issue | Severity | Status | Fix PR |  
+|------|----------|--------|--------|  
+| [CUDA Coredump Tracker](https://github.com/sgl-project/sglang/issues/26340) | Critical | Open | — |  
+| [Flaky CI Tests](https://github.com/sgl-project/sglang/issues/42752) | High | Open | — |  
+| [Long Prefill OOM on GB10](https://github.com/sgl-project/sglang/issues/36941) | Critical | Open | — |  
+| [Full Prefill CUDA Graph Failure](https://github.com/sgl-project/sglang/issues/48593) | High | Open | — |  
+| [DSpark + Grammar-Constrained Batch Deadlock](https://github.com/sgl-project/sglang/issues/41449) | High | Open | — |  
+| [MambaPool CUDA OOM under Burst Admission](https://github.com/sgl-project/sglang/issues/47916) | Medium | Closed | #47916 |  
+| [Kimi-K3 DCP Garbled Output (NCCL_GRAPH_REGISTER=0 fix)](https://github.com/sgl-project/sglang/issues/45367) | Medium | Closed | #45824 |
+
+> ✅ **Resolved**: `generation-health` routing corruption (#35241), MambaPool OOM (#47916), Kimi-K3 DCP output (#45367).
 
 ---
 
-#### **6. What This Means for Application Developers**  
-- **Verify Long Contexts**: Test GLM-5.3-Flash (>100k tokens) on v0.5.22 pending fixes for engine corruption (#48964).  
-- **Monitor GB10 Deployments**: DeepSeek-V4 prefill regression affects Blackwell GPUs; wait for #49182 or temporary downgrade.  
-- **LoRA Adapters**: Audit `use_rslora` scaling if using RSLoRA variants (#40835).  
-- **Rust Server Beta**: Evaluate for latency-sensitive apps after #49055 lands.  
+### **6. What This Means for Application Developers**  
+- **Use `--cuda-graph-config '{"prefill": {"backend": "full"}}'` cautiously**: Avoid hybrid linear attention models until #48593 is resolved.  
+- **Deploying on AMD gfx950?** Expect improved FP8 KV cache defaults post-#48996—leverage this for memory-constrained scenarios.  
+- **Multi-turn agents on long contexts?** Monitor HiCache hit rate dips under load (#47481); consider increasing prefix cache capacity.  
+- **Speculative decoding with DFLASH+DCP?** Ensure consistent CFG mode across TP/SP ranks—fixes landed in #46430 and #49110.  
+- **Build with caution on flaky CI**: Use `/sglang-pr-babysit` and monitor #42752 for transient failures during PR integration.
 
----  
-*Digest generated at 2026-11-08T12:00Z. For live updates, join [SGLang Slack](https://slack.sglang.io).*
+> 📌 *Pro tip*: For production use, pin to stable releases and validate against real-world workloads—especially around GPU memory exhaustion and graph capture behaviors.
 
 </details>
 
 <details>
 <summary><strong>llama.cpp</strong> — <a href="https://github.com/ggml-org/llama.cpp">ggml-org/llama.cpp</a></summary>
 
-### **llama.cpp Digest - 2026-11-08**  
+# **llama.cpp Digest – 2026-11-08**
 
-#### **1. Today's Highlights**  
-- **Deterministic Radix Top-K** ([#31084](https://github.com/ggml-org/llama.cpp/pull/31084)): CUDA/Metal kernels now handle tied selections predictably, critical for reproducible sampling.  
-- **MoE Cache Optimization** ([#31888](https://github.com/ggml-org/llama.cpp/pull/31888)): Eliminates CPU wait time during GPU expert lookups, improving throughput for models like Gemma 4.  
-- **Vulkan Intel Arc Stability** ([#31560](https://github.com/ggml-org/llama.cpp/issues/31560)): Cooperative matrix errors persist despite `GGML_VK_DISABLE_COOPMAT` workarounds, impacting RAG workloads.  
+---
 
-#### **2. Releases & Breaking Changes**  
-- **SSM_SCAN Fast Path** ([#31818](https://github.com/ggml-org/llama.cpp/pull/31818)): Adds `d_state=64` support for Zamba2, preventing CPU fallback (~35% speedup).  
-- **SYCL Precision Enforcement** ([#31460](https://github.com/ggml-org/llama.cpp/pull/31460)): Explicitly rejects unsupported MUL_MAT types, avoiding silent fallbacks.  
+### **1. Today's Highlights**  
+The latest updates focus on robustness and performance across multiple backends, with critical fixes for SYCL and Vulkan correctness, particularly around FP16/FP32 precision and memory management. Notable progress includes improved MoE caching efficiency via CPU offloading (`--moe-cache-cpu-share`) and enhanced support for Intel Arc GPUs through oneDNN fusion and bug fixes in Flash Attention.
 
-#### **3. New Model & Hardware Support**  
-- **TML Inkling Architecture** ([#25731](https://github.com/ggml-org/llama.cpp/pull/25731)): Adds GGUF conversion and kernels for this MoE-centric model family.  
-- **IBM zDNN BF16/Q8_0** ([#31866](https://github.com/ggml-org/llama.cpp/pull/31866)): Enables VXE acceleration on IBM Z, with 2.8–7.7% gains.  
+---
 
-#### **4. Performance & Optimization**  
-- **Fused KV Dequant for Flash-Attn** ([#31802](https://github.com/ggml-org/llama.cpp/pull/31802)): Eliminates scratch memory for q4_0/q8_0 KV in MMA kernels.  
-- **SpacemiT MXFP4 Acceleration** ([#31776](https://github.com/ggml-org/llama.cpp/pull/31776)): Enables RISC-V RVV kernels for 4-bit densities.  
-- **Separate CUDA Upload Stream** ([#31850](https://github.com/ggml-org/llama.cpp/pull/31850)): Optional H2D copy offload for MoE experts (controlled via `GGML_CUDA_UPLOAD_STREAM`).  
+### **2. Releases & Breaking Changes**  
+No new tagged releases were issued today. However, the following **behavioral changes** are notable:  
+- **SYCL**: `sycl: refuse device buffers that would exceed VRAM` (#31285) introduces a hard limit to prevent GPU OOM crashes—may require tuning of `--n-gpu-layers` or `--split-mode`.  
+- **Hexagon**: Automatic loading of `libhtp` without legacy environment variables (e.g., `HTP_LIB_PATH`) is now enabled (#31781), simplifying deployment on Windows and non-ASCII paths.  
 
-#### **5. Stability & Regressions**  
-- **High Severity**:  
-  - **Vulkan Intel Arc Corruption** ([#31828](https://github.com/ggml-org/llama.cpp/issues/31828)): Persists in long-context prompts; no fix yet.  
-  - **SYCL AOT Garbage Output** ([#31685](https://github.com/ggml-org/llama.cpp/issues/31685)): >4GB models fail; workaround via buffer size flag.  
-- **Moderate**:  
-  - **Server Keep-Alive Flaw** ([#31863](https://github.com/ggml-org/llama.cpp/issues/31863)): Closes connections mid-stream despite headers (fixed in `b12182`).  
+> 🔗 [PR #31285](https://github.com/ggml-org/llama.cpp/pull/31285) | [PR #31781](https://github.com/ggml-org/llama.cpp/pull/31781)
 
-#### **6. What This Means for Application Developers**  
-- **Reproducibility**: Leverage deterministic Top-K ([#31084](https://github.com/ggml-org/llama.cpp/pull/31084)) for consistent agent outputs.  
-- **MoE Scaling**: Optimize expert-heavy workloads with the cache fix ([#31888](https://github.com/ggml-org/llama.cpp/pull/31888)) and upload stream option ([#31850](https://github.com/ggml-org/llama.cpp/pull/31850)).  
-- **Vulkan Caution**: Avoid Intel Arc for RAG/VLM tasks until cooperative matrix issues are resolved ([#31560](https://github.com/ggml-org/llama.cpp/issues/31560)).  
+---
 
----  
-*Digest produced from [llama.cpp@2026-11-08](https://github.com/ggml-org/llama.cpp/commit/b12208).*
+### **3. New Model & Hardware Support**  
+- **Model**: Full support for **MageVL-Cowork** added via `mtmd` (#31819), enabling multimodal reasoning with visual inputs.  
+- **Hardware**:  
+  - **Intel Arc B-series (Battlemage)**: Fixes for cooperative matrix (`KHR_coopmat`) issues under long-context/RAG scenarios (#31560, #31828).  
+  - **Apple M4 Max (Metal)**: Continued optimization for draft-MTP memory usage during high-token sessions (#30174).  
+- **Backend**: WebGPU gains native `group_norm` kernel implementation (#31490), improving compatibility with newer GPU drivers.
+
+> 🔗 [Issue #31819](https://github.com/ggml-org/llama.cpp/issues/31819) | [Issue #31560](https://github.com/ggml-org/llama.cpp/issues/31560) | [PR #31490](https://github.com/ggml-org/llama.cpp/pull/31490)
+
+---
+
+### **4. Performance & Optimization**  
+- **SYCL**: Exact rounding in `CPY` operations to Q4_1/Q5_1/Q8_0 ensures deterministic results matching CPU reference (#31465, #31140).  
+- **SYCL + MKL**: Flash attention with attention sinks (e.g., Flint, gpt-oss) now uses MKL path, yielding **1.87x speedup at Flint prompt shape**, **1.32x at gpt-oss** (#31542).  
+- **Mixture-of-Experts (MoE)**: Hybrid CPU/GPU cache misses via `--moe-cache-cpu-share` improves scalability; benchmark shows **+3.4% throughput** on Qwen3.8-27B Q3_K_P (#31753).  
+- **CPU Backend**: Switching `src1` to F32 in `GGML_TYPE_F16` matrix ops reduces precision loss and enables better vectorization (#31854).
+
+> 🔗 [PR #31465](https://github.com/ggml-org/llama.cpp/pull/31465) | [PR #31542](https://github.com/ggml-org/llama.cpp/pull/31542) | [PR #31753](https://github.com/ggml-org/llama.cpp/pull/31753) | [PR #31854](https://github.com/ggml-org/llama.cpp/pull/31854)
+
+---
+
+### **5. Stability & Regressions**  
+High-severity stability issues reported today:  
+1. **Vulkan Output Corruption on Intel Arc B-series** persists even after disabling `KHRCOOPMAT`, affecting long-context RAG prompts (#31828).  
+2. **SYCL CPY Precision Drift** causes non-deterministic output vs CPU reference on Intel Arc B70/B580 (#31140, fixed by #31465).  
+3. **llama-server Hangs Indefinitely** when loading large models (>19GB) across two RPC backends (#31847).  
+4. **Metal Draft-MTP Memory Leak**: Up to **~15 GB host malloc** during ~96k-token sessions on M4 Max (#30174).  
+
+> 🔗 [Issue #31828](https://github.com/ggml-org/llama.cpp/issues/31828) | [Issue #31140](https://github.com/ggml-org/llama.cpp/issues/31140) | [Issue #31847](https://github.com/ggml-org/llama.cpp/issues/31847) | [Issue #30174](https://github.com/ggml-org/llama.cpp/issues/30174)
+
+---
+
+### **6. What This Means for Application Developers**  
+- **Use `--moe-cache-cpu-share`** to reduce GPU memory pressure in MoE inference pipelines—ideal for low-RAM deployments.  
+- **Avoid `KHRCOOPMAT` on Intel Arc B-series** until #31828 is resolved; disable via `GGML_VK_DISABLE_COOPMAT=1`.  
+- **Enable `--split-mode none` only if you have sufficient VRAM**—SYCL now enforces VRAM limits (#31285), preventing silent OOM crashes.  
+- **Validate model outputs rigorously** when using SYCL or Vulkan backends due to known precision drifts (e.g., Q4_1/Q5_1 quantization).  
+- **Monitor server memory usage** with draft-MTP and large models—host memory allocation can spike unexpectedly on Metal.
+
+> ✅ Recommended: Use `--moe-cache-cpu-share auto` (PR #31286) for adaptive MoE handling in production workloads.  
+> 🔗 [PR #31286](https://github.com/ggml-org/llama.cpp/pull/31286)
 
 </details>
 
 <details>
 <summary><strong>Ollama</strong> — <a href="https://github.com/ollama/ollama">ollama/ollama</a></summary>
 
-Here’s the structured Ollama digest for **2026-11-08**:
+**Ollama Digest – 2026-11-08**
 
 ---
 
-### 1. **Today's Highlights**  
-- **Key stability fixes** landed for GGUF parsing (duplicate tensors, zero-dimension checks, alignment validation) to prevent silent corruption ([PR #19571](https://github.com/ollama/ollama/pull/19571), [#19607](https://github.com/ollama/ollama/pull/19607), [#19610](https://github.com/ollama/ollama/pull/19610)).  
-- **VRAM prediction gaps** addressed for hybrid architectures (e.g., recurrent SSM blocks) and quantized KV cache, improving multi-model scheduling ([PR #19609](https://github.com/ollama/ollama/pull/19609)).  
+### **1. Today's Highlights**  
+The Ollama ecosystem continues to expand its support for advanced model runners and cross-platform execution, with key contributions including MLX runner enhancements for Windows and CPU backends, and improvements to Gemma 4 tool call rendering. Critical stability fixes were merged for model parsing and metadata handling, while a new PR introduces ripple preview support in the MLX runner—signaling growing maturity in local inference pipelines.
 
 ---
 
-### 2. **Releases & Breaking Changes**  
-*No new releases or breaking changes in the last 24 hours.*  
+### **2. Releases & Breaking Changes**  
+*No new releases detected in the last 24 hours.*  
+However, several PRs address backward compatibility and configuration rigor:  
+- **PR #19442** ensures `/v1/models` returns an empty array (`[]`) instead of `null` when no models are installed—aligning with OpenAI spec expectations.  
+- **PR #19594** improves Gemma 4’s message serialization by preserving content *before* tool calls, preventing misordering in agent workflows.  
+- **PR #19574** fixes a parser leak where stray `<channel|>` close tags were incorrectly emitted as content during streaming.  
+👉 [PR #19442](https://github.com/ollama/ollama/pull/19442) | [PR #19594](https://github.com/ollama/ollama/pull/19594) | [PR #19574](https://github.com/ollama/ollama/pull/19574)
 
 ---
 
-### 3. **New Model & Hardware Support**  
-- **OSADIA Axiom 5-Pillar Architecture**: Native integration request submitted by NextGenAi Mexico for specialized neural architectures ([Issue #19611](https://github.com/ollama/ollama/issues/19611)).  
-- **MLX Runner**: Improved long-prompt handling for macOS Metal to avoid GPU watchdog kills ([PR #19280](https://github.com/ollama/ollama/pull/19280)).  
+### **3. New Model & Hardware Support**  
+- **MLX Runner on Windows & CPU**:  
+  PR #19366 adds native Windows support and a CPU backend for the MLX runner, enabling full text-to-speech inference (e.g., `phonon:en`) on non-Metal systems. This is a major step toward universal deployment.  
+  👉 [PR #19366](https://github.com/ollama/ollama/pull/19366)  
+- **Ripple Model Integration**:  
+  PR #19592 adds support for the Ripple model family with DFlash drafts, NoPE per-layer support, and attention gating fusion—targeting high-efficiency inference.  
+  👉 [PR #19592](https://github.com/ollama/ollama/pull/19592)  
+- **Nemotron & Luciole Tokenization**:  
+  PR #19567 enables dense Nemotron and Luciole models via direct MLX/Safetensors loading, expanding accessible open-source LLMs.  
+  👉 [PR #19567](https://github.com/ollama/ollama/pull/19567)
 
 ---
 
-### 4. **Performance & Optimization**  
-- **Hybrid model VRAM**: Fixed undercounting of KV cache for models with partial attention (e.g., `full_attention_interval`) and quantized cache ([PR #19609](https://github.com/ollama/ollama/pull/19609)).  
-- **Windows CUDA**: Retry logic added for partial offloads failing during warmup ([PR #18978](https://github.com/ollama/ollama/pull/18978)).  
+### **4. Performance & Optimization**  
+- **KV Cache Estimation Improvements**:  
+  PR #18866 addresses four VRAM miscounting issues between `ollama ps` and `nvidia-smi`, particularly critical for large context windows. Accurate KV cache prediction helps avoid out-of-memory crashes.  
+  👉 [PR #18866](https://github.com/ollama/ollama/pull/18866)  
+- **Parallel Generation for MLX**:  
+  PR #19197 enables concurrent generation via `OLLAMA_NUM_PARALLEL`, reducing first-token latency for interactive apps. Default remains single request; higher parallelism increases memory usage proportionally.  
+  👉 [PR #19197](https://github.com/ollama/ollama/pull/19197)  
+- **Benchmark Tool Reliability**:  
+  PR #19600 improves `cmd/bench` by failing incomplete runs and truncating reused output files—critical for automated performance testing.  
+  👉 [PR #19600](https://github.com/ollama/ollama/pull/19600)
 
 ---
 
-### 5. **Stability & Regressions**  
-#### **Critical (Fix In Progress)**  
-- **Windows RTX 5090**: Runner disconnects during tool calls with HTTP 500s ([Issue #19439](https://github.com/ollama/ollama/issues/19439)).  
-- **Cloud API**: Undocumented 32 MiB payload limit causes silent failures ([Issue #19597](https://github.com/ollama/ollama/issues/19597)).  
+### **5. Stability & Regressions**  
+**Critical Issues Reported:**  
+- **Windows RTX 5090 Disconnects** (#19439): Intermittent HTTP 500 errors during tool calling in Open WebUI due to runner disconnection. Affects Muse Glimmer 30B and Q-series models.  
+  👉 [Issue #19439](https://github.com/ollama/ollama/issues/19439)  
+- **AMD Radeon 780M Vulkan Regression** (#17748): Models fail to load with `ErrorDeviceLost` on Vulkan backend post-0.32.10. Affected users report stable operation prior to update.  
+  👉 [Issue #17748](https://github.com/ollama/ollama/issues/17748)  
+- **Typo in gemma4:12b-it-qat Modelfile** (#19596): `toos` instead of `tools` breaks tool integration. Immediate fix required for correct functionality.  
+  👉 [Issue #19596](https://github.com/ollama/ollama/issues/19596)  
 
-#### **Moderate (Fix Landed)**  
-- **GGUF corruption**: Duplicate tensors and alignment issues now rejected during parsing ([PR #19571](https://github.com/ollama/ollama/pull/19571)).  
-
-#### **Minor**  
-- **Typo in Gemma 4.12B**: Incorrect `toos` metadata key patched ([Issue #19596](https://github.com/ollama/ollama/issues/19596), closed).  
-
----
-
-### 6. **What This Means for Application Developers**  
-- **Validation**: Use Ollama ≥`0.40.14` (post-GGUF fixes) for critical workloads to avoid model corruption.  
-- **Offline Agents**: Consider optional physics validation for tool calls ([Issue #19606](https://github.com/ollama/ollama/issues/19606)) to replace missing cloud-side guardrails.  
-- **Windows CUDA**: Monitor retry behavior for partial offloads; adjust warmup delays if needed.  
-- **Cloud Deployments**: Split large payloads (e.g., base64 images) into chunks under 32 MiB.  
+*Note: No corresponding PRs yet for these regressions.*
 
 ---
 
-**Style Note**: Links embedded for traceability; focus on actionable insights for infrastructure teams.
+### **6. What This Means for Application Developers**  
+- **Agent Builders**: Ensure your tool-calling logic accounts for Gemma 4’s content ordering (fix in PR #19594). Avoid relying on `toos`—use corrected models.  
+- **Multi-User / Cloud Deployments**: Be cautious with `OLLAMA_NUM_PARALLEL`—it increases memory use linearly per concurrent request. Use only if you control resource allocation.  
+- **Cross-Platform Apps**: With MLX now supporting Windows and CPU, you can deploy lightweight agents (e.g., TTS, small LLMs) without Metal or GPU dependencies.  
+- **Large Payloads**: Ollama Cloud’s undocumented 32 MiB limit for `/api/chat` may break image-heavy apps. Monitor payload size and consider chunked processing.  
+  👉 [Issue #19597](https://github.com/ollama/ollama/issues/19597)  
+
+For improved reliability, adopt community tools like [`ollama-update`](https://github.com/bgupta/ollama-update) (PR #19599) to automate model sync across environments.
 
 </details>
 
 <details>
 <summary><strong>LiteLLM</strong> — <a href="https://github.com/BerriAI/litellm">BerriAI/litellm</a></summary>
 
-### **LiteLLM Digest – 2026-11-08**  
+---
+
+### **LiteLLM Digest — 2026-11-08**
 
 #### **1. Today's Highlights**  
-- Security and access control dominated updates, with fixes for **ID-JAG scope validation** ([PR #50632](https://github.com/BerriAI/litellm/pull/50632)) and **Bedrock web identity session policies** ([PR #50592](https://github.com/BerriAI/litellm/pull/50592)).  
-- **Budget/reservation issues** were addressed for Gemini passthrough ([PR #50625](https://github.com/BerriAI/litellm/pull/50625)) and virtual keys ([Issue #50125](https://github.com/BerriAI/litellm/issues/50125)), while caching now respects scoped keys ([PR #49576](https://github.com/BerriAI/litellm/pull/49576)).  
+The latest release, `v1.110.0-dev.1`, introduces enhanced security via cosign-signed Docker images and includes critical fixes for Anthropic/Bedrock streaming reliability and budget tracking consistency. A surge in high-priority bug reports highlights ongoing challenges with tooling interoperability (especially MCP) and stream handling across providers.
 
 #### **2. Releases & Breaking Changes**  
-- **v1.110.0-dev.2**: Docker images now enforce **cosign verification** ([details](https://github.com/BerriAI/litellm/commit/e82a3c646908ba0a6ee0beddc4310d7a6cac4065)).  
-- **LTS Update**: `v1.108.3` remains the stable LTS release; use `ghcr.io/berriai/litellm:lts` for latest patches.  
+- **`v1.110.0-dev.1`**: Security-focused dev release with signed Docker images using cosign (`commit e82a3c6`). Verify via:  
+  [cosign verify](https://github.com/BerriAI/litellm/commit/e82a3c646908ba0a6ee0beddc4310d7a6cac4065).  
+  🔗 [GitHub Release](https://github.com/BerriAI/litellm/releases/tag/v1.110.0-dev.1)  
+- **`v1.108.3` (LTS)**: Stable long-term support version. Use `ghcr.io/berriai/litellm:lts` for guaranteed stability.  
+  🔗 [GitHub Release](https://github.com/BerriAI/litellm/releases/tag/v1.108.3)
+
+> ⚠️ No breaking changes reported in this cycle; all updates are additive or corrective.
 
 #### **3. New Model & Hardware Support**  
-*(None reported today; focus on stability and edge-case fixes.)*  
+No new models, backends, or hardware targets announced today. However, active PRs indicate progress toward broader support:
+- **Azure AI Foundry Agents v2** (`/responses` with `agent_reference`) is under development ([#25372](https://github.com/BerriAI/litellm/issues/25372)).
+- **Vertex AI TTS** now properly respects `vertex_location` in endpoint construction ([#50219](https://github.com/BerriAI/litellm/issues/50219)).
 
 #### **4. Performance & Optimization**  
-- **Gemini budget estimation**: Improved token counting for `/vertex_ai` passthrough to reduce false `BudgetExceededError` ([PR #50625](https://github.com/BerriAI/litellm/pull/50625)).  
-- **S3 optimizations**: Bedrock Converse now natively handles `s3://` URLs for media inputs, avoiding gateway failures ([PR #50577](https://github.com/BerriAI/litellm/pull/50577)).  
+No direct performance improvements landed today. However, two significant optimizations are underway:
+- **`total_timeout`** introduced as opt-in per-request timeout bounding non-streaming calls ([#50496](https://github.com/BerriAI/litellm/pull/50496)).
+- **Stream failure logging** now captures mapped exception classes (e.g., `AnthropicError`) instead of generic `MidStreamFallbackError` ([#50597](https://github.com/BerriAI/litellm/pull/50597)).
+
+These improve observability and debugging without impacting throughput.
 
 #### **5. Stability & Regressions**  
-- **Critical**:  
-  - **Budget leaks**: Virtual keys admit 10%+ over `max_budget` ([Issue #50125](https://github.com/BerriAI/litellm/issues/50125)).  
-  - **Bedrock stream hangs**: Aborted `/v1/messages` streams leak resources ([Issue #50514](https://github.com/BerriAI/litellm/issues/50514)).  
-- **High**:  
-  - **Unparseable 200s** trigger retries on billed requests ([Issue #49793](https://github.com/BerriAI/litellm/issues/49793)).  
-  - **vLLM passthrough** ignores DB-stored `api_key` ([Issue #23443](https://github.com/BerriAI/litellm/issues/23443)).  
-- **Fixed**:  
-  - **Recursive tool schemas** no longer hang `unpack_defs` ([Issue #34328](https://github.com/BerriAI/litellm/issues/34328), fix in progress).  
+Top severity issues reported in the last 24h:
+
+| Issue | Severity | Summary | Fix Status |
+|------|----------|--------|------------|
+| [#24498](https://github.com/BerriAI/litellm/issues/24498) | High | Empty system message sanitization on Claude models returns `[System: Empty message content...]` | ✅ Closed |
+| [#49179](https://github.com/BerriAI/litellm/issues/49179) | High | `/key/update` during in-flight request drops cost from budget window spend | ✅ Closed |
+| [#49359](https://github.com/BerriAI/litellm/issues/49359) | High | MCP tool execution errors lose `is_error` flag and don’t propagate to `tool_result` | 🟡 Open (PR pending) |
+| [#48384](https://github.com/BerriAI/litellm/issues/48384) | High | Anthropic server_tool_use misinterpreted as `tool_calls`, causing agent loops | ✅ Closed |
+| [#50065](https://github.com/BerriAI/litellm/issues/50065) | Medium | `tools/list` hangs 18–50s after `notifications/initialized` on legacy clients | 🟡 Open |
+
+> 🔍 Note: Several regression bugs relate to **streaming**, **tooling**, and **budget accounting**—critical for production inference proxies.
 
 #### **6. What This Means for Application Developers**  
-- **Verify budgets aggressively**: Implement client-side checks to avoid overages (given `max_budget` leaks).  
-- **Audit tool permissions**: MCP tools with recursive schemas or Anthropic `server_tool_use` may require patching ([Issue #34328](https://github.com/BerriAI/litellm/issues/34328), [Issue #48384](https://github.com/BerriAI/litellm/issues/48384)).  
-- **Upgrade LTS images**: Ensure Docker deployments use signed images to mitigate supply-chain risks ([Release note](https://github.com/BerriAI/litellm/releases/tag/v1.108.3)).  
+- **Use `lts` tag** (`ghcr.io/berriai/litellm:lts`) for stable deployments; avoid `dev` tags in production.
+- **Watch out for tooling quirks**: MCP tools, `reasoning_effort="none"`, and `tool_choice` behavior remain inconsistent across providers (e.g., Mistral, Google AI Studio).
+- **Implement robust error handling** for streams: use `total_timeout` and expect `is_error` flags in tool results.
+- **Avoid key updates during active requests**—this can cause budget leakage ([#49179](https://github.com/BerriAI/litellm/issues/49179)).
+- **Verify endpoint routing** when mixing models (e.g., switching from Claude to GLM on Bedrock may fail due to replayed `signature` fields).
+
+> 💡 Pro tip: Leverage `cosign verify` to ensure image integrity in CI/CD pipelines.  
+> 🔗 [Verification Guide](https://docs.sigstore.dev/cosign/overview/)  
 
 ---  
-*Style: Technical brevity with direct links to actionable artifacts.*
+*Digest generated: 2026-11-08 | Source: [BerriAI/litellm GitHub](https://github.com/BerriAI/litellm)*
 
 </details>
 
 <details>
 <summary><strong>Unsloth</strong> — <a href="https://github.com/unslothai/unsloth">unslothai/unsloth</a></summary>
 
-# Unsloth Digest: 2026-11-08  
+# **Unsloth Digest – 2026-11-08**
 
-## **Today's Highlights**  
-- Intel GPU optimization requests dominate discussions, with proposals to enable SYCL builds for better Arc GPU performance ([#17048](https://github.com/unslothai/unsloth/issues/17048)) and reports of image generation failures on Intel Arc 140V ([#17137](https://github.com/unslothai/unsloth/issues/17137)).  
-- Pipeline parallelism bugs emerge in CPU backends for MoE models, showing divergent aux losses during gradient accumulation ([#17054](https://github.com/unslothai/unsloth/issues/17054)).  
+---
 
-## **New Model & Hardware Support**  
-- **Intel SYCL Support**: Feature request to pre-load `oneapi/setvars.sh` for SYCL-optimized llama.cpp builds on Intel GPUs ([#17048](https://github.com/unslothai/unsloth/issues/17048)).  
-- **ROCm Validation Issues**: RX 6700 XT (gfx1031) falsely passes as "RDNA 2" but crashes on first GPU op in Docker ([#17147](https://github.com/unslothai/unsloth/issues/17147)).  
+### **1. Today's Highlights**  
+The Unsloth ecosystem continues to deepen its support for advanced inference and training workflows, with key PRs advancing context parallelism (Ulysses) and memory optimization in diffusion pipelines. Critical fixes address UI rendering issues, CPU backend stability for MoE models, and a long-standing bug where `.nul` files were being created on Windows via Git Bash—now resolved.
 
-## **Performance & Optimization**  
-- **Fused NF4 Decode**: Opt-in fused kernel (1.6–2.3x speedup) for Llama/Mistral/Qwen2 expands to batch-size-1 inference ([#16032](https://github.com/unslothai/unsloth/pull/16032), [#16066](https://github.com/unslothai/unsloth/pull/16066)).  
-- **LoRA Weight Folding**: Experimental PR folds 16-bit LoRA weights into base models during generation for 1.3–1.4x decode speedup ([#16576](https://github.com/unslothai/unsloth/pull/16576)).  
-- **Memory Optimizations**: LTX VAE tiled decode now bounds GPU memory by discarding unused tile buffers ([#17060](https://github.com/unslothai/unsloth/pull/17060)).  
+---
 
-## **Stability & Regressions**  
-- **Critical**: MoE model divergence in CPU pipeline parallelism ([#17054](https://github.com/unslothai/unsloth/issues/17054)) – no fix yet.  
-- **High**: Intel Arc image model loading failures ([#17137](https://github.com/unslothai/unsloth/issues/17137)) – under investigation.  
-- **Medium**: Docker ROCm crashes on RDNA2 GPUs ([#17147](https://github.com/unslothai/unsloth/issues/17147)) – needs validation fix.  
+### **2. Releases & Breaking Changes**  
+*None reported in the last 24 hours.*  
+No new releases or breaking API/config changes were published. The project remains in active development with ongoing refinements to Studio and core engine components.
 
-## **What This Means for Application Developers**  
-- **Intel GPU Users**: Monitor SYCL integration progress for potential performance gains in llama.cpp workloads ([#17048](https://github.com/unslothai/unsloth/issues/17048)).  
-- **LoRA Fine-Tuners**: Test fused NF4 decode (opt-in) and weight-folding for faster inference ([#16032](https://github.com/unslothai/unsloth/pull/16032), [#16576](https://github.com/unslothai/unsloth/pull/16576)).  
-- **Video Pipelines**: 64MB upload limit for vision models may require chunking workarounds ([#17062](https://github.com/unslothai/unsloth/issues/17062)).  
+---
+
+### **3. New Model & Hardware Support**  
+- **New Ulysses Context Parallelism Support**: PR #17051 adds dynamic/longrope RoPE alignment across all ranks for Gemma 4, DeepSeek V2/V3, and Kimi models — enabling longer context handling without positional distortion.
+- **Intel SYCL Integration**: PR #17048 introduces an option to source `setvars.sh` before launching `llama-server`, enabling SYCL-backed performance gains on Intel GPUs (e.g., Arc).
+- **FlashInfer Kernel Pre-installation**: PR #17063 installs prebuilt FlashInfer kernels into vLLM/SGLang environments, eliminating JIT compilation delays at first launch.
+
+> 🔗 [PR #17063](https://github.com/unslothai/unsloth/pull/17063) | 🔗 [PR #17051](https://github.com/unslothai/unsloth/pull/17051) | 🔗 [PR #17048](https://github.com/unslothai/unsloth/pull/17048)
+
+---
+
+### **4. Performance & Optimization**  
+- **Memory Efficiency in Diffusion Inference**:  
+  - PR #17060 reduces VRAM usage during LTX-2 tiled VAE decode by keeping only one tile’s accumulator active per GPU card.  
+  - PR #17045 cuts SDXL VRAM overhead by ~1.15 GiB by consolidating allocator segments into a single expandable block.
+- **RAG Ingestion Speedup**:  
+  Issue #16715 reveals that RAG ingestion processes documents one at a time, resulting in 99ms/chunk vs. 2.07ms when batched — highlighting a major bottleneck for large corpus indexing.
+- **CPU AdamW BF16 Stability**:  
+  PR #17046 ensures each parameter gets its own rounding stream during CPU-based BF16 AdamW updates, preventing convergence drift due to seed collisions.
+
+> 🔗 [PR #17060](https://github.com/unslothai/unsloth/pull/17060) | 🔗 [PR #17045](https://github.com/unslothai/unsloth/pull/17045) | 🔗 [Issue #16715](https://github.com/unslothai/unsloth/issues/16715) | 🔗 [PR #17046](https://github.com/unslothai/unsloth/pull/17046)
+
+---
+
+### **5. Stability & Regressions**  
+- **Critical UI Rendering Bugs (High Severity)**:  
+  - Issue #17004 reports overlapping content and misplaced images in the Model Hub UI (desktop).  
+  - Issue #16962 notes blurred search icons in the Model Hub — both affect usability and visual fidelity.
+- **MoE Router Aux Loss Divergence (High Severity)**:  
+  Issue #17054 confirms a critical regression: gradient accumulation > 1 causes divergent router aux loss values on CPU backend (`UNSLOTH_FORCE_CPU=1`) in pipeline-parallel MoE training.
+- **Windows `.nul` File Creation (Medium Severity)**:  
+  Issue #16991 documented that Git Bash on Windows creates real `.nul` files during model operations due to improper shell redirection handling — now fixed in PR #17010.
+
+> 🔗 [Issue #17004](https://github.com/unslothai/unsloth/issues/17004) | 🔗 [Issue #16962](https://github.com/unslothai/unsloth/issues/16962) | 🔗 [Issue #17054](https://github.com/unslothai/unsloth/issues/17054) | 🔗 [PR #17010](https://github.com/unslothai/unsloth/pull/17010)
+
+---
+
+### **6. What This Means for Application Developers**  
+- **For Agents & Multi-turn Apps**: Be cautious with tool use in Qwen hybrid models — Issue #17015 shows repeated full prompt processing after tool calls, which can degrade latency and context efficiency. Consider caching or pruning redundant inputs.
+- **For Training Workflows**: Use `--keep-all-checkpoints` (requested in #16980) to preserve intermediate results during Image LoRA training; currently, only the final checkpoint is retained.
+- **For Deployment Engineers**: Leverage PR #17061’s `.safetensors`-only loading path for improved security and faster startup times in production environments.
+- **For Low-Resource Systems**: Monitor CPU MoE training stability (PR #17054), and avoid gradient accumulation >1 until fix lands. Also, consider upgrading to latest nightly builds to benefit from memory optimizations like those in #17045 and #17060.
+
+> 📌 *Pro Tip*: Enable `UNSLOTH_FORCE_CPU=1` only for debugging — it exposes subtle bugs in loss computation and weight initialization that may not surface on GPU.
 
 ---  
-*Digest generated from GitHub activity between 2026-11-07 and 2026-11-08.*
+*Data Source: [unslothai/unsloth GitHub repo](https://github.com/unslothai/unsloth)*
 
 </details>
 
 ---
-*This digest is auto-generated by [agents-radar](https://github.com/wxt040218-source/agents-radar).*
+*This digest is auto-generated by [agents-radar](https://github.com/duanyytop/agents-radar).*

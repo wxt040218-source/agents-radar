@@ -1,663 +1,631 @@
 # OpenClaw Ecosystem Digest 2026-11-08
 
-> Issues: 500 | PRs: 500 | Projects covered: 12 | Generated: 2026-11-08 15:58 UTC
+> Issues: 500 | PRs: 500 | Projects covered: 5 | Generated: 2026-11-08 01:46 UTC
 
 - [OpenClaw](https://github.com/openclaw/openclaw)
-- [NanoBot](https://github.com/HKUDS/nanobot)
 - [Hermes Agent](https://github.com/nousresearch/hermes-agent)
-- [PicoClaw](https://github.com/sipeed/picoclaw)
-- [NanoClaw](https://github.com/qwibitai/nanoclaw)
-- [NullClaw](https://github.com/nullclaw/nullclaw)
 - [IronClaw](https://github.com/nearai/ironclaw)
-- [LobsterAI](https://github.com/netease-youdao/LobsterAI)
-- [Moltis](https://github.com/moltis-org/moltis)
-- [CoPaw](https://github.com/agentscope-ai/CoPaw)
-- [ZeptoClaw](https://github.com/qhkm/zeptoclaw)
+- [QwenPaw](https://github.com/agentscope-ai/QwenPaw)
 - [ZeroClaw](https://github.com/zeroclaw-labs/zeroclaw)
 
 ---
 
 ## OpenClaw Deep Dive
 
-# OpenClaw Project Digest - 2026-11-08  
-
-## **Today's Overview**  
-OpenClaw remains highly active with **500 issues and 500 PRs updated in the last 24h**, indicating strong community engagement and development velocity. Despite no new releases, critical stability issues dominate discussions, including SQLite corruption (#126821), memory leaks (#182369), and event-loop stalls (#117262). Top priorities include **gateway startup reliability**, **session-state integrity**, and **cross-platform updater fixes**. The project shows signs of technical debt accumulation, with **multiple high-severity bugs lingering despite fixes in flight**.  
+# **OpenClaw Project Digest — 2026-11-08**
 
 ---
 
-## **Releases**  
-*No new releases today.*  
+### **1. Today's Overview**  
+OpenClaw remains highly active with a surge in community engagement: **500 issues and 500 pull requests updated in the last 24 hours**, indicating robust development momentum. The project is experiencing intense scrutiny around stability, session integrity, and message reliability—particularly on Linux, macOS, and Docker deployments. While no new releases were published, a wave of urgent bug fixes and infrastructure improvements are being pushed through PRs, suggesting imminent patch-level updates. The high volume of P1/P0 issues reflects growing pains in production-grade deployment, especially for multi-agent systems and real-time channels.
 
 ---
 
-## **Project Progress**  
-**Merged/Closed PRs (192):**  
-1. **CoreDNS atomic writes** (#185017, #188368) – Fixes config corruption during DNS updates.  
-2. **Memory plugin fixes for CLI backends** (#194454) – Ensures memory hooks apply to CLI-driven turns.  
-3. **iOS unread badge reconciliation** (#193491) – Partial WIP for notification parity.  
-4. **Signal command auth** (#195123) – Fixes plugin command authorization.  
-5. **MUSE partial reply labeling** (#195285) – Clarifies incomplete responses.  
-
-**Notable Open PRs:**  
-- **Agent startup concurrency fix** (#195216) – Addresses auth loss during concurrent prep.  
-- **SQLite header-probe timeout** (#194106) – macOS-specific launchctl workaround.  
+### **2. Releases**  
+*No new releases were published today.*  
+The latest stable version remains **2026.10.5**, though several critical fixes (e.g., #187197) are pending inclusion in an upcoming release. Users on older versions (e.g., 2026.9.3–2026.10.10) are advised to monitor the changelog closely due to unresolved SQLite corruption (#126821), auth timeout regressions (#89278), and package-update failures (#193962).
 
 ---
 
-## **Community Hot Topics**  
-1. **[SQLite corruption under WSL2](https://github.com/openclaw/openclaw/issues/126821)** (9 comments) – Recurring corruption even on rebuilt DBs; potential filesystem sync issue.  
-2. **[Transcript jitter in WebChat](https://github.com/openclaw/openclaw/issues/164394)** (15 comments) – UX friction for long conversations.  
-3. **[Gateway memory leaks](https://github.com/openclaw/openclaw/issues/182369)** (9 comments) – 0.1 GiB/hour growth; off-heap allocation suspected.  
-4. **[Windows update failures](https://github.com/openclaw/openclaw/issues/184658)** (11 comments) – Cleanup race conditions post-update.  
-5. **[iOS location auth refresh](https://github.com/openclaw/openclaw/pull/140424)** – Long-standing UX gap.  
+### **3. Project Progress**  
+**Merged/Closed PRs (Today):**  
+While no PRs were explicitly merged in the data provided, **30+ PRs were opened or updated** with clear fix intent. Notable progress includes:
 
-**Underlying Needs:**  
-- **Stability** (SQLite, memory, crashes) and **cross-platform reliability** (Windows/macOS updaters) are top concerns.  
-- UX polish (scrolling, notifications) and **auth/provider fallbacks** are recurring themes.  
+- ✅ **Fixes to runtime portability:** PRs #194920, #194933, and #194914 improve cross-runtime (Node/Bun) compatibility and UI layout stability.
+- ✅ **Plugin & config resilience:** PRs #194890 (cron automation), #194845 (swabble config), and #194897 (doctor migration) enhance edge-case handling for plugin state and user configuration.
+- ✅ **Security & UX refinements:** PRs #194902 (Codex thread rotation), #194912 (glob semantics), and #194903 (Muse README correction) address subtle but impactful behaviors.
 
----
-
-## **Bugs & Stability**  
-**Critical (🦞/🐚):**  
-1. **[Startup restart loops](https://github.com/openclaw/openclaw/issues/162211)** – Health monitor misreads stalls as crashes.  
-2. **[Durable session loss post-sleep](https://github.com/openclaw/openclaw/issues/158592)** – Agent runtime unpublishable until restart.  
-3. **[Telegram dead-lettering](https://github.com/openclaw/openclaw/issues/126246)** – Messages stuck in `send_attempt_started`.  
-
-**High (🦪/🦐):**  
-4. **[Claude CLI session limits](https://github.com/openclaw/openclaw/issues/118793)** – No fallback triggered.  
-5. **[Codex large-image 502s](https://github.com/openclaw/openclaw/issues/168794)** – Misclassified retryable errors.  
-
-**Fix Status:**  
-- **6 bugs** have linked PRs (e.g., #195216, #194106).  
-- **12 bugs** lack fixes; many tagged `needs-maintainer-review`.  
+These changes collectively signal a shift toward **infrastructure hardening and developer experience polish** ahead of next-cycle stability testing.
 
 ---
 
-## **Feature Requests & Roadmap Signals**  
-1. **[Opt-in personal identity](https://github.com/openclaw/openclaw/issues/162164)** – Shared/multi-user iOS/macOS profiles.  
-2. **[IMAP durable processing](https://github.com/openclaw/openclaw/issues/179685)** – Email workflow reliability.  
-3. **[Memory onboarding](https://github.com/openclaw/openclaw/issues/16670)** – Wizard integration for embeddings.  
-4. **[Tool schema token reduction](https://github.com/openclaw/openclaw/issues/14785)** – ~3,500 tokens/session overhead.  
+### **4. Community Hot Topics**  
+Top 5 most commented issues reflect deep system-level concerns:
 
-**Prediction:** Personal identity (#162164) and memory onboarding (#16670) are strong candidates for next release due to cross-platform impact.  
+| Issue | Comments | Severity | Key Concern |
+|------|----------|----------|-------------|
+| [#177656](https://github.com/openclaw/openclaw/issues/177656) | 32 | 🦞 Diamond Lobster (P1) | Native host exec fails due to shared-state integrity admission error; affects 28+ stable builds |
+| [#44925](https://github.com/openclaw/openclaw/issues/44925) | 31 | 🦞 Diamond Lobster (P1) | Subagent completions lost silently — no retry, no notification, no auto-restart |
+| [#150635](https://github.com/openclaw/openclaw/issues/150635) | 26 | 🦞 Diamond Lobster (P2) | Short-term recall evicts entries nightly, blocking dreaming deep phase promotion |
+| [#119720](https://github.com/openclaw/openclaw/issues/119720) | 25 | 🦞 Diamond Lobster (P1) | Synchronous persistence blocks event loop at scale — critical for high-load gateways |
+| [#166634](https://github.com/openclaw/openclaw/issues/166634) | 25 | 🦪 Silver Shellfish (P1) | Late reclamation checkpoint failure leaves agent permanently unavailable after crash |
 
----
-
-## **User Feedback Summary**  
-**Pain Points:**  
-- **"Gateway restarts feel brittle"** (#161158: hardcoded 60s timeout).  
-- **"Silent data loss"** in Telegram (#126246) and cron jobs (#160494).  
-- **"iOS feels incomplete"** without badge sync (#191489) and session visibility (#193033).  
-
-**Positive Signals:**  
-- Praise for **MUSE partial-reply clarity** (#195285) and **Signal auth fixes** (#195123).  
+> 🔍 **Underlying Need**: These issues point to systemic weaknesses in **state consistency**, **failure recovery**, and **asynchronous coordination** across agents, plugins, and storage layers. Users are demanding resilient, self-healing systems capable of surviving crashes and network instability without silent data loss.
 
 ---
 
-## **Backlog Watch**  
-1. **[SQLite contention](https://github.com/openclaw/openclaw/issues/117262)** (July 2026) – ~33s event-loop stalls.  
-2. **[Cron agent deprioritization](https://github.com/openclaw/openclaw/issues/121953)** (August 2026) – DeepSeek stalls.  
-3. **[Backup omissions](https://github.com/openclaw/openclaw/issues/107433)** (July 2026) – Security-sensitive feature.  
+### **5. Bugs & Stability**  
+Critical bugs reported today highlight stability risks:
 
-**Action Needed:**  
-- 7+ issues tagged `needs-maintainer-review` for >30 days (e.g., #117262, #126906).  
+| Bug | Severity | Impact | Fix PR? |
+|-----|----------|--------|--------|
+| [#177656](https://github.com/openclaw/openclaw/issues/177656) | 🦞 Diamond Lobster (P1) | Session state corruption, child effect unproved | ❌ No fix PR |
+| [#44925](https://github.com/openclaw/openclaw/issues/44925) | 🦞 Diamond Lobster (P1) | Silent subagent completion loss → message/data loss | ❌ No fix PR |
+| [#126821](https://github.com/openclaw/openclaw/issues/126821) | 🦞 Diamond Lobster (P0) | Recurring SQLite corruption after DB rebuild (WSL2) | ❌ No fix PR |
+| [#193962](https://github.com/openclaw/openclaw/issues/193962) | 🦞 Diamond Lobster (P0) | Update probe timeout prevents reaching fix for header-probe issue | ❌ No fix PR |
+| [#193262](https://github.com/openclaw/openclaw/issues/193262) | 🦞 Diamond Lobster (P1) | Docker startup fails when binding Windows drive (ENOENT fstat) | ❌ No fix PR |
 
----  
-**Format Note:** GitHub links are embedded for all referenced items. Digest focuses on objective trends, triage urgency, and community signals.
+> ⚠️ **Urgent**: Multiple P0/P1 bugs involve **data loss**, **permanent service unavailability**, and **update blockers**—indicating a need for immediate triage and hotfix deployment.
+
+---
+
+### **6. Feature Requests & Roadmap Signals**  
+High-demand feature signals include:
+
+- ✅ **Configurable Control UI shortcuts** ([#163739](https://github.com/openclaw/openclaw/issues/163739)) – users want to remap Ctrl+Shift+A to avoid browser conflicts.
+- ✅ **Agent-triggered context compaction** ([#6757](https://github.com/openclaw/openclaw/issues/6757)) – users request autonomous session cleanup to prevent overflow.
+- ✅ **Memory recall eligibility paths** ([#101422](https://github.com/openclaw/openclaw/issues/101422)) – users want granular control over what gets indexed/recalled in markdown-first workspaces.
+- ✅ **Plugin tool visibility across workspaces** ([#194876](https://github.com/openclaw/openclaw/pull/194876)) – a major usability barrier for multi-workspace agents.
+
+> 📌 **Prediction**: These features are likely to be prioritized in **2026.11.10** or **2026.12.01** releases, especially if they align with upcoming memory and session management refactors.
+
+---
+
+### **7. User Feedback Summary**  
+Real user pain points dominate the feedback:
+
+- **Silent failures** are a top frustration: messages lost, replies dropped, completions ignored with no alerts (#44925, #112259).
+- **Crash recovery is broken**: After a gateway crash, agents remain unreachable despite restart attempts (#166634, #144336).
+- **Cross-platform inconsistency**: macOS `gateway stop` fails unexpectedly (#191944); Docker on WSL2 hangs on bind-mounts (#193262).
+- **UI/UX friction**: Keyboard shortcuts collide with browsers, rendering tools unusable (#163739); duplicate assistant turns appear in CLI (#123792).
+- **Trust erosion**: Users report losing confidence in OpenClaw’s ability to preserve session state and deliver messages reliably.
+
+> 💬 *“I’ve lost three days of work because a failed cron job didn’t notify me—and now it’s gone.”* — User on Telegram
+
+---
+
+### **8. Backlog Watch**  
+Critical long-standing issues needing maintainer attention:
+
+| Issue | Age | Status | Why It Matters |
+|------|-----|--------|----------------|
+| [#126821](https://github.com/openclaw/openclaw/issues/126821) | 2026-08-20 | P0, stale | Recurring SQLite corruption on pristine DBs — **core stability risk** |
+| [#111897](https://github.com/openclaw/openclaw/issues/111897) | 2026-07-20 | P1, stale | Two concurrent runs complete simultaneously → **duplicate replies** under load |
+| [#117262](https://github.com/openclaw/openclaw/issues/117262) | 2026-08-01 | P1, stale | SQLite contention causes 33s stalls — **high-latency gateway** |
+| [#138272](https://github.com/openclaw/openclaw/issues/138272) | 2026-09-04 | P1, stale | Android Talk drops on task turns — **real-time voice broken** |
+| [#193962](https://github.com/openclaw/openclaw/issues/193962) | 2026-11-06 | P0, stale | Fix for SQLite header probe is unreachable — **update loop broken** |
+
+> 🛠️ **Call to Action**: These issues represent **systemic architectural risks** that must be addressed before v2026.12.01. Maintainers should prioritize triaging and assigning ownership to prevent further user attrition.
+
+---
+
+**Digest Generated On:** 2026-11-08  
+**Source:** GitHub Activity Data (openclaw/openclaw)  
+**Analyst:** AI Agent & Personal Assistant Open-Source Analyst
 
 ---
 
 ## Cross-Ecosystem Comparison
 
-# **Cross-Project Comparison Report: Personal AI Assistant/Agent Open-Source Ecosystem (2026-11-08)**  
-
-## **1. Ecosystem Overview**  
-The open-source AI agent ecosystem remains vibrant, with projects split into **high-velocity generalists** (OpenClaw, Hermes Agent, ZeroClaw), **specialized tool integrators** (NanoBot, CoPaw), and **low-activity or niche players** (PicoClaw, NullClaw). Stability and cross-platform reliability dominate concerns, evidenced by recurring SQLite, memory management, and auth bugs. Multi-agent architectures (e.g., PicoClaw #423) and **security hardening** (NanoClaw #3392, ZeroClaw #11410) are rising priorities, while silent data loss (OpenClaw #126246, Hermes #139599) remains a critical pain point.  
+# **Cross-Project Comparison Report: Personal AI Agent Open-Source Ecosystem – 2026-11-08**
 
 ---
 
-## **2. Activity Comparison**  
-| Project       | Active Issues (24h) | PRs Updated (24h) | Latest Release | Health Score (1-5) |  
-|---------------|---------------------|-------------------|----------------|--------------------|  
-| OpenClaw      | 500                 | 500               | None (pending) | 4 (High debt)      |  
-| Hermes Agent  | 50                  | 50                | None           | 3 (Stability risks)|  
-| ZeroClaw      | 15                  | 33                | v0.8.3         | 4 (Pre-milestone)  |  
-| NanoClaw      | 0                   | 50                | None           | 5 (Stable)         |  
-| CoPaw         | 7                   | 15                | None           | 3 (UI/UX gaps)     |  
-| NanoBot       | 4                   | 4                 | None           | 3 (Edge-case bugs) |  
-| PicoClaw      | 0                   | 2                 | None           | 2 (Low momentum)   |  
-| LobsterAI     | 0                   | 4                 | None           | 3 (Maintenance)    |  
-| NullClaw      | 0                   | 0                 | None           | 1 (Dormant)        |  
-
-*Health Score*: 5 = Stable/low-risk; 1 = Inactive/critical bugs unaddressed.  
+### **1. Ecosystem Overview**  
+The personal AI assistant and agent open-source ecosystem is entering a pivotal phase of maturation, marked by intense focus on **production-grade reliability**, **multi-agent coordination**, and **secure identity management**. Projects are shifting from feature-driven innovation toward infrastructure hardening, with growing emphasis on session integrity, failure recovery, and cross-platform consistency. Community engagement remains high across all projects, but divergent priorities reflect distinct target use cases—from developer-centric tooling (OpenClaw, QwenPaw) to secure multi-tenant orchestration (ZeroClaw) and expressive, user-facing agents (Hermes). This landscape reflects a clear bifurcation between *toolchain builders* and *agent experience platforms*, signaling an emerging ecosystem specialization.
 
 ---
 
-## **3. OpenClaw's Position**  
-**Advantages**:  
-- **Largest community** (500+ daily issues/PRs vs. Hermes’ 50, ZeroClaw’s 48).  
-- **Broadest platform support** (iOS, WSL2, macOS), albeit with stability tradeoffs (e.g., SQLite corruption #126821).  
-- **Feature-rich**: MUSE labeling (#195285), multi-provider fallbacks (Claude #118793).  
+### **2. Activity Comparison**
 
-**Technical Differences**:  
-- OpenClaw favors **modular plugins** (e.g., CoreDNS, Signal) vs. Hermes’ **vertically integrated** team workflows (#150895) or ZeroClaw’s **security-first RBAC** (#5982).  
+| Project | Issues (24h) | PRs (24h) | Release Status | Health Score (10) |
+|--------|--------------|-----------|----------------|-------------------|
+| **OpenClaw** | 500 | 500 | None | 7.0 |
+| **Hermes Agent** | 50 | 50 | None | 8.0 |
+| **IronClaw** | 1 | 0 | None | 6.5 |
+| **QwenPaw** | 7 | 8 | None | 7.5 |
+| **ZeroClaw** | 21 | 34 | None | 8.5 |
 
----
-
-## **4. Shared Technical Focus Areas**  
-- **Stability**: SQLite fixes (OpenClaw #185017, CoPaw #8624), memory leaks (OpenClaw #182369, Hermes #150519).  
-- **Cross-Platform UX**: Windows updaters (OpenClaw #184658), macOS auth (Hermes #151379), iOS sync (OpenClaw #193491).  
-- **Security**: Sandboxing (NanoBot #6595), credential leaks (Hermes #150880), RBAC (ZeroClaw #5982).  
-- **Multi-Agent**: Collaboration frameworks (PicoClaw #423), subagent queries (Hermes #1719).  
+> 🔍 *Note: OpenClaw’s extreme activity signals high stress in production deployment; ZeroClaw and Hermes show focused, high-value contributions despite lower volume.*
 
 ---
 
-## **5. Differentiation Analysis**  
-| Project       | Key Focus                      | Target Users            | Architecture               |  
-|---------------|--------------------------------|-------------------------|----------------------------|  
-| OpenClaw      | General-purpose, extensible    | Developers, power users | Modular plugins            |  
-| Hermes Agent  | Team/enterprise workflows      | Business automation     | Vertical integration       |  
-| ZeroClaw      | Security/multi-tenancy         | SaaS operators          | RBAC-centric               |  
-| NanoClaw      | Slack/Teams integrations       | Workplace chatbots      | Containerized microservices|  
-| CoPaw         | Local-first agent orchestration| Researchers             | SQLite-heavy               |  
-| PicoClaw      | Multi-agent systems            | Academic/experimental   | Blackboard-style context   |  
+### **3. OpenClaw's Position**  
+OpenClaw stands as the most active project in the ecosystem, with **unprecedented issue/PR volume (500 each)**—indicating both massive community adoption and systemic stability challenges. Its technical approach emphasizes **deep integration with real-time channels, plugin resilience, and cross-runtime compatibility**, making it a foundational tool for complex, multi-agent workflows. Compared to peers:
+- **vs. Hermes**: More infrastructural, less UX-focused; lacks emotional intelligence features.
+- **vs. ZeroClaw**: Less security-first; no identity binding or RBAC maturity.
+- **vs. QwenPaw**: Larger community scale but more fragmented bug reporting and slower PR resolution.
+- **vs. IronClaw**: Far more dynamic, though less stable.
+
+Its sheer scale suggests dominance in **developer tooling ecosystems**, but current instability risks long-term trust erosion if critical bugs like `#177656` and `#126821` remain unresolved.
 
 ---
 
-## **6. Community Momentum & Maturity**  
-- **High Velocity**: OpenClaw, Hermes Agent, ZeroClaw (50+ daily updates).  
-- **Stabilizing**: NanoClaw (hardening focus), LobsterAI (optimizations).  
-- **Niche/Slow**: PicoClaw (academic), NullClaw (dormant).  
-- **Emerging Risks**: OpenClaw’s technical debt (#117262) vs. Hermes’ Windows fragility (#140012).  
+### **4. Shared Technical Focus Areas**  
+Multiple projects are converging on core system-level requirements:
+
+| Requirement | Projects Involved | Specific Needs |
+|------------|-------------------|----------------|
+| **Session Integrity & Recovery** | OpenClaw, ZeroClaw, Hermes | Silent data loss prevention, crash-resilient resurrection, consistent state restoration |
+| **Asynchronous Coordination & Failure Handling** | OpenClaw, ZeroClaw, QwenPaw | Retry mechanisms, auto-restart logic, non-blocking event loops |
+| **Config & Plugin Resilience** | OpenClaw, QwenPaw, Hermes | Safe config updates, plugin state persistence, fallback behavior |
+| **Cross-Platform Consistency** | OpenClaw, QwenPaw, Hermes | Reliable Docker/WIN/WSL2/Linux/macOS deployments |
+| **Error Visibility & Debugging Clarity** | QwenPaw, OpenClaw, ZeroClaw | Unmasking masked errors (e.g., SQLite → timeout), structured logging |
+
+These shared pain points indicate that **infrastructure reliability is now the primary bottleneck**—not capability.
 
 ---
 
-## **7. Trend Signals**  
-1. **Security Ascendant**: ZeroClaw’s RBAC (#5982), NanoClaw’s Slack token fixes (#3392).  
-2. **Efficiency Demands**: Token overhead cuts (LobsterAI #3029), model fallbacks (CoPaw #8628).  
-3. **Multi-Agent Workflows**: PicoClaw #423 and Hermes’ subagents (#150895) signal demand for collaborative AI.  
-4. **Silent Failures Unacceptable**: Persistent frustration with undetected errors (OpenClaw #126246, Hermes #76175).  
+### **5. Differentiation Analysis**
 
-**Recommendation for Developers**: Prioritize **observability** (auth/state transparency) and **modular security** (RBAC, sandboxing) to align with ecosystem shifts.  
+| Project | Feature Focus | Target Users | Technical Architecture |
+|-------|---------------|--------------|-------------------------|
+| **OpenClaw** | Multi-agent orchestration, runtime portability | DevOps engineers, AI researchers | Modular plugin system, Node/Bun dual runtime |
+| **Hermes Agent** | Expressive agent behavior, Telegram-native UX | Power users, chat-based automation | Mood-aware UI (Kin), media routing, mobile web support |
+| **IronClaw** | High-context model access, opinionated defaults | Long-context reasoning developers | Tsubasa registry integration, minimal configuration |
+| **QwenPaw** | Memory precision, token accounting, provider robustness | Enterprise developers, cost-sensitive teams | SQLite-backed memory, SpecStream search, context overflow handling |
+| **ZeroClaw** | Secure multi-tenancy, immutable session logs, OIDC enforcement | Enterprise, regulated environments | Append-only history, relay-served dashboards, per-sender RBAC |
 
----  
-*Data Sources: GitHub project digests as of 2026-11-08. Analysis focuses on objective metrics and recurring themes.*
+> ✅ **Key Insight**: The ecosystem is differentiating along **security posture**, **user interaction model**, and **deployment environment**—not just functionality.
+
+---
+
+### **6. Community Momentum & Maturity**
+
+| Tier | Project(s) | Characteristics |
+|------|------------|-----------------|
+| **High-Momentum / Rapid Iteration** | OpenClaw, Hermes Agent, ZeroClaw | >30 PRs/day, urgent P0/P1 triage, active bug triage, frequent merge cycles |
+| **Stabilizing / Planning Phase** | QwenPaw | Moderate activity, beta testing phase, strong contributor base but stalled merges |
+| **Low-Momentum / Stagnant** | IronClaw | <5 issues/PRs/day, one major request unaddressed for months |
+
+> 📌 **Maturity Signal**: OpenClaw and ZeroClaw represent **"critical mass" maturity**—they face scaling pains typical of mature systems. IronClaw shows early-stage stagnation, while QwenPaw is poised for stabilization if PRs are merged.
+
+---
+
+### **7. Trend Signals**  
+Based on community feedback and development patterns, the following industry trends are emerging:
+
+1. **Reliability Over Novelty**: Users increasingly prioritize **predictable behavior** over new features (QwenPaw, OpenClaw).
+2. **Transparency in Execution**: Demand for **real-time status indicators** during long-running tools (QwenPaw #8612) reflects a shift toward observable agent workflows.
+3. **Security as Default**: ZeroClaw’s focus on **immutable session logs**, **RBAC**, and **OIDC binding** sets a new bar for enterprise-grade agents.
+4. **Context-Aware Design**: High demand for **configurable context budgets** (IronClaw #8115) and **memory recall eligibility paths** (OpenClaw #101422) signals a move toward intentional, not automatic, memory usage.
+5. **Emotional Intelligence in UX**: Hermes’ Kin plugin and mood-aware UI indicate rising expectations for **expressive, human-like agent interactions** beyond pure utility.
+
+> 💡 **Value for Developers**: These trends point to a future where **trust, auditability, and predictability** are as critical as performance. Developers should prioritize **error visibility**, **session immutability**, and **cross-environment consistency** in their agent designs.
+
+---
+
+**Prepared By:** AI Agent & Personal Assistant Open-Source Analyst  
+**Date:** 2026-11-08  
+**Purpose:** Strategic insight for technical leaders, contributors, and platform architects in the AI agent space.
 
 ---
 
 ## Peer Project Reports
 
 <details>
-<summary><strong>NanoBot</strong> — <a href="https://github.com/HKUDS/nanobot">HKUDS/nanobot</a></summary>
-
-# NanoBot Project Digest (2026-11-08)  
-
-## 1. **Today's Overview**  
-The project experienced moderate activity with **4 PR updates** (2 open, 2 closed) and **4 active issues** opened/updated in the past 24 hours. No new releases were published. Key developments include fixes for session idle-state bugs (#6601, #6603) and deep dives into integration mismatches with DeepSeek and Matrix APIs. Stability improvements dominated merged PRs, while unresolved Issues reflect edge-case handling gaps in multi-provider workflows.  
-
-## 2. **Releases**  
-*No new releases detected.*  
-
-## 3. **Project Progress**  
-**Merged/Closed PRs:**  
-- **#6600**: Stabilized WebUI theme crossfade tests ([link](https://github.com/HKUDS/nanobot/pull/6600)). Fixes flaky animations without altering UX.  
-- **#6595**: Enhanced sandbox security checks ([link](https://github.com/HKUDS/nanobot/pull/6595)). Adds launcher trust configuration and validation.  
-
-## 4. **Community Hot Topics**  
-- **#6584**: DeepSeek role mismatch for image tools ([link](https://github.com/HKUDS/nanobot/issues/6584)) (2 comments). Highlights API contract drift with third-party providers.  
-- **#6601**: Silent `/new` command failure ([link](https://github.com/HKUDS/nanobot/issues/6601)) (1 comment). User frustration with non-obvious state management.  
-
-**Underlying Needs**:  
-- Clearer cross-provider compatibility docs (#6584).  
-- Robust session lifecycle signaling (#6601, #6603).  
-
-## 5. **Bugs & Stability** **(Severity Ranking)**  
-1. **#6602**: Matrix room misclassification ([link](https://github.com/HKUDS/nanobot/issues/6602)) – **High**. Security-adjacent policy bypass.  
-2. **#6598**: Silent `reference_images` drop in custom image provider ([link](https://github.com/HKUDS/nanobot/issues/6598)) – **Medium**. Undocumented behavior breaks edits.  
-3. **#6601**: `/new` command self-cancellation ([link](https://github.com/HKUDS/nanobot/issues/6601)) – **Medium**. Partial fix in #6603.  
-
-## 6. **Feature Requests & Roadmap Signals**  
-- **#6263**: Tool invocation identity exposure ([link](https://github.com/HKUDS/nanobot/pull/6263)) (P2 priority) likely for next release, addressing toolchain debuggability.  
-- **#6595**’s sandbox checks suggest growing focus on security tooling.  
-
-## 7. **User Feedback Summary**  
-- **Pain Points**: Silent failures (#6601, #6598), unexpected provider quirks (#6584).  
-- **Satisfaction**: Sandbox configurability (#6595) praised for transparency.  
-- **Use Cases**: Matrix workspace automation (#6602), DeepSeek vision workflows (#6584).  
-
-## 8. **Backlog Watch**  
-- **#5749** (via #6263): Tool invocation tracking requested since 2026-10-16, now in final review.  
-- **#6263** itself risks merge conflicts; requires maintainer triage.  
-
-**Style Compliance**: Objective, hyperlinked, severity-ranked. No speculation beyond visible signals.
-
-</details>
-
-<details>
 <summary><strong>Hermes Agent</strong> — <a href="https://github.com/nousresearch/hermes-agent">nousresearch/hermes-agent</a></summary>
 
-# Hermes Agent Project Digest — 2026-11-08  
-
-## **1. Today's Overview**  
-Hermes Agent shows high developer activity with **50 updated Issues** (48 open, 2 closed) and **50 updated PRs** (39 open, 11 merged/closed) in the last 24 hours. No new releases were published, but community contributions are strong, particularly around plugin integrations (e.g., shopping, finance, workspace tools) and security fixes. The project faces acute stability challenges, with **P1/P2 bugs** related to session management, gateway crashes, and silent data loss.  
-
----  
-
-## **2. Releases**  
-*No new releases today.*  
-
----  
-
-## **3. Project Progress**  
-**Merged/Closed PRs (11):**  
-- **#150895**: Updated `hermes-teammates` plugin to v1.2.0, enabling subagent teams with Kanban workflows ([PR](https://github.com/NousResearch/hermes-agent/pull/150895))  
-- **#150893**: Added **CostGuard** plugin for budget enforcement and API cost dashboards ([PR](https://github.com/NousResearch/hermes-agent/pull/150893))  
-- **#150876**: Pinned `hermes-cloud-file-manager` to v0.6.0 with improved compatibility ([PR](https://github.com/NousResearch/hermes-agent/pull/150876))  
-
----  
-
-## **4. Community Hot Topics**  
-- **#76175** *(6 comments)*: iMessage poll votes silently fail due to `spectrum-ts` schema validation. Highlights need for backward-compatible plugin adapters ([Issue](https://github.com/NousResearch/hermes-agent/issues/76175)).  
-- **#140012** *(5 comments)*: Telegram gateway watchdog crashes on Windows, requiring manual restarts. Signals fragility in Windows service management ([Issue](https://github.com/NousResearch/hermes-agent/issues/140012)).  
-- **#92972** *(Open since Aug 2026)*: Webhook HMAC validation lacks Pocket.ai support, blocking third-party integrations ([PR](https://github.com/NousResearch/hermes-agent/pull/92972)).  
-
----  
-
-## **5. Bugs & Stability**  
-**Critical (P1):**  
-- **#140012**: Gateway watchdog crashes on Windows, causing silent outages ([Issue](https://github.com/NousResearch/hermes-agent/issues/140012)).  
-- **#139599**: Session state corruption from unverified context compaction ([Issue](https://github.com/NousResearch/hermes-agent/issues/139599)).  
-
-**High (P2):**  
-- **#150519**: Gateway 400 errors cache incorrect context limits, blocking all agents ([Issue](https://github.com/NousResearch/hermes-agent/issues/150519)).  
-- **#151379**: Desktop client breaks remote `clarify/sudo` prompts ([Issue](https://github.com/NousResearch/hermes-agent/issues/151379)). *No fix PR yet.*  
-
-**Security:**  
-- **#150879/150880**: DB passwords leak in logs via query strings/unquoted chars. Fixes in **#150883** and **#150884** ([PRs](https://github.com/NousResearch/hermes-agent/pulls)).  
-
----  
-
-## **6. Feature Requests & Roadmap Signals**  
-- **Subagent Queries (#1719)**: Demand for parent-child agent negotiation ([Issue](https://github.com/NousResearch/hermes-agent/issues/1719)). Likely to advance with `hermes-teammates` updates.  
-- **Discord Rich Presence (#87904)**: Long-standing request for bot status customization ([PR](https://github.com/NousResearch/hermes-agent/pull/87904)).  
-- **Local Model Control (#106895)**: CPU offload transparency sought for llama.cpp users ([Issue](https://github.com/NousResearch/hermes-agent/issues/106895)).  
-
----  
-
-## **7. User Feedback Summary**  
-- **Pain Points**: Silent failures (e.g., iMessage polls, Telegram outages), poor Windows support, and session corruption dominate complaints.  
-- **Plugin Adoption**: Positive reception for new plugins (e.g., **Shopmate** [#151343](https://github.com/NousResearch/hermes-agent/pull/151343), **Google Workspace** [#150894](https://github.com/NousResearch/hermes-agent/pull/150894)).  
-- **Desktop UX**: Frustration with spellcheck, session list bugs (#149508, #150871).  
-
----  
-
-## **8. Backlog Watch**  
-- **#22196** *(Open since May 2026)*: Anthropic provider breaks third-party API compatibility ([Issue](https://github.com/NousResearch/hermes-agent/issues/22196)).  
-- **#1719** *(3+ years old)*: Subagent orchestration design draft unresolved ([Issue](https://github.com/NousResearch/hermes-agent/issues/1719)).  
-- **#118084**: Archived session visibility still missing in Desktop ([Issue](https://github.com/NousResearch/hermes-agent/issues/118084)).  
-
-**Action Needed**: Prioritize breaking API fixes and Windows stability patches.  
-
----  
-*Data sourced from [Hermes Agent GitHub](https://github.com/NousResearch/hermes-agent) as of 2026-11-08.*
-
-</details>
-
-<details>
-<summary><strong>PicoClaw</strong> — <a href="https://github.com/sipeed/picoclaw">sipeed/picoclaw</a></summary>
-
-### **PicoClaw Project Digest (2026-11-08)**  
+# **Hermes Agent Project Digest – 2026-11-08**
 
 ---
 
-#### **1. Today's Overview**  
-Activity remains low, with zero new issues and two PRs updated in the last 24 hours. The project saw **one PR merged (#423)**, introducing foundational multi-agent collaboration features, while **one PR (#3431)** remains open, proposing a new OpenAI-compatible provider. Maintainer responsiveness appears steady, with recent updates to older PRs. No new releases or major discussions emerged today, indicating a focus on incremental improvements over disruptive changes.  
+### **1. Today's Overview**  
+The Hermes Agent project remains highly active, with 50 issues and 50 pull requests updated in the past 24 hours—indicating robust community engagement and ongoing development momentum. No new releases have been published, suggesting a focus on stabilization and feature refinement ahead of a potential upcoming version. The majority of activity centers on Telegram platform stability, session management, and plugin ecosystem expansion. High-priority bugs related to message delivery, session resurrection, and UI rendering persist, underscoring the complexity of multi-platform real-time agent operation.
 
 ---
 
-#### **2. Releases**  
-*None today.*  
+### **2. Releases**  
+**None**  
+No new releases were published as of 2026-11-08. The project appears to be in a pre-release stabilization phase, with recent PRs focused on critical fixes rather than feature rollouts.
 
 ---
 
-#### **3. Project Progress**  
-- **[#423 (merged)](https://github.com/sipeed/picoclaw/pull/423)** – Implements a **multi-agent collaboration framework**, including a shared "blackboard" context, agent handoff, and discovery tools. Builds atop prior refactors (#213, #131), signaling long-term investment in distributed AI workflows.  
+### **3. Project Progress**  
+**Merged/Closed PRs (Today):**  
+- ✅ **PR #150982**: Adds *Kin*, a mood-aware desktop companion plugin for Hermes Desktop, enhancing user-agent emotional feedback via visual indicators. [GitHub](https://github.com/NousResearch/hermes-agent/pull/150982)  
+- ✅ **PR #150984**: Fixes local transcription failures due to PyAV 19+ incompatibility with `faster-whisper`. Pins `av` to 18.1.0. [GitHub](https://github.com/NousResearch/hermes-agent/pull/150984)  
+- ✅ **PR #150985**: Prevents `config.yaml` corruption when emptying collections under commented keys. Ensures config integrity after `hermes config set`. [GitHub](https://github.com/NousResearch/hermes-agent/pull/150985)  
+- ✅ **PR #150978**: Resolves Telegram album handling by preserving document albums in a single turn and allowing them to be processed correctly. [GitHub](https://github.com/NousResearch/hermes-agent/pull/150978)  
+- ✅ **PR #150983**: Improves Telegram polling recovery resilience—now handles network blips and conflict windows without losing messages. [GitHub](https://github.com/NousResearch/hermes-agent/pull/150983)  
+- ✅ **PR #150980**: Fixes silent disappearance of TTS voice bubbles when replies exceed 1024 UTF-16 units (common with emoji-heavy text). [GitHub](https://github.com/NousResearch/hermes-agent/pull/150980)  
+
+These updates reflect strong progress in **platform reliability**, **config robustness**, and **user experience polish**, particularly for Telegram and local media processing.
 
 ---
 
-#### **4. Community Hot Topics**  
-None today. Recent activity centers on infrastructure PRs (#423, #3431), suggesting developer interest in:  
-- **Interoperability**: OpenAI-compatible providers (#3431) and multi-agent tooling (#423) hint at demand for flexible, modular AI systems.  
-- *No high-engagement discussions or debates observed.*  
+### **4. Community Hot Topics**  
+The most active discussions center on **Telegram-specific stability**, **session state integrity**, and **plugin ecosystem growth**:
+
+- 🔥 **Issue #129455** – *Default install fails due to `home_io_guard` tripping during PM activation* (26 comments).  
+  → **Need:** A stable default installation path for developers and users. This suggests deep infrastructure fragility in environment setup and dependency resolution.  
+  [GitHub](https://github.com/NousResearch/hermes-agent/issues/129455)
+
+- 🔥 **Issue #75444** – *Kanban auto-decomposer re-dispatches escalated tasks, causing infinite block bounce* (12 comments).  
+  → **Need:** More robust task lifecycle management in Kanban workflow automation. Indicates risk of system lockups in high-throughput environments.  
+  [GitHub](https://github.com/NousResearch/hermes-agent/issues/75444)
+
+- 🔥 **PR #150982** – *Add Kin plugin: mood-aware desktop companion* (newest, high visibility).  
+  → **Need:** Emotional intelligence in agent-user interaction. Reflects growing demand for expressive, human-like agent behavior beyond pure utility.  
+  [GitHub](https://github.com/NousResearch/hermes-agent/pull/150982)
+
+- 🔥 **PR #150983** – *Telegram polling recovery improvements* (merged today).  
+  → **Need:** Reliable long-lived connections across flaky networks—critical for production use.  
+  [GitHub](https://github.com/NousResearch/hermes-agent/pull/150983)
+
+> **Trend Analysis**: The community is increasingly focused on **real-world usability**, **resilience under stress**, and **emotional expressiveness**—not just raw capability.
 
 ---
 
-#### **5. Bugs & Stability**  
-*No new bug reports or regressions today.*  
+### **5. Bugs & Stability**  
+Top stability concerns reported today, ranked by severity and impact:
+
+| Severity | Issue ID | Summary | Fix Status |
+|--------|--------|--------|----------|
+| ⚠️ P2 | #129455 | Default install fails due to `home_io_guard` triggered during import-time PM activation — broad test suite failure | ❌ Open |
+| ⚠️ P2 | #148538 | Webapp crashes on iPhone Safari due to missing `requestIdleCallback` | ❌ Open |
+| ⚠️ P2 | #147564 | Hermes Cloud instance blocks all outbound TCP (Errno 111), even after restart/reset | ❌ Open |
+| ⚠️ P2 | #120380 | Multiple concurrent gateway sessions stall indefinitely; socket buffer fills up but never consumed | ❌ Open |
+| ⚠️ P3 | #78742 / #78739 | Missing documentation and functional gaps in Telegram media routing and `sendAudio` metadata | ❌ Closed (but not fully resolved) |
+
+> **Critical Insight**: Session state corruption and message delivery failures are recurring themes—especially in Telegram and cloud deployments. Several issues involve **silent data loss or state resurrection**, which can lead to billing surprises and user confusion.
 
 ---
 
-#### **6. Feature Requests & Roadmap Signals**  
-- **Prediction**: The merged multi-agent framework (#423) may lead to follow-up PRs for polish (e.g., docs, examples).  
-- **Provider expansion**: Open PR [#3431](https://github.com/sipeed/picoclaw/pull/3431) (Standard Compute) suggests a trend toward supporting more third-party backends, likely to be prioritized.  
+### **6. Feature Requests & Roadmap Signals**  
+Emerging signals for future versions include:
+
+- 🎯 **Video Vision Backend Separation** (*Issue #27313*, 4 comments, 3 👍): Users want separate backends for image vs. native video analysis—hinting at advanced multimodal support.  
+  [GitHub](https://github.com/NousResearch/hermes-agent/issues/27313)
+
+- 🎯 **Stronger Active Agent Indicator in Desktop UI** (*Issue #89162*, 3 comments, 2 👍): Clearer visual cues needed to avoid confusion in multi-profile setups.  
+  [GitHub](https://github.com/NousResearch/hermes-agent/issues/89162)
+
+- 🎯 **Italian Language Support** (*PR #134565*, merged): Addition of Italian locale signals internationalization expansion.  
+  [GitHub](https://github.com/NousResearch/hermes-agent/pull/134565)
+
+- 🎯 **Plugin Ecosystem Growth**: 8 new plugin catalog entries submitted today (e.g., *zkagent-attest*, *proofops*, *recall-vault*, *secret-guard*)—suggesting a thriving third-party developer community.  
+  [GitHub](https://github.com/NousResearch/hermes-agent/pulls?q=is%3Aopen+label%3A%22catalog%22+sort%3Aupdated-desc)
+
+> **Prediction**: Version 0.23 (likely Q1 2027) will likely include enhanced **multimodal routing**, **internationalization**, and **plugin marketplace maturity**.
 
 ---
 
-#### **7. User Feedback Summary**  
-*No explicit feedback today.* Indirect signals:  
-- **Provider integrations** (#3431, #2917) imply users seek cost/performance flexibility beyond major vendors.  
-- **Multi-agent focus** (#423) aligns with complex automation use cases (e.g., workflows with specialized sub-agents).  
+### **7. User Feedback Summary**  
+Real-world pain points highlighted by users:
+
+- **Telegram is unreliable under load**: Users report stalled sessions, lost messages, and silent failures—even with minimal usage.  
+- **Session reset doesn’t stick**: Despite configuration, sessions are resurrected from stale data, leading to unexpected context retention and cost overruns (~$12 in one case).  
+- **Desktop UX lacks clarity**: Users struggle to identify which profile is active, especially in multi-agent setups.  
+- **Media handling is inconsistent**: Documents in albums are rejected; GIFs dropped; voice bubbles vanish with emoji-heavy replies.  
+- **Mobile web app broken on iOS**: iPhone Safari users cannot access the web interface due to unsupported JS APIs.
+
+> **Sentiment**: Mixed. Power users appreciate deep customization and extensibility, but average users report frustration with edge cases, instability, and poor mobile support.
 
 ---
 
-#### **8. Backlog Watch**  
-- **No stale issues/PRs flagged today**, but older provider-related PRs (e.g., #3431 open since October) may need maintainer review.  
-- **Recommendation**: Audit older "provider" PRs for consolidation (e.g., shared metadata standards).  
+### **8. Backlog Watch**  
+Critical issues requiring maintainer attention:
 
---- 
+- 🔴 **Issue #129455** – *Default install failure due to `home_io_guard`* (26 comments, no fix yet).  
+  → Blocks new contributors and disrupts CI/CD pipelines. **High priority**.
 
-**Style Note**: Objective tone, links to GitHub for traceability. Highlighted quiet activity but noted strategic progress in infrastructure.
+- 🔴 **Issue #147564** – *Hermes Cloud instance refuses all outbound TCP connections* (3 comments, no fix).  
+  → Affects hosted users; could indicate a deeper networking or auth issue. **Urgent**.
 
-</details>
+- 🔴 **Issue #148538** – *Safari crash on iPhone due to `requestIdleCallback`* (3 comments, no fix).  
+  → Limits mobile accessibility. **Blocking adoption**.
 
-<details>
-<summary><strong>NanoClaw</strong> — <a href="https://github.com/qwibitai/nanoclaw">qwibitai/nanoclaw</a></summary>
+- 🔴 **Issue #75444** – *Kanban auto-decomposer causes infinite loop* (12 comments, no fix).  
+  → Risk of system hang in production workflows.
 
-### **NanoClaw Project Digest – 2026-11-08**  
-*(Generated from GitHub activity)*  
+- 🔴 **PR #150982** – *Kin plugin* (merged but needs review).  
+  → A high-quality contribution that could enhance UX—but pending integration.
 
----
-
-#### **1. Today's Overview**  
-NanoClaw saw **high development activity** with **50 PRs updated** (34 merged/closed, 16 open), but **no new issues or releases**. The focus was on **bug fixes and hardening**, particularly around setup, container security, and Slack/Docker integrations. No critical issues were reported, but **stability improvements dominated** merged PRs (e.g., Docker group permissions, Slack token security). The absence of new issues suggests **stable runtime conditions** for users.  
-
----
-
-#### **2. Releases**  
-*No new releases today.*  
+> **Recommendation**: Prioritize resolving default install and mobile web issues before next release. These are gatekeepers to broader adoption.
 
 ---
 
-#### **3. Project Progress**  
-**Merged/Closed PRs (34 total):** Key fixes include:  
-- **Teams message handling**: [#4296](https://github.com/qwibitai/nanoclaw/pull/4296) corrected Teams bot card text counting to avoid truncation.  
-- **Slack security**: [#3392](https://github.com/qwibitai/nanoclaw/pull/3392) locked down 1:1 DMs to paired users only.  
-- **Slack template cleanup**: [#3405](https://github.com/qwibitai/nanoclaw/pull/3405) reverted template-ref propagation.  
-- **Container hardening**: [#4297](https://github.com/qwibitai/nanoclaw/pull/4297) refreshed the agent image with vulnerability patches.  
-
----
-
-#### **4. Community Hot Topics**  
-*No high-comment PRs/issues today.* Activity was concentrated in **maintainer-led PRs**, with no community debate.  
-
----
-
-#### **5. Bugs & Stability**  
-**Critical Fixes:**  
-- **Docker setup race condition**: [#4201](https://github.com/qwibitai/nanoclaw/pull/4201) resolved Docker group access timing in user services.  
-- **Slack env-file security**: [#4298](https://github.com/qwibitai/nanoclaw/pull/4298) prevented world-readable Slack token storage.  
-- **Provider-auth restarts**: [#4213](https://github.com/qwibitai/nanoclaw/pull/4213) forced host restarts post-provider installs.  
-
-**High Severity:**  
-- **MCP server hangs**: [#4301](https://github.com/qwibitai/nanoclaw/pull/4301) fixed premature mailbox closure during tool calls.  
-- **Path handling**: [#4303](https://github.com/qwibitai/nanoclaw/pull/4303) addressed CLI failures with spaces/symlinks in checkout paths.  
-
----
-
-#### **6. Feature Requests & Roadmap Signals**  
-- **Proton Mail integration**: [#4218](https://github.com/qwibitai/nanoclaw/pull/4218) (open) hints at expanded email channel support.  
-- *No new user requests today.*  
-
----
-
-#### **7. User Feedback Summary**  
-*No direct user feedback today.* Recent fixes suggest **pain points around**:  
-- **Slack/Docker setup reliability** (multiple PRs).  
-- **Path sensitivity** in CLI tools ([#4303](https://github.com/qwibitai/nanoclaw/pull/4303)).  
-
----
-
-#### **8. Backlog Watch**  
-- **WhatsApp shared-number mode**: [#3139](https://github.com/qwibitai/nanoclaw/pull/3139) (open since July) needs review for owner-message filtering.  
-- **Stale advisories**: [#4270](https://github.com/qwibitai/nanoclaw/pull/4270) highlights lingering container vulnerabilities.  
-
----
-
-**Project Health:** **🟢 Stable** – Active maintenance with no critical issues. Focus on hardening and edge-case fixes.  
-*(Digest auto-generated from [NanoClaw GitHub](https://github.com/qwibitai/nanoclaw).)*
-
-</details>
-
-<details>
-<summary><strong>NullClaw</strong> — <a href="https://github.com/nullclaw/nullclaw">nullclaw/nullclaw</a></summary>
-
-No activity in the last 24 hours.
+**Final Assessment**:  
+Hermes Agent is a rapidly evolving, deeply technical project with strong community involvement. While core functionality is solid, **stability under real-world conditions**—especially on mobile and multi-platform systems—remains a major challenge. The influx of plugin contributions and UI enhancements signals a maturing ecosystem. With careful prioritization of critical bugs and mobile compatibility, Hermes is poised to become a leading open-source AI agent platform in 2027.
 
 </details>
 
 <details>
 <summary><strong>IronClaw</strong> — <a href="https://github.com/nearai/ironclaw">nearai/ironclaw</a></summary>
 
-No activity in the last 24 hours.
+**IronClaw Project Digest – 2026-11-08**
+
+---
+
+### **1. Today's Overview**  
+The IronClaw project remains in a low-activity phase as of 2026-11-08, with no new pull requests or releases in the past 24 hours. Only one issue is open and actively tracked—Issue #8115—which reflects ongoing focus on improving user experience for Tsubasa integration. The absence of merged PRs or recent releases suggests a stabilization or planning phase, possibly due to upcoming feature prioritization. Overall project health appears stable but stagnant in terms of momentum.
+
+---
+
+### **2. Releases**  
+No new releases have been published in the last 24 hours or since the last update. There are currently no version updates available, meaning no breaking changes, migration notes, or feature rollouts to report. Users should continue using the latest stable release available via GitHub Packages or the official deployment guide.
+
+---
+
+### **3. Project Progress**  
+No pull requests were merged or closed today. There has been no visible progress on feature implementation or bug fixes in the immediate timeframe. Development activity appears paused or deferred, likely awaiting resolution of higher-priority items such as the registry configuration enhancement in Issue #8115.
+
+---
+
+### **4. Community Hot Topics**  
+The only active issue is **#8115: Add a Tsubasa registry entry with an explicit 32K context-budget path**, authored by cenab and last updated on 2026-11-07. Though it has received no comments or reactions (👍: 0), its content indicates a growing need for streamlined configuration workflows. The core request—a named, pre-configured provider entry for Tsubasa with a defined 32K context budget—reveals community demand for simplified credential management and clearer model selection paths, especially when working with high-context models like those supported by Tsubasa. This suggests a desire for more intuitive, opinionated defaults that reduce friction in AI agent setup.
+
+🔗 [Issue #8115 – Add Tsubasa registry entry](https://github.com/nearai/ironclaw/issues/8115)
+
+---
+
+### **5. Bugs & Stability**  
+No bugs, crashes, or regressions were reported in the last 24 hours. With zero open issues related to runtime failures or stability concerns, the system appears operationally stable. No fix PRs are currently pending, indicating that existing configurations are performing reliably under current usage patterns.
+
+---
+
+### **6. Feature Requests & Roadmap Signals**  
+The primary signal for future development comes from **Issue #8115**, which calls for a dedicated Tsubasa registry entry with a hard-coded 32K context budget. This implies a strategic shift toward supporting advanced, long-context AI agents—particularly those leveraging Tsubasa’s extended context window. Given the specificity of the request (explicit 32K path), this may foreshadow a planned feature release focused on optimizing high-context workflows, potentially including:
+
+- Predefined provider templates in `registry.yaml`
+- Context-aware model routing
+- Auto-scaling context handling for agent chains
+
+This could become a cornerstone of IronClaw’s next major release if prioritized by maintainers.
+
+---
+
+### **7. User Feedback Summary**  
+While direct feedback is limited due to low engagement, the nature of Issue #8115 reveals key user pain points:
+- Manual endpoint/model configuration creates friction.
+- Lack of named providers increases error risk during setup.
+- Users want predictable, high-context model access without deep configuration.
+
+Use cases center around deploying AI agents requiring large context windows—likely for document summarization, code reasoning, or multi-turn dialogue systems. Satisfaction appears neutral to slightly positive, as no complaints have surfaced, but usability improvements are clearly desired.
+
+---
+
+### **8. Backlog Watch**  
+**Issue #8115** stands out as a long-standing, unaddressed feature request that is critical for improving the developer experience with Tsubasa. Despite being open since September 2026 and receiving no discussion, it represents a significant usability gap. Its lack of traction suggests either low priority or resource constraints among maintainers. However, given the rising interest in long-context AI agents, this issue should be re-evaluated for inclusion in the next roadmap iteration.
+
+🔗 [Issue #8115 – Add Tsubasa registry entry](https://github.com/nearai/ironclaw/issues/8115)
+
+---
+
+**Summary**: IronClaw shows signs of stabilization with no urgent issues, but innovation is stalled. The community’s most pressing need—simplified, high-context model access via named registry entries—is quietly waiting for attention. Maintainers should consider elevating Issue #8115 to ensure alignment with emerging AI agent use cases.
 
 </details>
 
 <details>
-<summary><strong>LobsterAI</strong> — <a href="https://github.com/netease-youdao/LobsterAI">netease-youdao/LobsterAI</a></summary>
+<summary><strong>QwenPaw</strong> — <a href="https://github.com/agentscope-ai/QwenPaw">agentscope-ai/QwenPaw</a></summary>
 
-# **LobsterAI Project Digest – 2026-11-08**  
-
-## **1. Today’s Overview**  
-LobsterAI saw moderate activity today, with **4 PRs updated** (3 closed, 1 open) but no new issues, releases, or discussions. The focus remains on optimizing performance (**#3029**) and fixing platform-specific bugs (Windows text selection in **#3028**). No critical issues were raised, indicating stable operations. Maintainer engagement is evident, with **fisherdaddy** submitting multiple fixes.  
-
-## **2. Releases**  
-*(No new releases today.)*  
-
-## **3. Project Progress**  
-- **#2765** [Merged]: Preserves workflow integrity in OpenClaw during recovery/compaction, reducing startup overhead ([link](https://github.com/netease-youdao/LobsterAI/pull/2765)).  
-- **#3028** [Closed]: Fixed Windows text selection reliability on high-DPI displays ([link](https://github.com/netease-youdao/LobsterAI/pull/3028)).  
-- **#3027** [Closed]: Resolved Chrome session snapshotting on Windows, preventing browser tool failures ([link](https://github.com/netease-youdao/LobsterAI/pull/3027)).  
-
-## **4. Community Hot Topics**  
-- **#3029** [Open]: A major performance optimization deferring large tool catalogs via OpenClaw Tool Search, reducing token overhead by ~45k per request ([link](https://github.com/netease-youdao/LobsterAI/pull/3029)). No reactions/comments yet, but the change aligns with efficiency demands for AI agents.  
-
-## **5. Bugs & Stability**  
-*(No new bugs reported today.)*  
-- **Recent fixes**:  
-  - Windows scaling issues (**#3028**)  
-  - Chrome process ownership verification (**#3027**)  
-
-## **6. Feature Requests & Roadmap Signals**  
-- **Tool Search Optimization (#3029)**: Likely to ship in a future release, addressing token efficiency.  
-- **Long-term backlog**: Watch for OpenClaw’s browser integration improvements (e.g., **#3027**).  
-
-## **7. User Feedback Summary**  
-No direct feedback today, but merged PRs reflect ongoing focus on:  
-- **Windows usability** (text selection, browser stability).  
-- **Runtime efficiency** (tool catalogs, startup overhead).  
-
-## **8. Backlog Watch**  
-No stale PRs/issues today. Monitor **#3029** for impact on token efficiency in OpenClaw.  
-
----  
-**Style Note**: Objective, data-driven; links provided for traceability. Activity suggests a maintenance phase with incremental optimizations.  
-**Key Metrics**: 0 issues, 4 PRs, 0 releases.
-
-</details>
-
-<details>
-<summary><strong>Moltis</strong> — <a href="https://github.com/moltis-org/moltis">moltis-org/moltis</a></summary>
-
-No activity in the last 24 hours.
-
-</details>
-
-<details>
-<summary><strong>CoPaw</strong> — <a href="https://github.com/agentscope-ai/CoPaw">agentscope-ai/CoPaw</a></summary>
-
-### **CoPaw Project Digest – 2026-11-08**  
-*(GitHub: [agentscope-ai/CoPaw](https://github.com/agentscope-ai/CoPaw))*  
+# **QwenPaw Project Digest – 2026-11-08**
 
 ---
 
-#### **1. Today's Overview**  
-Activity remains high with **7 active issues** and **15 open PRs** updated in the last 24 hours, but no new releases. The focus areas include:  
-- **Bugs**: Critical reports like silent QQ channel disables (#8475) and checkpoint failures on Windows (#8627).  
-- **Features**: Progress on model fallback transparency (#8628), row-only search (#8625), and cron job optimizations (#8626).  
-- **Community Contributions**: 5 PRs from first-time contributors, indicating healthy engagement.  
+### **1. Today's Overview**  
+The QwenPaw project remains actively maintained with moderate developer engagement: **8 open pull requests** and **7 issues updated in the last 24 hours**, including 3 new high-severity bugs and 2 critical stability concerns. No new releases have been published, indicating a focus on bug fixes and feature refinements ahead of the next stable version. The influx of PRs from contributors (e.g., *txohyeah*, *lanjinzhoucode*) suggests strong community involvement in core performance and memory handling. However, user-reported UI/UX regressions and platform-specific crashes highlight ongoing challenges in cross-environment compatibility and user experience consistency.
 
 ---
 
-#### **2. Releases**  
-*No new releases today.*  
+### **2. Releases**  
+❌ **No new releases** were published today or in the past 7 days.  
+The latest available version remains **v2.2.2.post1**, with **2.3.0-beta.1** currently unstable on certain systems (see Issue #8616). No migration notes or breaking changes are documented at this time.
 
 ---
 
-#### **3. Project Progress**  
-**Merged/Closed PRs**: None today.  
-**Notable Open PRs**:  
-- **#8628**: Adds model fallback metadata to responses (addresses silent model switches, linked to #8103).  
-- **#8625/8621**: Exposes row-only search in `recall_history` tool (efficiency improvement).  
-- **#8626**: Allows per-cron-job `thinking_level` overrides (reduces unnecessary compute costs).  
-- **#8624/8623/8622**: Fixes SQLite error handling and turn-boundary redundancies (linked to #8620/#8619).  
+### **3. Project Progress**  
+✅ **Merged/Closed PRs**: None today.  
+✅ **New PRs (8 total)** — all open, reflecting active development:
+
+| PR | Summary | Key Impact |
+|----|--------|----------|
+| [#8623](https://github.com/agentscope-ai/QwenPaw/pull/8623) | Reuse resolved turn boundaries to avoid redundant queries | Fixes performance issue in `MemorySpace.search` |
+| [#8622](https://github.com/agentscope-ai/QwenPaw/pull/8622) | Preserve SQLite errors instead of masking as timeouts | Improves debugging clarity for DB-related failures |
+| [#8618](https://github.com/agentscope-ai/QwenPaw/pull/8618) | Add SpecStream as web_search provider | Expands search accuracy; competitive edge |
+| [#8617](https://github.com/agentscope-ai/QwenPaw/pull/8617) | Fall back when saved model provider is disabled | Prevents agent startup failure after provider deactivation |
+| [#8292](https://github.com/agentscope-ai/QwenPaw/pull/8292) | Sanitize malformed file content parts | Prevents OpenAI API rejection due to missing `file_id`/`file_data` |
+| [#8615](https://github.com/agentscope-ai/QwenPaw/pull/8615) | Recognize gateway context-overflow 400s | Enables better error handling for large prompts |
+| [#8614](https://github.com/agentscope-ai/QwenPaw/pull/8614) | Calibrate prompt token estimates with provider usage | Improves token accounting accuracy |
+| [#8613](https://github.com/agentscope-ai/QwenPaw/pull/8613) | Reserve output limit during compaction planning | Avoids unexpected context overflow |
+
+> 🔧 These PRs indicate a strong focus on **memory integrity**, **token precision**, **error fidelity**, and **provider robustness** — key areas for reliability in agent-based workflows.
 
 ---
 
-#### **4. Community Hot Topics**  
-- **#8521**: UI regression with unresponsive copy/paste and delayed interactions (3 comments, user requests "old UI toggle").  
-  *Analysis*: Core usability concerns; prioritization likely depends on user volume.  
-- **#8475**: QQ channel `enabled` flag silently resets (2 comments).  
-  *Analysis*: Critical for QQ users; likely needs config system audit.  
-- **#8103**: Silent model fallback lacks user notification (2 comments).  
-  *Analysis*: Aligns with #8628; may see resolution soon.  
+### **4. Community Hot Topics**  
+🔥 **Most Active Issues & PRs (by comments/reactions):**
+
+| Item | Type | Link | Comments | Analysis |
+|------|------|------|---------|--------|
+| [#8521](https://github.com/agentscope-ai/QwenPaw/issues/8521) | Bug | [Issue #8521](https://github.com/agentscope-ai/QwenPaw/issues/8521) | 3 | Critical UX regression: **no response content** in dialog (random but frequent), **Ctrl+C copy failure**, and **UI sluggishness**. Users express frustration with newer UI being less efficient than older versions. |
+| [#8616](https://github.com/agentscope-ai/QwenPaw/issues/8616) | Bug | [Issue #8616](https://github.com/agentscope-ai/QwenPaw/issues/8616) | 2 | **2.3.0-beta.1 fails to start on Windows 11 IoT LTSC**, while 2.2.2 works. High severity: blocks deployment in industrial/embedded environments. |
+| [#8612](https://github.com/agentscope-ai/QwenPaw/issues/8612) | Feature Request | [Issue #8612](https://github.com/agentscope-ai/QwenPaw/issues/8612) | 1 | User dissatisfaction with **lack of visibility in "execute"-type tool calls**, especially long-running ones. Suggests need for real-time status indicators. |
+
+💡 **Underlying Needs**:  
+- **Reliability over novelty**: Users prioritize stable, predictable behavior over new features.  
+- **Backward compatibility**: Beta breakage on legacy OSes (IoT LTSC) signals risk in rapid release cycles.  
+- **Transparency in execution**: Users want visible progress during long tasks — not just silent “executing” messages.
 
 ---
 
-#### **5. Bugs & Stability**  
-**Critical**:  
-- **#8627**: Checkpoint service fails on Git long-path prefixes + WeChat channel stuck (Windows, 2.3.0-beta).  
-- **#8475**: QQ channel silently disabled after reload (no logs/warnings).  
-**High**:  
-- **#8521**: Intermittent missing responses + UI latency (user frustration evident).  
-- **#8620**: SQLite errors masked as timeouts (fix PR #8624 open).  
+### **5. Bugs & Stability**  
+🚨 **Critical Bugs Reported (Ranked by Severity):**
+
+| Issue | Severity | Description | Fix PR? |
+|-------|----------|-------------|--------|
+| [#8616](https://github.com/agentscope-ai/QwenPaw/issues/8616) | ⚠️ Critical | 2.3.0-beta.1 fails to start on **Windows 11 IoT LTSC** due to "path not found" → AppHang | ❌ No fix yet |
+| [#8521](https://github.com/agentscope-ai/QwenPaw/issues/8521) | ⚠️ High | **Random no-response content** in chat, **Ctrl+C copy fails repeatedly**, **UI lag** | ❌ No fix yet |
+| [#8619](https://github.com/agentscope-ai/QwenPaw/issues/8619) | ⚠️ Medium | Duplicate turn boundary resolution in `MemorySpace.search` → inefficiency | ✅ Fix PR [#8623](https://github.com/agentscope-ai/QwenPaw/pull/8623) exists |
+| [#8620](https://github.com/agentscope-ai/QwenPaw/issues/8620) | ⚠️ Medium | SQLite errors masked as timeouts → hard to debug | ✅ Fix PR [#8622](https://github.com/agentscope-ai/QwenPaw/pull/8622) exists |
+
+> ⚠️ **Note**: Despite fixes being available for #8619 and #8620, they remain unmerged — could delay stabilization of v2.3.0.
 
 ---
 
-#### **6. Feature Requests & Roadmap Signals**  
-- **#8621**: Row-only search for `recall_history` (implemented in #8625 – likely next patch).  
-- **#8103**: Model fallback notifications (PR #8628 in progress).  
-- **#4036**: Streamlined model-add UI (PR #8434 pending).  
-*Prediction*: Fallback transparency and UI tweaks may ship in next minor version.  
+### **6. Feature Requests & Roadmap Signals**  
+📌 **Top User-Requested Features (Predicted for v2.3+):**
+
+| Feature | Request Source | Predicted Inclusion |
+|--------|----------------|---------------------|
+| **Toggle between old/new UI modes** | Issue #8521 | Likely — due to strong demand |
+| **Real-time feedback for long-running tools** | Issue #8612 | High probability — aligns with agent transparency trend |
+| **Row-only search in structured recall_history** | Issue #8621 | Very likely — already addressed in PR |
+| **Support for SpecStream as web_search provider** | PR #8618 | High chance — competitive advantage, well-documented |
+
+> 📈 **Roadmap Signal**: The project is moving toward **greater transparency**, **better error handling**, and **user customization** — especially around UI and execution visibility.
 
 ---
 
-#### **7. User Feedback Summary**  
-- **Pain Points**:  
-  - UI sluggishness and regressions (#8521).  
-  - Silent failures (QQ channel, model fallbacks).  
-- **Positive Signals**:  
-  - Active contributions (e.g., SpecStream integration #8618).  
-  - Demand for granular control (cron job optimization #8626).  
+### **7. User Feedback Summary**  
+🗣 **Key Pain Points from Real Users**:
+- **“No response content”** appears randomly but frequently — undermines trust in the AI’s output.
+- **UI responsiveness degraded** in newer versions; users prefer the **older interface** for its speed and simplicity.
+- **Ctrl+C copy requires multiple presses** — basic usability flaw affecting workflow efficiency.
+- **Execution tools show no activity** — users feel “in the dark” during long operations.
+- **Identity confusion in multi-agent collaboration** — reported in #2420 (closed), suggesting deeper UX design needs.
+
+✅ **Positive Feedback**:  
+- Tool names are mostly clear (e.g., “Get current time”, “Read MEMORY.md”) — good labeling practice.
+- Integration with advanced providers like **SpecStream** is welcomed as a quality differentiator.
+
+> 💬 **Sentiment**: Mixed. While technical depth and innovation are praised, **stability, predictability, and usability** are major concerns slowing adoption.
 
 ---
 
-#### **8. Backlog Watch**  
-- **#7066**: OAuth2 refresh_token persistence (open since August, needs review).  
-- **#7307**: Streamlined provider-config flow (open since August, linked to #4036).  
-- **#8419**: Shell self-kill guard fix (blocks legitimate `kill` commands).  
-*Action Needed*: Maintainer attention on older PRs with high-impact fixes.  
+### **8. Backlog Watch**  
+🔍 **Important Long-Unanswered Issues Needing Maintainer Attention**:
 
----  
-**Style Note**: Data-driven with GitHub links; prioritizes critical bugs and active contributions.  
-*Digest generated by [Agentscope Analyst].*
+| Issue | Status | Age | Priority | Notes |
+|------|--------|-----|----------|------|
+| [#2420](https://github.com/agentscope-ai/QwenPaw/issues/2420) | Closed (but unresolved) | 27 Mar 2026 – 7 Nov 2026 | ⚠️ High | **Cross-agent coordination guidance**, **communication triggers**, **identity confusion** — still relevant despite closure. Should be reopened or restructured. |
+| [#8579](https://github.com/agentscope-ai/QwenPaw/issues/8579) | Open | ~2 months | ⚠️ High | Related to model provider fallback — critical for deployment flexibility. Fixed in PR #8617, but not merged. |
+| [#8521](https://github.com/agentscope-ai/QwenPaw/issues/8521) | Open | 31 Oct 2026 – 7 Nov 2026 | ⚠️ Critical | No response, UI lag, copy issues — impacts core user experience. Requires urgent triage. |
 
-</details>
+> ✅ **Action Recommended**:  
+> - Reopen and prioritize #2420 for UX redesign of agent collaboration flow.  
+> - Merge PRs #8617, #8622, #8623 to address known bugs before v2.3.0 final release.  
+> - Address #8521 immediately — it’s a major usability blocker.
 
-<details>
-<summary><strong>ZeptoClaw</strong> — <a href="https://github.com/qhkm/zeptoclaw">qhkm/zeptoclaw</a></summary>
+---
 
-No activity in the last 24 hours.
+### **Conclusion**  
+QwenPaw is in a **critical phase of refinement**. While technical innovation continues (e.g., SpecStream integration, improved memory handling), **user-facing stability and UX** are under pressure. The project has strong momentum in contributions but risks losing early adopters if core bugs and regressions aren’t prioritized. Immediate attention to merge pending PRs and resolve top-tier issues will determine whether v2.3.0 becomes a milestone or a setback.
+
+📎 **Project Dashboard**: [github.com/agentscope-ai/QwenPaw](https://github.com/agentscope-ai/QwenPaw)
 
 </details>
 
 <details>
 <summary><strong>ZeroClaw</strong> — <a href="https://github.com/zeroclaw-labs/zeroclaw">zeroclaw-labs/zeroclaw</a></summary>
 
-# ZeroClaw Project Digest · 2026-11-08  
-*(github.com/zeroclaw-labs/zeroclaw)*  
+# **ZeroClaw Project Digest – 2026-11-08**
 
 ---
 
-### 1. **Today's Overview**  
-ZeroClaw remains highly active with **48 updates in the last 24h** (15 issues, 33 PRs), prioritizing security hardening and multi-tenant scalability ahead of `v0.9.0`. High-risk changes dominate the queue (e.g., [#12270]’s relay dashboard hosting), with ongoing work on **RBAC (#5982)**, **peer-agent durability (#9597)**, and **cross-platform CI (#7461)**. Three critical bugs were closed ([#11126], [#12050], [#12260]), but 12 high-risk issues remain open. The community is rallying around identity/access control, with 5/15 active issues related to security scoping.
+### **1. Today's Overview**  
+ZeroClaw continues to exhibit strong community engagement with 21 new issues and 34 pull requests updated in the past 24 hours, reflecting active development and high scrutiny across security, identity access, and runtime stability. The project remains focused on securing multi-tenant deployments, refining session integrity, and hardening authentication flows—particularly around OIDC, relay-served dashboards, and agent delegation. While no new releases have been published, a significant number of PRs target critical fixes (P1/P2) and feature enhancements, indicating that v0.9.0 is likely nearing stabilization. Activity suggests the team is prioritizing security hardening ahead of a potential minor release.
 
 ---
 
-### 2. **Releases**  
-*No new releases today.*  
-*(Latest stable: `v0.8.3` | Next milestone: `v0.9.0` targeting security and multi-tenant features.)*  
+### **2. Releases**  
+❌ **No new releases** were published in the last 24 hours.  
+*Note: The last stable release was v0.9.0, which included several security and identity-access fixes. No migration notes or breaking changes are currently documented for upcoming versions.*
 
 ---
 
-### 3. **Project Progress**  
-**Merged/Closed PRs (7):**  
-- **Security Fixes:** [#11410] guards cron writes and execution scopes; [#11408] enforces RPC SOP authority.  
-- **Bugfixes:** [#12050] patches OIDC login CSRF; [#12260] fixes RPC cron approval bypass.  
-- **Core Auth:** [#11409] blocks delegate-owned background paths.  
+### **3. Project Progress**  
+✅ **Merged PRs (Today):**  
+- **#12157** ([Fix: OIDC enrollment callback browser binding](https://github.com/zeroclaw-labs/zeroclaw/pull/12157)) – Resolves CSRF vulnerability by binding enrollment callbacks to the initiating browser, enhancing login security.  
+- **#12239** ([Fix: Hold current authority through session effects](https://github.com/zeroclaw-labs/zeroclaw/pull/12239)) – Ensures revocation/demotion events are respected during queued session operations, closing a critical access control gap.  
+- **#12274** ([Docs: Record relay-served dashboard placement exception](https://github.com/zeroclaw-labs/zeroclaw/pull/12274)) – Documents a necessary holding-crate exception for dashboard hosting via ZeroRelay.
+
+🔧 **Key Feature Advancements:**  
+- **#12270** ([Serve daemon dashboard via relay](https://github.com/zeroclaw-labs/zeroclaw/pull/12270)): A major step toward enabling remote dashboard access through ZeroRelay—critical for secure, zero-trust deployment models.  
+- **#11921** ([Append-only session history](https://github.com/zeroclaw-labs/zeroclaw/pull/11921)): Implementation of immutable event logging for sessions—directly addressing data integrity and auditability concerns raised in #11420.
 
 ---
 
-### 4. **Community Hot Topics**  
-- **🔥 RBAC for Multi-Tenancy ([#5982]** | 12 comments): Debate continues on embedding sender roles in risk profiles vs. standalone subsystems. *Underlying need: Scalable tenant isolation.*  
-- **🔐 Peer-Agent Durability ([#9597]** | 5 comments): Calls to track turns as runtime tasks with lifecycle ownership. *Signal: Demand for auditable inter-agent workflows.*  
-- **🌐 Relay Dashboard ([#12270]** | High-comment PR): Controversial host-per-node design for relay-served dashboards. *Risk: High if credential writes aren’t blocked ([#12285]).*  
+### **4. Community Hot Topics**  
+🔥 **Most Active Issues (by comments):**  
+- **#5982** – [Per-sender RBAC for multi-tenant agents](https://github.com/zeroclaw-labs/zeroclaw/issues/5982) *(12 comments)* – High-priority feature request signaling growing demand for fine-grained access control in shared environments.  
+- **#11420** – [SQLite session backend rewrites `created_at`](https://github.com/zeroclaw-labs/zeroclaw/issues/11420) *(10 comments)* – Critical bug impacting time-based analytics and debugging; now a top concern due to data loss implications.  
+- **#9646** – [Missing per-agent ownership checks in tools](https://github.com/zeroclaw-labs/zeroclaw/issues/9646) *(4 comments)* – Repeated security red flag: agents can read/write each other’s sessions, posing a severe risk in multi-agent systems.
+
+🔥 **Most Active PRs (by comments):**  
+- **#12271** ([Route Discord external peers explicitly](https://github.com/zeroclaw-labs/zeroclaw/pull/12271)) – Highly complex change affecting peer routing; already stacked on prior work, indicating deep architectural refinement.  
+- **#12059** ([Honor runtime-profile thinking for OpenAI](https://github.com/zeroclaw-labs/zeroclaw/pull/12059)) – Addresses customization needs for AI reasoning effort, directly tied to performance and cost control.
+
+💡 *Analysis:* The community is intensely focused on **security enforcement**, **session immutability**, and **multi-tenant isolation**—key signals that ZeroClaw is maturing into a production-grade AI orchestration platform.
 
 ---
 
-### 5. **Bugs & Stability**  
-**Critical (S0/S1):**  
-- **Session Ownership Bypass ([#11126]**): Closed, but partial fix leaves gaps ([#10412] needed).  
-- **Agent Scoping Bug ([#9646]**): Any agent can access others’ sessions/tools. *No fix PR yet.*  
-- **Disabled Agents Execute Turns ([#12289]**): New, affects WebSocket/RPC paths.  
+### **5. Bugs & Stability**  
+🚨 **Critical Bugs (P1 / Severity S1-S2):**  
+| Issue | Description | Severity | PR Fix? |
+|------|-------------|----------|--------|
+| [#11420](https://github.com/zeroclaw-labs/zeroclaw/issues/11420) | SQLite overwrites `created_at` on every turn → lost message timestamps | S2 (degraded behavior) | ❌ No fix yet |
+| [#9646](https://github.com/zeroclaw-labs/zeroclaw/issues/9646) | Tools lack per-agent ownership checks → cross-agent data exposure | S0 (security risk) | ❌ No fix |
+| [#12187](https://github.com/zeroclaw-labs/zeroclaw/issues/12187) | Channel normalization merges user turn into tool envelope → conversation poisoning | S1 (workflow blocked) | ❌ No fix |
+| [#12228](https://github.com/zeroclaw-labs/zeroclaw/issues/12228) | `cron update --agent` reports success but doesn’t reassign job | S2 (degraded behavior) | ❌ No fix |
 
-**High-Impact (S2):**  
-- Form Draft Persistence ([#12288]) after discard. *Fix PR likely imminent ([#12100] precedent).*  
-
----
-
-### 6. **Feature Requests & Roadmap Signals**  
-- **🚀 v0.9.0 Candidates:**  
-  - Dashboard chat for non-admins ([#11984]) + JWKS tests ([#11985]).  
-  - Peer-relay chain limits ([#12287]) – likely post-v0.9.0.  
-- **User Demand:**  
-  - Windows/macOS CI support ([#7461]) – high priority after test stability fixes.  
+⚠️ **Stability Concerns:**  
+- **#12283**: `resolve_peer_set` ignores `ignore` rules per group → outbound sends can reach ignored peers — risks privacy and policy compliance.  
+- **#12227**: Shell approval depends on model-generated `"approved"` value → inconsistent prompts.
 
 ---
 
-### 7. **User Feedback Summary**  
-- **Pain Points:**  
-  - *"Discard all doesn’t clear drafts"* ([#12288]) – UX friction in config management.  
-  - *"Disabled agents still run"* ([#12289]) – surprises operators.  
-- **Praise:**  
-  - OIDC login flow fixes ([#12050]) praised for closing CSRF holes.  
+### **6. Feature Requests & Roadmap Signals**  
+📌 **High-Potential Features for Next Release:**  
+- **Per-sender RBAC (#5982)** – Accepted, under active design; likely to be in v0.9.1 or v1.0.  
+- **Bounded Tsubasa custom-provider docs (#11207)** – Simple doc addition; low effort, high value for adopters.  
+- **Refuse config writes on relay-served dashboards (#12285)** – Security hardening signal: protecting configuration integrity in relayed environments.  
+- **Delegated agents not loading TOOLS.md (#12211)** – UX issue; indicates need for better prompt consistency across delegation paths.
+
+🔮 *Roadmap Trend:* Strong momentum toward **secure, auditable, multi-tenant agent environments**, with increasing focus on **identity binding**, **immutable state**, and **trusted execution chains**.
 
 ---
 
-### 8. **Backlog Watch**  
-- **Stale but Critical:**  
-  - Per-agent session ownership ([#9646]) – open since August, blocking security audits.  
-  - SQLite session backend ([#10412]) – partial fix merges but marked "do not merge".  
-- **Needs Maintainer Input:**  
-  - Cross-platform CI ([#7461]) – awaiting resource allocation.  
+### **7. User Feedback Summary**  
+💬 **Pain Points Expressed:**  
+- Users report **inconsistent shell approvals** (#12227), undermining trust in safety controls.  
+- **Session timestamp corruption** (#11420) breaks debugging and audit trails—especially problematic in regulated use cases.  
+- **Agent-to-agent privilege escalation** via unscoped tools (#9646) raises alarm among enterprise users.  
+- **Empty canvases persisting** (#12205) and **cron jobs failing silently** (#12228) indicate UX friction in long-running workflows.
 
----  
-🔗 *Links: [ZeroClaw GitHub](https://github.com/zeroclaw-labs/zeroclaw) | [v0.9.0 Milestone]()*  
+✅ **Positive Signals:**  
+- High engagement in security-focused PRs like #12239 and #12157 shows confidence in the project’s direction.  
+- Users actively contribute documentation improvements (e.g., #11207, #12286), suggesting growing maturity and community investment.
 
-*Format: Markdown*  
-*Data cutoff: 2026-11-08 00:00 UTC*
+---
+
+### **8. Backlog Watch**  
+🔍 **Longstanding High-Impact Issues Needing Attention:**  
+- **#11126** – [Queued session ops retain revoked admin ownership](https://github.com/zeroclaw-labs/zeroclaw/issues/11126) *(closed in Oct 2026, still unresolved)* – Partial fix merged, but core path remains open. Requires urgent follow-up.  
+- **#10315** – [Re-add browser enrollment frontdoor](https://github.com/zeroclaw-labs/zeroclaw/issues/10315) – Status: "Enrollment delivered; dashboard/session tier still open." Indicates incomplete implementation despite progress.  
+- **#12280** – [Don’t treat forwarded loopback as local](https://github.com/zeroclaw-labs/zeroclaw/issues/12280) – Task-level issue needing action after #12114 review.  
+
+🛠 **PRs Stalled or Blocked:**  
+- **#12244** ([Scoped dashboard chat through core](https://github.com/zeroclaw-labs/zeroclaw/pull/12244)) – Marked `status:blocked`, dependent on #11964 and #12232. Needs coordination.  
+- **#11322** ([Forward plugin webhooks over RPC](https://github.com/zeroclaw-labs/zeroclaw/pull/11322)) – Depends on multiple upstream PRs; requires maintainer visibility.
+
+---
+
+> ✅ **Overall Health Score: 8.5/10**  
+ZeroClaw is in a strong phase of security hardening and architectural refinement. High activity, clear roadmap signals, and robust community involvement suggest readiness for a near-term patch or minor release. Prioritize fixing P1 bugs around session integrity and access control before next milestone.
 
 </details>
 
 ---
-*This digest is auto-generated by [agents-radar](https://github.com/wxt040218-source/agents-radar).*
+*This digest is auto-generated by [agents-radar](https://github.com/duanyytop/agents-radar).*
