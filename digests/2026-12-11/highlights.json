@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.345 新增工作流恢复功能",
+      "OpenAI Codex v0.177.1 修复Linux AVX问题",
+      "Gemini CLI v0.75.0-nightly 专注安全性优化",
+      "Copilot CLI v1.0.125-5 解决认证问题",
+      "Pi v1.9.1 推出Radius会员体系",
+      "Qwen Code 瞄准低资源环境"
+    ],
+    "ai-agents": [
+      "Orca v1.4.305 改进预测输入",
+      "Orca Android v0.0.77 添加电脑配对",
+      "多账户工作流引发社区讨论",
+      "24小时内合并500个PR",
+      "桌面版导航速度提升",
+      "320个已关闭issue展现快速发展"
+    ],
+    "ai-infra": [
+      "vLLM报告MNNVL内存泄漏问题",
+      "SGLang修复Qwen4发散bug",
+      "llama.cpp修复CUDA非法访问错误",
+      "Ollama应对Qwen3.6循环bug",
+      "LiteLLM v1.108.30 标记为LTS版",
+      "Unsloth v0.1.932-beta 解决macOS崩溃"
+    ],
+    "ai-trending": [
+      "hindsight单日获1,288星标",
+      "weave-os/router降低提示成本40-70%",
+      "context-mode新增SQLite FTS5搜索",
+      "headroom减少20-95%token使用",
+      "ponytail强制极简代码方案",
+      "PraisonAI开创离线agent工作流"
+    ],
+    "ai-web": [
+      "Anthropic将AI风险下调至'低'级",
+      "Model 7引发对齐不确定性",
+      "AEI指数预计2028年突破300",
+      "Anthropic发布RSI白皮书",
+      "OpenAI更新缺乏实质内容",
+      "极端AI采用下GDP或增15%"
+    ],
+    "ai-hn": [
+      "Theta模型直接训练NN权重",
+      "Anthropic CEO当选年度人物",
+      "Claude秘密语言被破译",
+      "美国开源模型限制引争论",
+      "Artex: 自动渗透测试AI",
+      "AEI批评奇点叙事"
+    ],
+    "ai-arxiv": [
+      "FM-Pochi-32B达到IMO奖牌数学水平",
+      "Mini-Frontier-Lab测试AI研究agent",
+      "SoPhy解决视频生成合理性问题",
+      "Smoke on AI Waters质疑对齐理论",
+      "ATLAS自动化低资源ASR调优",
+      "Softmax Transformers学习异构函数"
+    ],
+    "ai-community": [
+      "Presage SDK挑战赛优胜者公布",
+      "AWS Bedrock警告微调陷阱",
+      "Claude领跑4-LLM实测",
+      "RAG损害小模型表现",
+      "MCP系统主导工具讨论",
+      "Intel与Apple的bfloat16争议升级"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.345 adds workflow resumption",
+      "OpenAI Codex v0.177.1 fixes Linux AVX issues",
+      "Gemini CLI v0.75.0-nightly focuses on security",
+      "Copilot CLI v1.0.125-5 addresses auth fixes",
+      "Pi v1.9.1 introduces Radius memberships",
+      "Qwen Code targets low-resource environments"
+    ],
+    "ai-agents": [
+      "Orca v1.4.305 improves predictive typing",
+      "Orca Android v0.0.77 adds computer pairing",
+      "Multi-account workflows spark community debate",
+      "500 PRs merged in Orca in 24 hours",
+      "Desktop version gains faster navigation",
+      "320 closed issues highlight rapid development"
+    ],
+    "ai-infra": [
+      "vLLM reports MNNVL memory leak issue",
+      "SGLang addresses Qwen4 divergence bugs",
+      "llama.cpp fixes CUDA illegal access errors",
+      "Ollama struggles with Qwen3.6 loop bugs",
+      "LiteLLM v1.108.30 marks LTS release",
+      "Unsloth v0.1.932-beta tackles macOS crashes"
+    ],
+    "ai-trending": [
+      "hindsight gains 1,288 stars in one day",
+      "weave-os/router cuts prompt costs by 40-70%",
+      "context-mode adds SQLite FTS5 search",
+      "headroom reduces token usage by 20-95%",
+      "ponytail enforces minimal-code solutions",
+      "PraisonAI pioneers offline agent workflows"
+    ],
+    "ai-web": [
+      "Anthropic raises AI risk to 'low' level",
+      "Model 7 drives alignment uncertainty",
+      "AEI指数突破300 projected by 2028",
+      "Anthropic releases RSI working paper",
+      "OpenAI updates lack substantive details",
+      "15% GDP growth under extreme AI adoption"
+    ],
+    "ai-hn": [
+      "Theta model trains on NN weights directly",
+      "Anthropic CEO named Time's Person of Year",
+      "Claude's secret language decoded",
+      "US open-weight model restrictions debated",
+      "Artex: Autonomous penetration testing AI",
+      "AEI critiques singularity narratives"
+    ],
+    "ai-arxiv": [
+      "FM-Pochi-32B achieves IMO-medalist math",
+      "Mini-Frontier-Lab tests AI research agents",
+      "SoPhy tackles video generation plausibility",
+      "Smoke on AI Waters questions alignment",
+      "ATLAS automates low-resource ASR tuning",
+      "Softmax Transformers learn heterogeneous functions"
+    ],
+    "ai-community": [
+      "Presage SDK challenge winners announced",
+      "AWS Bedrock warns of fine-tuning pitfalls",
+      "Claude leads in 4-LLM real-world test",
+      "RAG hurts small model performance",
+      "MCP systems dominate tooling discussions",
+      "Intel vs Apple bfloat16 debates heat up"
+    ]
+  }
+}
