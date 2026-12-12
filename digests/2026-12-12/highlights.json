@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.346修复macOS问题",
+      "OpenAI Codex发布rust-v0.177.3",
+      "Gemini CLI推出v0.75.0-nightly",
+      "GitHub Copilot CLI达v1.0.126-2",
+      "OpenCode发布cli-rs-v0.1.0-preview.6",
+      "跨平台工具聚焦智能体协作"
+    ],
+    "ai-agents": [
+      "Orca v1.4.308修复Linux问题",
+      "Orca更新500个PR与issues",
+      "多窗口支持引发56+评论",
+      "终端守护进程调试泄漏",
+      "Windows/Linux自动更新稳定性问题",
+      "最新版优化手机聊天体验"
+    ],
+    "ai-infra": [
+      "vLLM稳定版含2个关键问题",
+      "SGLang遭遇PD+Mamba数据损坏",
+      "llama.cpp修复CUDA内存访问",
+      "Ollama解决MLX并发问题",
+      "LiteLLM预发v1.114.0-rc.3",
+      "Unsloth处理AMD性能倒退"
+    ],
+    "ai-trending": [
+      "mksglu/context-mode新增1,273星",
+      "BaaRai/ARTEX今日涨1,501星",
+      "Cloudflare安全审计技能+1,418",
+      "LangBot新增926星",
+      "ponytail（+1,110星）优化延迟",
+      "weave-os/router成本降40-70%"
+    ],
+    "ai-web": [
+      "Anthropic公布硬件标准",
+      "OpenAI暗示GPT-6.3 Astra",
+      "Anthropic合作HHMI Janelia",
+      "MHS缩短硬件部署至小时级",
+      "Anthropic领跑AI-物理整合",
+      "GPT-6.3仍属猜测"
+    ],
+    "ai-hn": [
+      "GPT-6.3引发性价比争议",
+      "Anthropic CEO推动TRACE法案",
+      "开源AI未来受质疑",
+      "Claude的DRM干预涉伦理",
+      "对齐风险主导HN讨论",
+      "对企业AI越界反应不一"
+    ],
+    "ai-arxiv": [
+      "FM-Pochi-32B：开源32B模型达IMO",
+      "权重空间折叠揭示风险",
+      "Mini-Frontier-Lab测试递归自改进",
+      "Typed Plans减7倍计算量",
+      "量子启发生物模拟",
+      "全开源模型实现专家推理"
+    ],
+    "ai-community": [
+      "AI网关回退风险研究",
+      "纯Python构建神经可塑AI",
+      "确定性智能体评估取代主观检查",
+      "RAG证据检索问题探讨",
+      "Vitalik谈AI数学发现",
+      "硬件优化受关注"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.346 fixes macOS issues",
+      "OpenAI Codex releases rust-v0.177.3",
+      "Gemini CLI hits v0.75.0-nightly",
+      "GitHub Copilot CLI at v1.0.126-2",
+      "OpenCode releases cli-rs-v0.1.0-preview.6",
+      "Cross-platform tools focus on agent collaboration"
+    ],
+    "ai-agents": [
+      "Orca releases v1.4.308 with Linux fixes",
+      "500 PRs and issues updated in Orca",
+      "Multi-window support sparks 56+ comments",
+      "Terminal daemon leaks under active debugging",
+      "Windows/Linux auto-updates stability concerns",
+      "Phone chat UX improvements in latest release"
+    ],
+    "ai-infra": [
+      "vLLM stable with 2 critical issues",
+      "SGLang faces PD+Mamba corruption bug",
+      "llama.cpp addresses CUDA memory access",
+      "Ollama fixes MLX concurrency issues",
+      "LiteLLM pre-releases v1.114.0-rc.3",
+      "Unsloth tackles AMD performance regression"
+    ],
+    "ai-trending": [
+      "mksglu/context-mode gains 1,273 stars",
+      "BaaRai/ARTEX up 1,501 stars today",
+      "Cloudflare security-audit-skill +1,418",
+      "LangBot surges with 926 new stars",
+      "ponytail (+1,110 stars) optimizes laziness",
+      "weave-os/router cuts costs by 40-70%"
+    ],
+    "ai-web": [
+      "Anthropic unveils Model Hardware Standard",
+      "OpenAI teases GPT-6.3 Astra via URLs",
+      "Anthropic partners with HHMI Janelia",
+      "MHS reduces hardware setup to hours",
+      "Anthropic leads AI-physical integration",
+      "OpenAI's potential GPT-6.3 remains speculative"
+    ],
+    "ai-hn": [
+      "GPT-6.3 Astra sparks cost-performance debate",
+      "Anthropic CEO pushes TRACE Act controversy",
+      "Open-source AI future under scrutiny",
+      "Claude's DRM intervention raises ethics",
+      "Alignment risks dominate HN discussions",
+      "Mixed reactions to corporate AI overreach"
+    ],
+    "ai-arxiv": [
+      "FM-Pochi-32B: Open 32B model hits IMO",
+      "Weight Space Misfolding reveals risks",
+      "Mini-Frontier-Lab tests recursive self-improvement",
+      "Typed Plans cut agent compute by 7×",
+      "Quantum-informed biological simulations",
+      "Fully open models achieve expert reasoning"
+    ],
+    "ai-community": [
+      "AI gateways' fallback risks explored",
+      "Neuroplastic AI built in pure Python",
+      "Deterministic agent evals replace vibe checks",
+      "RAG evidence retrieval issues discussed",
+      "Vitalik on AI-driven math discoveries",
+      "Hardware optimizations gain traction"
+    ]
+  }
+}
