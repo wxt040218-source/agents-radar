@@ -1,0 +1,102 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code 新增政策执行功能",
+      "OpenAI Codex 24小时内发布2个版本",
+      "Gemini CLI 专注MCP/ACP协议支持",
+      "Copilot CLI 推出GPT-6.3 Astra版",
+      "OpenCode 领衔开源性能优化",
+      "Qwen Code 引入审计功能"
+    ],
+    "ai-agents": [
+      "Orca v1.4.308 改进移动聊天体验",
+      "Orca 24小时内合并500个PR",
+      "Orca 修复Windows标题栏bug",
+      "Orca社区讨论多工作区视图",
+      "代理会话隔离讨论升温",
+      "Orca活跃但40%问题未解决"
+    ],
+    "ai-infra": [
+      "vLLM 面临KV卸载分配问题",
+      "SGLang 报告Mamba损坏bug",
+      "llama.cpp 主导边缘/CPU部署",
+      "Ollama 最新版修复Goroutine泄漏",
+      "LiteLLM v1.108.31 LTS发布",
+      "Unsloth v0.1.934-beta存在Qwen4问题"
+    ],
+    "ai-trending": [
+      "context-mode 24小时获1274星",
+      "ARTEX渗透工具获1090星",
+      "ponytail优化token获1109星",
+      "Cloudflare安全审计技能涨1416星",
+      "LangBot实现跨渠道AI工作流",
+      "graphify将代码转为知识图谱"
+    ],
+    "ai-hn": [
+      "GPT-6.3 Astra争议：更便宜但更慢",
+      "密码学家警告AI削弱加密",
+      "开源AI因TRACE法案紧张升级",
+      "OpenAI证明数学猜想引质疑",
+      "Anthropic Claude 5.2超越GPT-6.3",
+      "AI寡头垄断忧虑加深"
+    ],
+    "ai-community": [
+      "Deterministic AI差距引讨论",
+      "无向量RAG挑战嵌入依赖",
+      "QA代理发现测试遗漏边缘案例",
+      "DocuMind添加可验证PDF引用",
+      "密码学辩论分裂社区",
+      "硬件基准测试审视AI性能"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code adds policy enforcement features",
+      "OpenAI Codex releases 2 versions in 24h",
+      "Gemini CLI focuses on MCP/ACP protocol support",
+      "Copilot CLI launches GPT-6.3 Astra version",
+      "OpenCode leads open-source performance optimizations",
+      "Qwen Code introduces audit capabilities"
+    ],
+    "ai-agents": [
+      "Orca v1.4.308 improves mobile chat UX",
+      "500 PRs merged in Orca in 24h",
+      "Windows title bar bug fixed in Orca",
+      "Orca community debates multi-worktree views",
+      "Agent session isolation discussions heat up",
+      "Orca has 40% open issues despite activity"
+    ],
+    "ai-infra": [
+      "vLLM faces KV offload allocation issues",
+      "SGLang reports Mamba corruption bugs",
+      "llama.cpp dominates edge/CPU deployments",
+      "Ollama fixes Goroutine leaks in latest",
+      "LiteLLM v1.108.31 LTS released",
+      "Unsloth v0.1.934-beta has Qwen4 issues"
+    ],
+    "ai-trending": [
+      "context-mode gains 1,274 stars in 24h",
+      "ARTEX penetration tool trends with 1,090 stars",
+      "ponytail adds 1,109 stars optimizing tokens",
+      "Cloudflare security-audit-skill up 1,416 stars",
+      "LangBot enables cross-channel AI workflows",
+      "graphify converts code to knowledge graphs"
+    ],
+    "ai-hn": [
+      "GPT-6.3 Astra debate: cheaper but slower",
+      "Cryptographers warn of AI weakening encryption",
+      "Open-source AI tensions escalate with TRACE Act",
+      "OpenAI proves math conjectures, draws skepticism",
+      "Anthropic's Claude 5.2 beats GPT-6.3 in benchmarks",
+      "AI oligopoly fears grow as revenue slows"
+    ],
+    "ai-community": [
+      "Deterministic AI builds gap sparks discussion",
+      "Vectorless RAG challenges embedding dependency",
+      "QA agents catch edge cases tests miss",
+      "DocuMind adds verifiable PDF citations",
+      "Cryptography debate splits community",
+      "Hardware benchmarks scrutinize AI performance"
+    ]
+  }
+}
