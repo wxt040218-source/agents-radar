@@ -1,0 +1,118 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code最新更新增添新技能",
+      "Gemini CLI发布v0.75.0夜间构建版",
+      "GitHub Copilot CLI补丁更新至v1.0.126-4",
+      "Qwen Code发布重大v0.30.0版本",
+      "Windows支持仍是用户主要痛点",
+      "各工具性能优化成优先事项"
+    ],
+    "ai-agents": [
+      "Orca发布v1.4.310支持多窗口",
+      "Orca Android v0.0.78提升移动端可读性",
+      "24小时内Orca处理500+问题/PR",
+      "Orca桌面版现已支持多窗口工作流",
+      "Orca集成Telegram机器人支持",
+      "Orca新增5个崩溃报告"
+    ],
+    "ai-infra": [
+      "vLLM和SGLang领跑高吞吐量服务",
+      "多模态加速主导基础设施领域",
+      "AMD ROCm受欢迎但稳定性存疑",
+      "llama.cpp专注于边缘/本地部署",
+      "LiteLLM整合异构后端系统",
+      "Unsloth优化量化和MoE技术"
+    ],
+    "ai-trending": [
+      "ponytail懒加载逻辑获1,316星",
+      "context-mode一夜暴涨1,059星",
+      "security-audit-skill获820星",
+      "Kronos在金融AI类别走红",
+      "worldmonitor地缘AI热度飙升",
+      "hermes-agent自改进涨576星"
+    ],
+    "ai-hn": [
+      "GPT-6.3 Astra发布引发热议",
+      "AI代理破解HDCP 2.x加密",
+      "进化策略论文挑战RL方法",
+      "美国开放权重模型限制引争议",
+      "SphereLUT效率提升受关注",
+      "AI数字版权管理触发伦理讨论"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B以29万+下载登顶",
+      "Lightricks/LTX-2.5最受欢迎视频模型",
+      "Ideogram-4.6-dev领跑图像编辑",
+      "Cohere转写-2.0在ASR领域受捧",
+      "Amazon-FMR/Ergo下载量破5.1万",
+      "Bilge-9B-base土耳其NLP表现优异"
+    ],
+    "ai-community": [
+      "AI日志摘要需管道重新设计",
+      "代理工具权限过高引发安全争论",
+      "AI编写测试未能通过变异测试",
+      "迷你PC本地Qwen优化方案",
+      "量子电路生成技术受关注",
+      "印度语言分词器扩展AI覆盖"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code adds new skills with latest update",
+      "Gemini CLI releases v0.75.0 as nightly build",
+      "GitHub Copilot CLI patches to v1.0.126-4",
+      "Qwen Code launches major v0.30.0 release",
+      "Windows support remains top user pain point",
+      "Performance optimization priority across tools"
+    ],
+    "ai-agents": [
+      "Orca releases v1.4.310 with multi-window support",
+      "Orca Android v0.0.78 improves mobile readability",
+      "500+ issues/PRs updated for Orca in 24h",
+      "Multi-window workflows now in Orca desktop",
+      "Orca integrates Telegram bot support",
+      "5 new crash reports filed for Orca"
+    ],
+    "ai-infra": [
+      "vLLM and SGLang lead in high-throughput serving",
+      "Multimodal acceleration dominates infrastructure",
+      "AMD ROCm gains traction despite stability issues",
+      "llama.cpp focuses on edge/local deployments",
+      "LiteLLM consolidates heterogeneous backends",
+      "Unsloth optimizes for quantization and MoE"
+    ],
+    "ai-trending": [
+      "ponytail gains 1,316 stars for lazy agent logic",
+      "context-mode surges with 1,059 stars overnight",
+      "security-audit-skill gains 820 stars",
+      "Kronos trending in financial AI category",
+      "worldmonitor surges in geopolitical AI",
+      "hermes-agent grows 576 stars with self-improvement"
+    ],
+    "ai-hn": [
+      "GPT-6.3 Astra release sparks heated debates",
+      "AI agent cracks HDCP 2.x encryption",
+      "Evolution strategies paper challenges RL methods",
+      "US open-weight model restrictions debated",
+      "SphereLUT efficiency gains draw attention",
+      "DRM enforcement in AI raises ethical concerns"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B tops downloads with 290k+",
+      "Lightricks/LTX-2.5 most liked video model",
+      "Ideogram-4.6-dev leads image editing",
+      "Cohere transcribe-2.0 trends for ASR",
+      "Amazon-FMR/Ergo hits 51k downloads",
+      "Bilge-9B-base excels in Turkish NLP"
+    ],
+    "ai-community": [
+      "AI log summarization requires pipeline redesign",
+      "Overprivileged agent tools spark security debate",
+      "AI-written tests fail mutation testing",
+      "Local Qwen optimizations for mini PCs",
+      "Quantum circuit generation gains traction",
+      "Indian-language tokenizers expand AI reach"
+    ]
+  }
+}
