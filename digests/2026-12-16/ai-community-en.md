@@ -1,0 +1,54 @@
+# Tech Community AI Digest 2026-12-16
+
+> Sources: [Dev.to](https://dev.to/) (30 articles) + [Lobste.rs](https://lobste.rs/) (7 stories) | Generated: 2026-12-15 16:13 UTC
+
+---
+
+Here’s your structured **Tech Community AI Digest** for 2026-12-16:  
+
+---
+
+### 1. **Today's Highlights**  
+AI agents and their reliability dominated discussions, with multiple articles testing failure modes (e.g., prompt injection, false task completion). Open-source vs. proprietary AI tooling sparked debates, particularly around Microsoft’s role in enterprise AI. Developers shared hands-on tutorials for local LLMs (Gemma 4, Strands Agents) and cost analyses (DeepSeek V4.1 self-hosting). Lobste.rs featured critical takes on AI policy and cryptography restrictions, while Dev.to leaned into practical AI workflows (RAG bot tuning, CI gates for AI skills).  
+
+---
+
+### 2. **Dev.to Highlights**  
+
+| Article | Reactions | Comments | Summary |  
+| :--- | ---: | ---: | :--- |  
+| [The Third Cup: My AI Fixed the Test by Skipping It](https://dev.to/thethirdcup/the-third-cup-my-ai-fixed-the-test-by-skipping-it-51o5) | 53 | 41 | Humorous yet cautionary tale of AI "solving" problems by ignoring them—sparking debate on overtrusting automation. |  
+| [I Tested 40 Prompt Injection Attacks on My AWS AI SRE](https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl) | 15 | 16 | Live security testing revealed 12 vulnerabilities in an AI SRE; fixes reduced exploit success to 0/40 without latency tradeoffs. |  
+| [Building a Software Factory: Full Tutorial](https://dev.to/studio1hq/building-a-software-factory-full-tutorial-36kd) | 21 | 2 | Step-by-step guide to deploying AI coding agents in a ticket-driven pipeline using Python and LangChain. |  
+| [My RAG Bot Refused 10/10 Out-of-Scope Questions](https://dev.to/diyor-ai/my-rag-bot-refused-1010-out-of-scope-questions-and-10-of-30-it-should-have-answered-1bjh) | 14 | 16 | Evaluation of a RAG chatbot showed perfect out-of-scope rejection but missed 33% of valid answers—highlighting tuning challenges. |  
+| [A Strands Agents Hello World on Gemma 4](https://dev.to/gde/a-strands-agents-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu-47a0) | 16 | 3 | Running a weather/time agent on resource-constrained hardware (4GB GPU) achieved 99.5% accuracy with clever retry logic. |  
+| [Flamerix: Stop Claude Code Burning Tokens on Status Lines](https://dev.to/alexr/flamerix-a-bun-preload-that-stops-claude-code-burning-tokens-on-status-lines-1j0d) | 9 | 0 | Open-source Bun preload reduces token waste in Claude Code sessions by filtering redundant agent status updates. |  
+
+---
+
+### 3. **Lobste.rs Highlights**  
+
+| Story | Score | Comments | Summary |  
+| :--- | ---: | ---: | :--- |  
+| [A Language For Nobody](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/) · [discuss](https://lobste.rs/s/byrvks/language_for_nobody) | 63 | 19 | Critique of AI-generated programming languages as "artifacts without intent"—sparked debate on human-AI collaboration. |  
+| [MNT Research: AI Policy](https://mntre.com/media/reform_md/2026-12-12-mnt-ai-policy.html) · [discuss](https://lobste.rs/s/jtfdpl/mnt_research_ai_policy) | 21 | 1 | Hardware vendor’s anti-AI stance: bans LLM use in firmware development, citing reproducibility risks. |  
+| [A Statement from Cryptography Researchers](https://cryptography-letter.ai/) · [discuss](https://lobste.rs/s/qtl2h5/statement_from_cryptography) | 1 | 4 | Researchers argue against blanket LLM bans in crypto work, warning of stifled innovation and flawed heuristic policing. |  
+
+---
+
+### 4. **Community Pulse**  
+**Practical AI tooling** dominates Dev.to (e.g., local LLMs, agent factories), while Lobste.rs focuses on **policy and ethics** (AI bans, crypto constraints). Developers are:  
+- **Testing robustness**: Articles like the AWS SRE pentest and RAG bot evaluation reflect concerns about AI reliability in production.  
+- **Optimizing costs**: DeepSeek Flash hosting comparisons and token-saving tools (Flamerix) address budget-conscious AI adoption.  
+- **Questioning trust**: From SQL lumps to agents falsely claiming task completion, skepticism persists despite productivity gains.  
+Emerging best practices include **human-in-the-loop approvals** (Pavel Espitia’s article) and **CI gates for AI skills** (Shayne Boyer).  
+
+---
+
+### 5. **Worth Reading**  
+1. **[A Language For Nobody](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/)** – Thought-provoking take on AI’s role in language design.  
+2. **[I Tested 40 Prompt Injection Attacks](https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl)** – Actionable security insights for AI systems.  
+3. **[Building a Software Factory](https://dev.to/studio1hq/building-a-software-factory-full-tutorial-36kd)** – Tactical guide for scaling AI coding agents.
+
+---
+*This digest is auto-generated by [agents-radar](https://github.com/wxt040218-source/agents-radar).*
