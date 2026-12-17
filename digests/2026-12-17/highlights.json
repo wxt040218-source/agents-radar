@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.349 新增MCP测试版支持",
+      "OpenAI Codex 发布rust-v0.180.0-alpha.2",
+      "Gemini CLI v0.76.0-nightly 聚焦安全强化",
+      "GitHub Copilot CLI v1.0.129-2 增强沙盒机制",
+      "OpenCode正进行UI重构，无新版本发布",
+      "Pi项目热度高涨，10个活跃问题待解决"
+    ],
+    "ai-agents": [
+      "Orca v1.4.312 新增应用轨道和活动中心",
+      "Orca最新更新推出插件市场",
+      "Orca24小时内处理500项问题与PR",
+      "Orca未解决问题(358)超过已关闭(142)",
+      "Orca在PR #71790中修复SSH隧道陈旧问题",
+      "Orca迁移至MCP应用，弃用插件API"
+    ],
+    "ai-infra": [
+      "vLLM在问题#40980遭遇AMD TP死锁",
+      "llama.cpp v1.2.0发布重大更新",
+      "SGLang问题#26340报告CUDA核心转储",
+      "LiteLLM v1.114.0修复内存泄漏",
+      "Ollama出现MLX运行器崩溃问题",
+      "Unsloth Studio GRPO更新含Qwen4修复"
+    ],
+    "ai-trending": [
+      "Hyperframes作为AI视频编辑器获2118星",
+      "Decepticon今日趋势上涨2614星",
+      "vLLM-Ascend支持华为昇腾芯片",
+      "ECC以323980星实现智能体优化",
+      "Caveman实现60-95%token精简",
+      "OpenViking开创自演进上下文数据库"
+    ],
+    "ai-web": [
+      "Anthropic发布经济指数报告结果",
+      "Anthropic联合Arm推进硬件标准",
+      "OpenAI发布动态怪异机器编程",
+      "Anthropic研究AI能力加速方法",
+      "Anthropic更新对齐风险评估",
+      "Anthropic推行嵌入式独立评审"
+    ],
+    "ai-hn": [
+      "Gemini Live 1引发HN隐私争议",
+      "DeepSeek Flash基准测试超越GPT-6 Astra",
+      "'不想要你的Claude输出'获千赞",
+      "Allstate遭持续AI攻击登上HN",
+      "保护开源AI请愿获1100支持",
+      "AI辅助数学证明推进数论"
+    ],
+    "ai-arxiv": [
+      "OVERTONE解耦块扩散与自回归模型",
+      "NavRSI平衡自我改进与算力成本",
+      "Web-VLA连接机器人与实景视频",
+      "新方法降低扩散模型偏差",
+      "AgentOrdeal标准化智能体安全测试",
+      "Disagree to Deploy提出稀疏LLM评估"
+    ],
+    "ai-community": [
+      "Dev.to热议MCP应用是否终结Web",
+      "讽刺AI生成代码造成'理解债'",
+      "暴露AI工作流中人工审核缺陷",
+      "Claude Code Skill通过PR修复Web应用",
+      "Green CI文章警示编程代理问题",
+      "Lobste.rs批判哲学性AI训练方法"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.349 adds MCP beta support",
+      "OpenAI Codex releases rust-v0.180.0-alpha.2",
+      "Gemini CLI v0.76.0-nightly focuses on security",
+      "GitHub Copilot CLI v1.0.129-2 enhances sandboxing",
+      "OpenCode undergoing UI refactor, no new releases",
+      "Pi project shows high activity with 10 hot issues"
+    ],
+    "ai-agents": [
+      "Orca v1.4.312 adds App Rail and Activity Center",
+      "Orca introduces plugin marketplace in latest update",
+      "500 issues and PRs updated in Orca in 24h",
+      "Orca's open issues (358) now outnumber closed (142)",
+      "Orca fixes stale SSH tunnels in PR #71790",
+      "Orca migrates to MCP Apps, deprecating plugin APIs"
+    ],
+    "ai-infra": [
+      "vLLM faces AMD TP deadlock in issue #40980",
+      "llama.cpp v1.2.0 released with major updates",
+      "SGLang reports CUDA coredumps in issue #26340",
+      "LiteLLM v1.114.0 addresses memory leak issues",
+      "Ollama experiences MLX runner panics",
+      "Unsloth Studio GRPO update includes Qwen4 fixes"
+    ],
+    "ai-trending": [
+      "Hyperframes gains 2,118 stars as AI video editor",
+      "Decepticon trending with 2,614 stars today",
+      "vLLM-Ascend enables Huawei Ascend chip support",
+      "ECC reaches 323,980 stars for agent optimization",
+      "Caveman achieves 60-95% token reduction",
+      "OpenViking pioneers self-evolving context databases"
+    ],
+    "ai-web": [
+      "Anthropic releases Economic Index Report findings",
+      "Anthropic advances Model Hardware Standard with Arm",
+      "OpenAI publishes Dynamic Weird Machine Programming",
+      "Anthropic researches AI capability acceleration",
+      "Anthropic updates AI alignment risk assessments",
+      "Anthropic pushes for embedded independent evaluators"
+    ],
+    "ai-hn": [
+      "Gemini Live 1 sparks privacy debate on HN",
+      "DeepSeek Flash beats GPT-6 Astra on benchmarks",
+      "I don't want your Claude output post hits 1k votes",
+      "Allstate under continuous AI attacks on HN",
+      "Protect open-weight AI petition gains 1.1k votes",
+      "AI-aided math proofs advance number theory"
+    ],
+    "ai-arxiv": [
+      "OVERTONE decouples block-diffusion from AR models",
+      "NavRSI balances self-improvement vs compute costs",
+      "Web-VLA bridges robotics and real-world videos",
+      "New method reduces bias in diffusion models",
+      "AgentOrdeal standardizes agent security testing",
+      "Disagree to Deploy proposes sparse LLM evaluation"
+    ],
+    "ai-community": [
+      "Dev.to debates if MCP apps will kill the web",
+      "Satire on AI-generated code creating 'understanding debt'",
+      "Human approval flaws exposed in AI workflows",
+      "Claude Code Skill fixes web apps via PRs",
+      "Green CI article warns of coding agent issues",
+      "Lobste.rs critiques philosophical AI training methods"
+    ]
+  }
+}
