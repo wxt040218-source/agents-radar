@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.352发布，含堆叠审查功能",
+      "OpenAI Codex推出rust-v0.179.0及测试版",
+      "Gemini CLI今日有3个夜间/预览版本",
+      "GitHub Copilot CLI v1.0.129-4含安全补丁",
+      "OpenCode v2.6.3迁移至Rune系统",
+      "社区提出Windows可靠性问题"
+    ],
+    "ai-agents": [
+      "Orca v1.4.313新增Telegram/飞书文件共享",
+      "Orca过去24小时更新500个问题/PR",
+      "Orca最新PR修复macOS守护进程泄漏",
+      "Orca改进终端账户切换功能",
+      "飞书/Lark机器人连接可能失败(已知问题)",
+      "Orca新增命名MCP脚本提高清晰度"
+    ],
+    "ai-infra": [
+      "vLLM出现RTX PRO 6000严重退化问题",
+      "SGLang报告AMD RDNA/内存溢出问题",
+      "llama.cpp合并6个PR，修复Vulkan/Intel Arc",
+      "Ollama发布v0.40.24-rc1修复HTTP问题",
+      "LiteLLM回溯3个版本解决Gemini问题",
+      "Unsloth测试版出现AMD速度下降问题"
+    ],
+    "ai-trending": [
+      "OpenAI插件框架获1248星标",
+      "Firecrawl因RAG管道获221432星标",
+      "Ollama ARM64优化推动隐蔽增长",
+      "Decepticon红队代理GitHub trending",
+      "LEANN向量数据库达97%存储效率",
+      "CopilotKit更新支持多Agent协作"
+    ],
+    "ai-web": [
+      "Anthropic发布LLM验证工具FlashProve",
+      "OpenAI新增企业信号下载功能",
+      "OpenAI发布2026年度PBC影响报告",
+      "FlashProve可防范模型替换攻击",
+      "Anthropic瞄准法律/医疗溯源领域",
+      "OpenAI元数据更新缺乏实质内容"
+    ],
+    "ai-hn": [
+      "Mistral 5 Nano/Flash获HN 956分",
+      "Gemini Titanium引发锁定争议",
+      "Opensky成OpenAI Skydive替代方案",
+      "Grok赌博建议诉讼引发讨论",
+      "Anthropic被指反科学行为",
+      "LoomNano获开源选项赞誉"
+    ],
+    "ai-arxiv": [
+      "提出LLM权重空间采样方法",
+      "鲁莽自我改进论文探讨AI风险",
+      "SPAL-EU基准测试多语言对齐",
+      "Mind and Hand推进视觉推理",
+      "噪声潜在语义改进VAE",
+      "ExpertFetch实现MoE缓存"
+    ],
+    "ai-community": [
+      "Dev.to讨论AI Agent权限过度",
+      "分析本地LLM部署陷阱",
+      "Perplexity Hydra 1 Flash采用MIT许可",
+      "探讨RAG检索准确性限制",
+      "Lobste.rs批评密码学伦理",
+      "主权计算成为热点话题"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.352 released with stacked reviews",
+      "OpenAI Codex launches rust-v0.179.0 + alphas",
+      "Gemini CLI has 3 nightly/preview versions today",
+      "GitHub Copilot CLI v1.0.129-4 with security fixes",
+      "OpenCode v2.6.3 migrates to Rune system",
+      "Community raises Windows reliability concerns"
+    ],
+    "ai-agents": [
+      "Orca v1.4.313 adds Telegram/Feishu file sharing",
+      "500 issues/PRs updated in Orca in last 24h",
+      "Orca fixes macOS daemon leaks in latest PRs",
+      "Orca improves terminal account switching",
+      "Feishu/Lark bot connections may fail (known issue)",
+      "Orca adds named MCP scripts for clarity"
+    ],
+    "ai-infra": [
+      "vLLM faces RTX PRO 6000 critical regression",
+      "SGLang reports AMD RDNA/OOM issues",
+      "llama.cpp merges 6 PRs, Vulkan/Intel Arc fixes",
+      "Ollama releases v0.40.24-rc1 with HTTP fixes",
+      "LiteLLM backports 3 releases addressing Gemini",
+      "Unsloth beta shows AMD speed drop issue"
+    ],
+    "ai-trending": [
+      "OpenAI Plugins framework gains 1,248 stars",
+      "Firecrawl hits 221,432 stars for RAG pipelines",
+      "Ollama ARM64 optimizations drive hidden growth",
+      "Decepticon red-team agent trends on GitHub",
+      "LEANN vector DB achieves 97% storage efficiency",
+      "CopilotKit updates enable multi-agent collab"
+    ],
+    "ai-web": [
+      "Anthropic releases FlashProve for LLM verification",
+      "OpenAI adds Enterprise Signals download",
+      "OpenAI publishes PBC Impact Report 2026",
+      "FlashProve prevents model substitution attacks",
+      "Anthropic targets legal/healthcare provenance",
+      "OpenAI metadata updates lack substantive details"
+    ],
+    "ai-hn": [
+      "Mistral 5 Nano/Flash: 956pts on HN",
+      "Gemini Titanium sparks lock-in debate",
+      "Opensky as OpenAI Skydive alternative",
+      "Grok gambling advice lawsuit discussed",
+      "Antropic accused of anti-scientific behavior",
+      "LoomNano praised as open-source option"
+    ],
+    "ai-arxiv": [
+      "Weight-space sampling proposed for LLMs",
+      "Reckless Self-Improvement paper on AI risks",
+      "SPAL-EU benchmarks multilingual alignment",
+      "Mind and Hand advances visual reasoning",
+      "Noisy Latent Semantics improves VAEs",
+      "ExpertFetch enables MoE caching"
+    ],
+    "ai-community": [
+      "Dev.to debates AI agent over-permissioning",
+      "Local LLM deployment pitfalls analyzed",
+      "Perplexity Hydra 1 Flash under MIT license",
+      "RAG retrieval accuracy limitations discussed",
+      "Cryptography ethics critiqued on Lobste.rs",
+      "Sovereign computing emerges as key topic"
+    ]
+  }
+}
