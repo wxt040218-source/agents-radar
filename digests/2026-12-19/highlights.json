@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.353发布整合MCP功能",
+      "OpenAI Codex rust-v0.180.0-alpha.8新增特性",
+      "Gemini CLI今日遭遇严重认证问题",
+      "GitHub Copilot CLI更新至v1.0.129-5",
+      "OpenCode v2.6.4优化侧边栏体验",
+      "Qwen Code领跑企业沙箱领域"
+    ],
+    "ai-agents": [
+      "Orca v1.4.314工作区提速22倍",
+      "Orca android-v0.0.79优化移动端体验",
+      "Orca过去24小时更新500个问题/PR",
+      "312个待解决问题反映功能需求增长",
+      "282个PR急需审核",
+      "Orca #73379修复任务搜索公平性"
+    ],
+    "ai-infra": [
+      "vLLM Humming量化版发布优化ViT",
+      "SGLang出现MoRI损坏问题",
+      "llama.cpp集成Muse Glimmer边缘计算",
+      "Ollama深陷Windows卸载漏洞",
+      "LiteLLM v1.116.0-dev.1支持Docker签名",
+      "Unsloth v0.1.937-beta改进AMD MoE"
+    ],
+    "ai-trending": [
+      "OpenAI插件单日获1,136星",
+      "mattpocock/skills暴涨1,243星",
+      "google-gemini/gemini-skills增718星",
+      "Graphify-Labs/graphify达16.2万星",
+      "fastrepl/anarlog私有AI受关注",
+      "cinematic实现智能体电影渲染"
+    ],
+    "ai-web": [
+      "Anthropic阻断俄AI招聘行动",
+      "Claude被用于战争招募宣传",
+      "FlashProve推进加密推理验证",
+      "OpenAI预告GPT Live 1.2元数据",
+      "形式科学领域Claude使用率最高",
+      "健康科学领域Claude采用滞后"
+    ],
+    "ai-hn": [
+      "Gemini Helium引发基准测试争议",
+      "Mistral 5 Nano获1644赞热议",
+      "GPT-Live 1.2引发隐私担忧",
+      "Anthropic Rattle解析漏洞遭质疑",
+      "AI就业影响帖达478条评论",
+      "Muse Glimmer 1.5发布引讨论"
+    ],
+    "ai-arxiv": [
+      "JoDD实现并行令牌采样",
+      "SAE特征可解释性受质疑",
+      "前缀缓存颠簸风险分析",
+      "多智能体LLM谈判攻击曝光",
+      "DangerWorld模拟AV安全场景",
+      "自适应3D点云分词技术"
+    ],
+    "ai-community": [
+      "Dev.to讨论AI智能体防护栏",
+      "AI引发上下文切换焦虑",
+      "Lobste.rs关注编排工具兴起",
+      "AI生成代码测试漏洞曝光",
+      "Cometflow IDE推出多模型工作区",
+      "Rust系IDE如OpenCode 2.6崛起"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.353 released with MCP integration",
+      "OpenAI Codex rust-v0.180.0-alpha.8 adds new features",
+      "Gemini CLI faces critical auth issues today",
+      "GitHub Copilot CLI patches to v1.0.129-5",
+      "OpenCode v2.6.4 improves sidebar UX",
+      "Qwen Code leads in enterprise sandboxing"
+    ],
+    "ai-agents": [
+      "Orca v1.4.314 makes workspaces 22x faster",
+      "Orca android-v0.0.79 adds mobile UX polish",
+      "500 issues/PRs updated in Orca last 24h",
+      "312 open issues show growing feature demands",
+      "282 open PRs need urgent review attention",
+      "Task search fairness fixed in Orca #73379"
+    ],
+    "ai-infra": [
+      "vLLM Humming quant release with ViT optimizations",
+      "SGLang faces MoRI corruption issues",
+      "llama.cpp integrates Muse Glimmer for edge",
+      "Ollama struggles with Windows uninstall bugs",
+      "LiteLLM v1.116.0-dev.1 adds Docker signing",
+      "Unsloth v0.1.937-beta improves AMD MoE"
+    ],
+    "ai-trending": [
+      "OpenAI Plugins gain 1,136 stars today",
+      "mattpocock/skills surges 1,243 stars",
+      "google-gemini/gemini-skills up 718 stars",
+      "Graphify-Labs/graphify hits 162K stars",
+      "fastrepl/anarlog trends for private AI",
+      "cinematic agent rendering via cinetic"
+    ],
+    "ai-web": [
+      "Anthropic disrupts Russian AI recruitment op",
+      "Claude used for war recruitment messages",
+      "FlashProve advances crypto inference proofs",
+      "OpenAI teases GPT Live 1.2 metadata",
+      "Formal sciences adopt Claude most",
+      "Health sciences lag in Claude adoption"
+    ],
+    "ai-hn": [
+      "Gemini Helium sparks benchmark debates",
+      "Mistral 5 Nano trends with 1644 upvotes",
+      "GPT-Live 1.2 raises privacy concerns",
+      "Anthropic Rattle parser bugs questioned",
+      "AI job impact thread hits 478 comments",
+      "Muse Glimmer 1.5 release discussed"
+    ],
+    "ai-arxiv": [
+      "JoDD enables parallel token sampling",
+      "SAE feature interpretability questioned",
+      "Prefix-cache thrashing risks analyzed",
+      "Negotiation attacks exploit multi-agent LLMs",
+      "DangerWorld simulates AV safety-critical cases",
+      "Adaptive tokenization for 3D point clouds"
+    ],
+    "ai-community": [
+      "Dev.to debates AI agent guardrails",
+      "AI raises context switching concerns",
+      "Orchestrator tools gain traction on Lobste.rs",
+      "Testing gaps in AI-generated code exposed",
+      "Cometflow IDE introduces multi-model workspaces",
+      "Rust-based IDEs like OpenCode 2.6 emerge"
+    ]
+  }
+}
