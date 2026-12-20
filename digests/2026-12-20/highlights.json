@@ -1,0 +1,118 @@
+{
+  "zh": {
+    "ai-cli": [
+      "OpenCode v2.6.5发布，修复稳定性问题",
+      "Claude Code新增沙盒功能以强化安全性",
+      "GitHub Copilot CLI因政策不透明引发争议",
+      "Gemini CLI在子代理编排功能上领先",
+      "Qwen Code作为开源替代品日益流行",
+      "Pi CLI推出使用成本透明化功能"
+    ],
+    "ai-agents": [
+      "Orca v1.4.315桌面版新增机器人文件夹",
+      "Orca安卓v0.0.81改进聊天滚动体验",
+      "328个未解决问题显示Orca积压增长",
+      "24小时内Orca合并220个PR",
+      "跨供应商模型切换需求旺盛",
+      "代理管理功能成讨论焦点"
+    ],
+    "ai-infra": [
+      "vLLM稳定版无破坏性变更",
+      "SGLang起草MoE/NVLink支持RFC",
+      "llama.cpp合并Vulkan MoE内核",
+      "Ollama v0.40.25专注MLX优化",
+      "LiteLLM v1.114.2增加Cosign支持",
+      "Unsloth v0.1.939-beta引入Muse Glimmer"
+    ],
+    "ai-trending": [
+      "agentic-awesome-skills日增91星",
+      "cinetic新增1,319星飙升",
+      "physicsnemo物理AI融合获304星",
+      "knolo-core推出可验证知识图像",
+      "DeepSeek 4闪存优化获77星",
+      "rig框架成高性能AI后端热点"
+    ],
+    "ai-web": [
+      "Anthropic限制Opus 5.5后LLM预训练",
+      "新防护措施针对AI自我进化风险",
+      "Anthropic允许回滚至旧版模型",
+      "非LLM研究豁免新限制",
+      "政策符合前沿红队计划",
+      "OpenAI今日无内容更新"
+    ],
+    "ai-hn": [
+      "Mistral 5 Nano引发效率争论",
+      "Gemini Helium更新面临基准质疑",
+      "苏联数学早于transformer研究",
+      "Anthropic防护触发科学自由辩论",
+      "MITNC-1.0许可证引发开源讨论",
+      "谷歌研究员警告'AI切尔诺贝利'"
+    ],
+    "ai-community": [
+      "提议不可变日志提升AI透明度",
+      "网页指令可劫持编程代理",
+      "QLoRA在8GB GPU达96%准确率",
+      "倡导分布式追踪静默AI故障",
+      "定制芯片内核助力AI优化",
+      "提示管理转向Git工作流"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "OpenCode v2.6.5 released with stability fixes",
+      "Claude Code adds sandboxing for security hardening",
+      "GitHub Copilot CLI faces backlash over opaque policies",
+      "Gemini CLI leads in subagent orchestration features",
+      "Qwen Code gains traction as open-source alternative",
+      "Pi introduces cost transparency for CLI usage"
+    ],
+    "ai-agents": [
+      "Orca adds bot folders in v1.4.315 desktop release",
+      "Orca Android v0.0.81 improves chat scrolling UX",
+      "328 open issues show growing Orca backlog",
+      "220 PRs merged in Orca in 24h",
+      "High demand for cross-provider model switching",
+      "Agent management features dominate discussion threads"
+    ],
+    "ai-infra": [
+      "vLLM maintains stable release with no breaking changes",
+      "SGLang drafts RFCs for MoE/NVLink support",
+      "llama.cpp merges Vulkan MoE kernels",
+      "Ollama v0.40.25 focuses on MLX optimizations",
+      "LiteLLM v1.114.2 adds Cosign support",
+      "Unsloth v0.1.939-beta introduces Muse Glimmer"
+    ],
+    "ai-trending": [
+      "agentic-awesome-skills gains 91 stars today",
+      "cinetic surges with 1,319 new stars",
+      "physicsnemo adds 304 stars for physics-AI fusion",
+      "knolo-core introduces verifiable Knowledge Images",
+      "DeepSeek 4 optimized for flash storage gains 77 stars",
+      "rig framework hot for high-performance AI backends"
+    ],
+    "ai-web": [
+      "Anthropic blocks LLM pretraining beyond Opus 5.5",
+      "New safeguards target AI self-improvement risks",
+      "Anthropic allows reverting to older models if blocked",
+      "Non-LLM research exempt from new restrictions",
+      "Policy aligns with Frontier Red Team initiatives",
+      "OpenAI had no content updates today"
+    ],
+    "ai-hn": [
+      "Mistral 5 Nano sparks efficiency debates",
+      "Gemini Helium update faces benchmark scrutiny",
+      "Soviet math predates transformer research",
+      "Anthropic safeguards trigger scientific freedom debates",
+      "MITNC-1.0 license sparks open-source discussions",
+      "Google researcher warns of 'AI Chernobyl'"
+    ],
+    "ai-community": [
+      "Immutable decision logs proposed for AI transparency",
+      "Web page commands can hijack coding agents",
+      "QLoRA achieves 96% accuracy on 8GB GPU",
+      "Distributed tracing advocated for silent AI failures",
+      "Custom chip kernels gain traction for AI optimization",
+      "Prompt management moving to Git workflows"
+    ]
+  }
+}
